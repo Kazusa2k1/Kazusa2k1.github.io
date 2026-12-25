@@ -17,8 +17,9 @@ const TABS_AT_ONCE = 4;
 // Extra steps for pages whose text only shows after some use. Each one runs in the page.
 //   click(selector)  clicks every match, one after another, with time for the text to appear
 const STEPS = {
-  "work.html": [`await click("[data-wk]")`],
-  "education.html": [`await click("[data-edu]")`],
+  "acqua.html": [`await click("[data-photo]")`],
+  "work.html": [`await click("[data-wk]")`, `await click("[data-photo]")`],
+  "education.html": [`await click("[data-edu]")`, `await click('[data-edu="stop"][data-value="2"]'); await click("[data-photo]")`],
   "interests.html": [
     ...["characters", "analytics", "lab", "vn-analytics", "novels", "anime", "manga", "light-novels", "music", "sports", "games", "game-favorites"].map(v => `setView("${v}")`),
     ...["genshin", "hsr", "fgo"].flatMap(g => [
@@ -36,7 +37,7 @@ const STEPS = {
   ],
   "destinations.html": [
     `await click(".tabs [data-open]")`,
-    `await click('[data-open="stays"]'); await click("[data-stay]")`,
+    `await click('[data-open="stays"]'); await click("[data-stay]"); await click("[data-photo]")`,
     `await click('[data-open="vietnam"]'); await click("[data-local]")`,
     `await click('[data-open="wishlist"]'); await click(".stage [data-wish]")`,
     `await click('[data-open="flights"]'); await click("#airports [data-airport]"); await click(".ticket"); await click(".chip")`,

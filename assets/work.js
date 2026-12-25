@@ -10,16 +10,16 @@
 
   /* ---------- Data ---------- */
 
-  // Newest first. from and to: [year, month]; no "to" means still there.
+  // Newest first. from and to: [year, month]; no "to" means still there. photos: see photos.js, "|" starts a new row.
   var JOBS = [
-    { id: "sun", name: "Sun Group", role: L("Business Analyst", "Business Analyst"), from: [2026, 7], color: "#e2702a", art: "agents",
+    { id: "sun", name: "Sun Group", role: L("Business Analyst", "Business Analyst"), from: [2026, 7], color: "#e2702a", art: "agents", photos: "sun-group",
       note: L("Hiện tại mình làm trong một dự án agentic SDLC và vibe code nhiều phần việc của mình.", "Right now I work on an agentic SDLC project, and I vibe code a good part of my work."),
       tasks: [L("Tham gia dự án agentic SDLC", "Work on an agentic SDLC project"), L("Vibe code", "Vibe code"), L("Làm prototype cho các dự án", "Make prototypes for projects"), L("Viết tài liệu BRD và SRS", "Write BRD and SRS documents"), L("Phân tích yêu cầu, làm cầu nối giữa người dùng và lập trình viên", "Analyze requirements between users and developers")] },
-    { id: "kolia", name: "Kolia Phan JSC", role: L("Chuyên viên Digital Marketing", "Digital Marketing Specialist"), from: [2025, 2], to: [2026, 2], color: "#7a4fc4", art: "video",
+    { id: "kolia", name: "Kolia Phan JSC", role: L("Chuyên viên Digital Marketing", "Digital Marketing Specialist"), from: [2025, 2], to: [2026, 2], color: "#7a4fc4", art: "video", photos: "kolia-1 | kolia-2 kolia-3",
       tasks: [L("Quản lý website", "Manage the website"), L("Dựng video dài cho YouTube", "Edit long videos for YouTube"), L("Tạo giọng đọc và video bằng AI", "Create AI voices and videos"), L("Nghiên cứu đối thủ", "Research competitors"), L("Nghiên cứu thumbnail YouTube", "Research YouTube thumbnails")] },
-    { id: "cis", name: "Copenhagen Infrastructure Services Co.", short: "CIS", role: L("Thực tập sinh dự án", "Project Intern"), from: [2024, 11], to: [2025, 1], color: "#2b7fa8", art: "wind",
+    { id: "cis", name: "Copenhagen Infrastructure Services Co.", short: "CIS", role: L("Thực tập sinh dự án", "Project Intern"), from: [2024, 11], to: [2025, 1], color: "#2b7fa8", art: "wind", photos: "cis-1 | cis-2 cis-3",
       tasks: [L("Chỉnh sửa ảnh và video", "Edit images and videos"), L("Tìm hiểu về các dự án năng lượng tái tạo", "Learn about renewable energy projects")] },
-    { id: "vgbc", name: L("Hội đồng Công trình Xanh Việt Nam", "Vietnam Green Building Council"), short: "VGBC", role: L("Thực tập sinh Digital Marketing", "Digital Marketing Intern"), from: [2024, 5], to: [2024, 11], color: "#2f8a4c", art: "green",
+    { id: "vgbc", name: L("Hội đồng Công trình Xanh Việt Nam", "Vietnam Green Building Council"), short: "VGBC", role: L("Thực tập sinh Digital Marketing", "Digital Marketing Intern"), from: [2024, 5], to: [2024, 11], color: "#2f8a4c", art: "green", photos: "vgbc",
       tasks: [L("Chỉnh sửa website chính và tối ưu SEO cho mọi trang", "Edit the main website and optimize SEO for all pages"), L("Làm video hướng dẫn", "Make instructional videos"), L("Làm bản tin và ấn phẩm quảng bá", "Make newsletters and other promotional products"), L("Dịch tài liệu Anh – Việt", "Translate documents between English and Vietnamese")] },
     { id: "tvsi", name: L("Chứng khoán Tân Việt", "Tan Viet Securities Incorporation"), short: "Tân Việt", role: L("Chuyên viên R&amp;D", "R&amp;D Specialist"), from: [2021, 5], to: [2022, 11], color: "#b3122b", art: "stock",
       tasks: [L("Nghiên cứu sản phẩm của các công ty khác, trong và ngoài nước", "Research other companies’ products, in Vietnam and overseas"), L("Thiết kế UI và UX cho app di động và website", "Design UI and UX for mobile apps and websites"), L("Dựng video sản phẩm bằng Premiere Pro", "Make product videos with Premiere Pro"), L("Viết mô tả sản phẩm bằng chữ và video", "Describe the products in words and videos"), L("Viết test case và kiểm thử thường xuyên", "Write test cases and test regularly"), L("Dịch sản phẩm và tài liệu sang tiếng Anh", "Translate products and documents into English")] }
@@ -121,7 +121,7 @@
     var j = JOBS.find(function (x) { return x.id === id; });
     all(".wk-icon").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.value === id)); });
     var w = $(".wk-window");
-    w.innerHTML = '<div class="wk-title" style="background: ' + j.color + '"><i></i><i></i><i></i><span>' + j.name + '</span></div><svg viewBox="0 0 640 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' + ART[j.art] + '</svg><div class="wk-body"><h2>' + j.role + '</h2><p class="wk-dates">' + j.name + ", " + dates(j) + " (" + long(months(j)) + ")</p>" + (j.note ? "<p>" + j.note + "</p>" : "") + "<ul>" + j.tasks.map(function (t, i) { return '<li style="--i: ' + i + '">' + t + "</li>"; }).join("") + "</ul></div>";
+    w.innerHTML = '<div class="wk-title" style="background: ' + j.color + '"><i></i><i></i><i></i><span>' + j.name + '</span></div><svg viewBox="0 0 640 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' + ART[j.art] + '</svg><div class="wk-body"><h2>' + j.role + '</h2><p class="wk-dates">' + j.name + ", " + dates(j) + " (" + long(months(j)) + ")</p>" + (j.note ? "<p>" + j.note + "</p>" : "") + "<ul>" + j.tasks.map(function (t, i) { return '<li style="--i: ' + i + '">' + t + "</li>"; }).join("") + "</ul></div>" + (j.photos ? '<div class="wk-photos">' + Photos.rows(j.photos, 850) + "</div>" : "");
     w.classList.remove("opened");
     w.getBoundingClientRect();
     w.classList.add("opened");

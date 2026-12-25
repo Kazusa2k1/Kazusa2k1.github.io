@@ -28,7 +28,8 @@ var STAYS = [
   { y: 2019, when: 'Fall 2019', place: 'Chicago', short: 'Chicago', co: 'United States', d: 7, len: '1 week', kind: 'T', note: 'Fall break', at: [41.88, -87.63] },
   { y: 2025, when: '15–19 Jul 2025', place: 'Shanghai · Hangzhou · Wuzhen', short: 'Shanghai +2', cities: ['Shanghai', 'Hangzhou', 'Wuzhen'], co: 'China', d: 5, len: '5 days', kind: 'T', note: '3 cities', at: [31.23, 121.47] },
   { y: 2025, when: '1–5 Sep 2025', place: 'Tokyo', short: 'Tokyo', co: 'Japan', d: 5, len: '5 days', kind: 'T', note: '', at: [35.68, 139.69] },
-  { y: 2026, when: '16–19 Jul 2026', place: 'Kuala Lumpur', short: 'Kuala Lumpur', co: 'Malaysia', d: 4, len: '4 days', kind: 'T', note: '', at: [3.14, 101.69] }
+  { y: 2026, when: '16–19 Jul 2026', place: 'Kuala Lumpur', short: 'Kuala Lumpur', co: 'Malaysia', d: 4, len: '4 days', kind: 'T', note: '', at: [3.14, 101.69],
+    photo: 'malaysia', title: 'Under the Petronas Towers', text: 'The twin towers are 452 m tall with 88 floors each, and a skybridge joins them at floors 41 and 42. They were the tallest buildings in the world from 1998 to 2004.' }
 ];
 
 // Trips in Vietnam: name, province, region, latitude, longitude, one [stay, type, note] per visit.

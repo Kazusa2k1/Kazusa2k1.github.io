@@ -9,11 +9,9 @@
 <link rel="icon" type="image/png" href="assets/t1-icon.png">
 <link rel="apple-touch-icon" href="assets/t1-icon.png">
 <link rel="stylesheet" href="assets/site.css">
-<style>
-:root {
-  --font-display: "Goudy Old Style", Georgia, serif;
-}
-</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Charm:wght@700&family=Kaushan+Script&display=swap">
+<link rel="stylesheet" href="assets/destinations.css">
+<link rel="stylesheet" href="assets/photos.css">
 </head>
 <body>
 <nav class="site-nav" aria-label="Main">
@@ -29,26 +27,25 @@
   </ul>
 </nav>
 
-<main>
-  <header class="page-head">
+<main class="travel acqua">
+  <header class="wrap acqua-head">
     <h1>My relationships</h1>
   </header>
 
-  <section>
-    <div class="cards two">
-      <div class="card">
-        <span class="card-image"><img src="https://drive.google.com/uc?id=1uDu0218toCsnhXLgu-4gShZVNmYh66fv" alt="" loading="lazy"></span>
-        <span class="card-text"><strong>Relatives</strong></span>
-      </div>
-      <div class="card">
-        <span class="card-image"><img src="https://drive.google.com/uc?id=1ac2lyiIjlFh0KL729-5IFY8fmF99bQSJ" alt="" loading="lazy"></span>
-        <span class="card-text"><strong>Friends</strong></span>
-      </div>
-    </div>
-  </section>
+  <div class="wrap view">
+    <section>
+      <h2>Family</h2>
+      <div class="framed" data-photos="family" data-width="900"></div>
+    </section>
+    <section>
+      <h2>Friends</h2>
+      <div class="board prints" data-photos="brian-1 brian-2" data-width="1000"></div>
+    </section>
+  </div>
 </main>
 
 <button class="to-top" type="button" hidden>Top</button>
+<script src="assets/photos.js"></script>
 <script src="assets/site.js"></script>
 </body>
 </html>

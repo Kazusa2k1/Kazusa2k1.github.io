@@ -21,7 +21,7 @@
     { x: 2400, sky: "day", ride: "bike", cover: "#2b7a5b", name: L("THPT Chu Văn An", "Chu Văn An High School"), short: "Chu Văn An", level: L("Cấp 3, kỳ đầu tiên", "High school, first term"),
       years: "2016", grade: "10", place: L("Hồ Tây, Hà Nội", "West Lake, Hanoi"),
       text: L("Trường Bưởi năm xưa, ngay bên Hồ Tây, với nhà Bát Giác nay là thư viện. Mình chỉ học ở đây đúng một kỳ rồi lên đường sang Mỹ.", "The old “Bưởi school”, right by West Lake, with an Octagon House that is now the library. I stayed for just one term before leaving for the US."),
-      facts: [[L("Thành lập", "Founded"), 1908]], tap: L("Phi máy bay giấy", "Throw a paper plane") },
+      facts: [[L("Thành lập", "Founded"), 1908]], tap: L("Phi máy bay giấy", "Throw a paper plane"), photo: "chu-van-an" },
     { x: 4800, sky: "desert", ride: "horse", cover: "#8c3b1f", name: "The Orme School", short: "The Orme School", level: L("Cấp 3", "High school"),
       years: "2017–2019", grade: "10–12", place: L("Mayer, Arizona, Mỹ", "Mayer, Arizona, USA"),
       text: L("Trường nội trú nằm giữa một trang trại ở Arizona, khởi đầu là lớp học một phòng cho con chủ trại và con người làm. Ở đây cưỡi ngựa cũng là một môn học. Trường đã đóng cửa năm 2025.", "A boarding school on an Arizona ranch that began as a one-room school for the children of the owners and the ranch hands. Horsemanship was a subject here. The school closed in 2025."),
@@ -233,7 +233,7 @@
     $(".ed-card").innerHTML = '<div class="ed-book" style="--cover: ' + s.cover + '"><dl><dt class="ed-label">' + L("Nhãn vở", "Notebook") + "</dt>" +
       field(L("Họ tên", "Name"), "Minh Nguyen") + field(L("Trường", "School"), s.short) + field(L("Lớp", "Grade"), s.grade) + field(L("Năm", "Years"), s.years) + "</dl></div>" +
       "<div><h2>" + s.name + '</h2><p class="ed-place">' + s.place + "</p><p>" + s.text + '</p><dl class="numbers">' + s.facts.map(function (f) { return "<div><dt>" + f[0] + "</dt><dd>" + f[1] + "</dd></div>"; }).join("") + '</dl><div class="ed-actions">' +
-      (still && i !== 0 && i !== 5 ? "" : button("tap", i, s.tap, "play")) + (i ? button("stop", i - 1, L("Trường trước", "Previous"), "chip") : "") + (i < STOPS.length - 1 ? button("stop", i + 1, L("Trường tiếp theo", "Next school"), "chip") : "") + button("tour", "", touring ? L("Dừng", "Stop") : L("Đi cả chặng đường", "Take the whole trip"), "chip") + "</div></div>";
+      (still && i !== 0 && i !== 5 ? "" : button("tap", i, s.tap, "play")) + (i ? button("stop", i - 1, L("Trường trước", "Previous"), "chip") : "") + (i < STOPS.length - 1 ? button("stop", i + 1, L("Trường tiếp theo", "Next school"), "chip") : "") + button("tour", "", touring ? L("Dừng", "Stop") : L("Đi cả chặng đường", "Take the whole trip"), "chip") + "</div></div>" + (s.photo ? '<div class="ed-photo prints">' + Photos.rows(s.photo, 870) + "</div>" : "");
     travel(s.x, done);
   }
 

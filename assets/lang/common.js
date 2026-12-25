@@ -44,7 +44,7 @@ I18N.add([
 
   // Acquaintances
   ["Các mối quan hệ của mình", "My relationships"],
-  ["Họ hàng", "Relatives"],
+  ["Gia đình", "Family"],
   ["Bạn bè", "Friends"],
 
   // Old interests page

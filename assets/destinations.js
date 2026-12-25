@@ -405,6 +405,10 @@
         (s.kind === "L" ? "Lived here " : "") + s.len.replace("~", "about ") + (s.note ? ". " + s.note.replace(/ · /g, ", ") : "") + "</small></button>";
     }).join("");
 
+    $("trip-photos").innerHTML = STAYS.map(function (s, i) {
+      return s.photo ? '<section class="trip-photo"><div class="prints">' + Photos.rows(s.photo, 590) + "</div><div><h2>" + s.title + '</h2><p class="trip-when">' + s.place + ", " + s.when + "</p><p>" + s.text + '</p><button type="button" class="chip" data-stay="' + i + '" aria-pressed="false">Show on the globe</button></div></section>' : "";
+    }).join("");
+
     var rows = countries.map(function (c) {
       function inside(s) { return s.co === c; }
       return { name: c, days: sum(visits.filter(inside), function (s) { return s.d; }), months: sum(lived.filter(inside), function (s) { return s.mo; }) };
