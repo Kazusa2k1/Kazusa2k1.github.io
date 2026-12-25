@@ -1,4 +1,4 @@
-// Drawn scenes for a friend's board in acqua.html, used where there are no photos. Styles: acqua-scenes.css.
+// Drawn scenes in acqua.html: a friend's board where there are no photos, and the three rooms under Family. Styles: acqua-scenes.css.
 //   <div class="prints" data-scene="corridor"></div>   puts one in a page; the scenes are listed in SCENES below
 // Minh is the one in the white shirt, BSIcewolf is the wolf. Scenes move only while on screen, never with reduced motion.
 // Every text is written twice, side by side: L("Tiếng Việt", "English").
@@ -142,8 +142,68 @@
     L("Shenhe thì không ra, nhưng ra một người bạn 5 sao!", "No Shenhe, but one five-star friend!")
   ];
 
+  /* ---------- Family: three rooms ---------- */
+
+  // Someone at a desk, from the hips up. back and front: the hair behind and before the face
+  function person(look, shirt, back, front) {
+    return back + rect(-7, -80, 14, 14, "#e3b68c") + path("M-29 2V-46Q-27 -68 0 -70Q27 -68 29 -46V2z", shirt) + at(0, -99, circle(-25, 2, 5, "#e3b68c") + circle(25, 2, 5, "#e3b68c") + circle(0, 0, 25, "#f0c9a0") + front +
+      at(look * 6, 0, move("iw-eyes", circle(-9, 2, 2.8, "#1d1d24") + circle(9, 2, 2.8, "#1d1d24")) + line("M-6 12Q0 17 6 12", "#8a3b2a", 2.5) + circle(-15, 9, 4, "#e88f7a", ' opacity="0.5"') + circle(15, 9, 4, "#e88f7a", ' opacity="0.5"')));
+  }
+  function sleeve(d, color) { var end = d.match(/(-?[\d.]+) (-?[\d.]+)$/); return line(d, color, 14) + circle(end[1], end[2], 8, "#f0c9a0"); }
+  function books(x, y, list) { return list.map(function (b, i) { return rect(x + b[1], y - 15 * (i + 1), b[2], 14, b[0], ' rx="2"') + rect(x + b[1] + 8, y - 15 * (i + 1) + 5, 16, 4, "#fff", ' opacity="0.6"'); }).join(""); }
+  function shelf(x, y, n, colors) { return times(n, function (i) { var h = 34 + i * 13 % 14; return rect(x + i * 15, y - h, 13, h, colors[i % colors.length], ' rx="1.500"') + rect(x + i * 15 + 3, y - h + 7, 7, 3, "#fff", ' opacity="0.55"'); }); }
+
+  // Dad's study at night. Love keeps knocking while demand shifts on the blackboard
+  function father() {
+    var spines = ["#b3122b", "#e0a63c", "#3f86b8", "#efe3cf", "#3f7a5c"];
+    return rect(0, 0, 560, 400, "#3a4a5c") + rect(0, 0, 560, 12, "#2a3644") +
+      // A Đông Hồ pig on the wall: the woodblock prints come from Bắc Ninh
+      rect(24, 48, 116, 92, "#6b3f1f") + rect(31, 55, 102, 78, "#f3dfb0") + path("M46 108Q42 78 74 76Q104 72 114 88L124 92L122 102L112 106Q108 116 98 114V122H90V114H66V122H58V113Q48 114 46 108z", "#c8452d") + circle(68, 95, 10, "#f3dfb0") + path("M68 85a5 5 0 0 1 0 10a5 5 0 0 0 0 10a10 10 0 0 1 0 -20z", "#2f5b46") + circle(94, 97, 8, "#f3dfb0") + path("M94 89a4 4 0 0 1 0 8a4 4 0 0 0 0 8a8 8 0 0 1 0 -16z", "#2f5b46") + circle(112, 91, 2, "#1d1d24") + line("M46 96Q36 94 40 86", "#c8452d", 3) + rect(38, 146, 88, 22, "#d9a94e", ' rx="3"') + text(82, 162, 14, "#3a1a0a", "Bắc Ninh") +
+      // The blackboard: aggregate supply and demand
+      rect(162, 34, 250, 166, "#8a5330", ' rx="4"') + rect(171, 43, 232, 148, "#24443a") + line("M196 58V174H384", "#e9f2ee", 3) + line("M220 164Q300 142 330 62", "#f0c36d", 4) + text(350, 72, 15, "#f0c36d", "AS") + line("M222 78L318 166", "#a5d3ec", 2.5, ' stroke-dasharray="3 7" opacity="0.7"') + move("iw-shift", line("M242 66L346 162", "#8fd3f0", 4) + text(364, 164, 15, "#8fd3f0", "AD")) + text(184, 66, 15, "#e9f2ee", "P") + text(394, 180, 15, "#e9f2ee", "Y") +
+      rect(436, 96, 112, 224, "#6b3f24") + [150, 212, 274].map(function (y, i) { return rect(444, y - 50, 96, 50, "#3b2114") + shelf(447, y, i === 1 ? 4 : 6, spines.slice(i).concat(spines)); }).join("") +
+      at(492, 52, circle(0, 0, 29, "#6b3f1f") + circle(0, 0, 23, "#fffdf8") + move("iw-hour", line("M0 0L9 6", "#1d1d24", 4) + circle(0, 0, 14, "none")) + move("iw-minute", line("M0 0V-18", "#b3122b", 2.5) + circle(0, 0, 18, "none")) + circle(0, 0, 3, "#1d1d24")) +
+      path("M372 262L276 334H470z", "#ffe9a8", ' opacity="0.22"') + rect(0, 334, 560, 66, "#6b3f24") + rect(0, 326, 560, 14, "#8a5330") +
+      at(222, 326, person(0, "#dfe8f2", "", path("M-26 -2Q-30 -31 0 -31Q30 -31 26 -2Q23 -15 14 -18Q-4 -14 -16 -18Q-23 -14 -26 -2z", "#4a4a52") + path("M-25 -2Q-26 -12 -20 -18L-18 -8zM25 -2Q26 -12 20 -18L18 -8z", "#8d8d96")) + path("M-8 -69L0 -60L8 -69L4 -30L0 -24L-4 -30z", "#8a0d1c") + at(0, -97, circle(-9, 0, 8, "none", ' stroke="#2a2a30" stroke-width="2.200"') + circle(9, 0, 8, "none", ' stroke="#2a2a30" stroke-width="2.200"') + line("M-1 0H1", "#2a2a30", 2.2)) + sleeve("M-26 -50Q-46 -26 -24 -6", "#c6d3e2") + move("iw-write", sleeve("M26 -50Q50 -30 40 -8", "#c6d3e2") + line("M42 0L54 -26", "#1d1d24", 4))) +
+      path("M206 326L214 312H290L298 326z", "#fffdf8") + line("M224 318H256M222 322H250", "#b9b2a4", 2) + books(28, 326, [["#b3122b", 0, 104], ["#3f86b8", 8, 92], ["#e0a63c", -2, 98], ["#efe3cf", 10, 84], ["#3f7a5c", 4, 90], ["#8f6fc0", 12, 78]]) +
+      line("M400 326V276L372 256", "#d9a94e", 5) + rect(382, 320, 36, 7, "#d9a94e", ' rx="3"') + path("M346 266Q352 240 378 244L392 262z", "#d0212f") + circle(366, 264, 7, "#fff6cf") +
+      at(330, 236, move("iw-heart", path("M0 14Q-22 -2 -14 -13Q-6 -20 0 -9Q6 -20 14 -13Q22 -2 0 14z", "#ff6b81", ' stroke="#fff" stroke-width="2.500"')));
+  }
+
+  // Mom's office by the apron at Nội Bài
+  function mother() {
+    var hair = "#2a1c1a";
+    return rect(0, 0, 560, 400, "#efe4d2") + '<clipPath id="iwApron"><rect x="26" y="28" width="508" height="222"/></clipPath><g clip-path="url(#iwApron)">' + rect(26, 28, 508, 222, "#a9d9ef") + path("M26 176q60 -34 130 -14t120 -10t130 6t128 -12V200H26z", "#8fbf9a") + move("iw-cloud", path("M96 84a15 15 0 0 1 9 -27a22 22 0 0 1 41 -2a16 16 0 0 1 14 29z", "#fff")) + path("M392 74a11 11 0 0 1 7 -20a16 16 0 0 1 30 -2a12 12 0 0 1 10 22z", "#fff", ' opacity="0.9"') +
+      rect(26, 192, 508, 58, "#8f939c") + times(7, function (i) { return rect(36 + i * 76, 204, 40, 4, "#fff", ' opacity="0.7"'); }) +
+      path("M462 196V112H484V196z", "#e6e2da") + path("M450 112L456 88H490L496 112z", "#37507f") + rect(452, 82, 42, 7, "#e6e2da") + rect(40, 142, 142, 58, "#d8dde6") + path("M34 144L111 120L188 144z", "#1b4f8a") + text(111, 164, 14, "#1b4f8a", "NỘI BÀI") + times(3, function (i) { return rect(52 + i * 42, 172, 34, 28, "#7d8796") + line("M" + (54 + i * 42) + " 181h30M" + (54 + i * 42) + " 190h30", "#a5adb9", 2); }) +
+      move("iw-fly", at(318, 108, path("M-120 -30Q-130 -44 -112 -46H70Q116 -42 124 -22Q110 -6 60 -6H-70Q-104 -10 -120 -30z", "#fff") + path("M-112 -44L-138 -92H-112L-78 -46z", "#1b6f9c") + path("M-14 -20L-58 34H-28L38 -18z", "#cfd6e2") + path("M-118 -26H122Q112 -14 90 -10H-72Q-104 -12 -118 -26z", "#1b6f9c") + text(-20, -30, 13, "#1b6f9c", "CARGO") + path("M88 -38Q106 -34 112 -28H88z", "#37507f"), 0.72)) +
+      move("iw-lift", at(300, 240, rect(26, -30, 30, 26, "#c08a4e") + path("M26 -17H56M41 -30V-4", "none", ' stroke="#8a5a2c" stroke-width="2.500"') + line("M22 -44V-2H56", "#3a3a42", 4) + path("M-24 -8V-26H-6L0 -44H14L20 -8z", "#f2b51d") + rect(2, -38, 11, 14, "#cfe6f2") + circle(-14, -5, 7, "#1d1d24") + circle(12, -5, 7, "#1d1d24"))) + "</g>" +
+      path("M26 28H534V250H26zM280 28V250", "none", ' stroke="#fff" stroke-width="10"') + rect(16, 250, 528, 10, "#d3c4a8") +
+      rect(0, 336, 560, 64, "#a8683f") + rect(0, 328, 560, 14, "#c98a54") +
+      at(284, 326, person(0, "#8c2f5c", path("M-31 -58V-104Q-30 -134 0 -134Q30 -134 31 -104V-58Q24 -52 16 -58H-16Q-24 -52 -31 -58z", hair), path("M-26 2Q-31 -31 0 -31Q31 -31 26 2Q24 -12 4 -20Q-14 -8 -26 2z", hair)) + path("M-10 -69L0 -54L10 -69z", "#fff") + sleeve("M-26 -50Q-50 -30 -48 -8", "#74264c") + move("iw-press", sleeve("M26 -50Q56 -46 70 -34", "#74264c") + rect(61, -30, 18, 8, "#5a3420", ' rx="2"') + rect(66, -44, 8, 14, "#5a3420", ' rx="4"'))) +
+      path("M326 328L334 314H392L400 328z", "#fffdf8") + move("iw-mark", at(362, 321, '<ellipse rx="13" ry="4.500" fill="none" stroke="#d0212f" stroke-width="2.500"/>')) + rect(416, 316, 74, 6, "#fffdf8") + rect(412, 322, 80, 6, "#e6dcc8") + rect(418, 310, 70, 6, "#f3ead8") +
+      rect(122, 252, 108, 68, "#2a2f3c", ' rx="6"') + rect(166, 320, 20, 8, "#2a2f3c") + at(176, 286, line("M-22 8L22 -8M22 -8l-10 -2M22 -8l-6 8", "#8fd3f0", 4)) + cup(74, 326, "#3f86b8") + at(522, 328, path("M-15 0L-12 -22H12L15 0z", "#d9714a") + line("M0 -22Q-4 -44 -18 -50M0 -22Q2 -48 4 -62M0 -22Q8 -40 18 -46", "#5fa05a", 6));
+  }
+
+  // My sister in the law library
+  function sister() {
+    var law = ["#7a1f2b", "#24507d", "#c9963e", "#3f5f4a", "#efe3cf", "#5a3a6a"], hair = "#1d1d24";
+    return rect(0, 0, 560, 400, "#4a2413") + [92, 164, 236].map(function (y, r) { return rect(16, y - 58, 528, 58, "#2f160b") + shelf(20 + r * 2, y, 34, r % 2 ? law.slice(2).concat(law) : law) + rect(10, y, 540, 10, "#7a4a2a"); }).join("") + [6, 190, 360, 544].map(function (x) { return rect(x, 20, 12, 306, "#6b3f24"); }).join("") + rect(0, 14, 560, 14, "#7a4a2a") +
+      rect(0, 336, 560, 64, "#8a5330") + rect(0, 328, 560, 14, "#a8683f") +
+      at(258, 326, person(0, "#f3c1cf", move("iw-pony", path("M18 -118Q52 -122 46 -82Q44 -62 34 -58Q36 -84 14 -100z", hair)) + path("M-28 -96Q-30 -132 0 -132Q30 -132 28 -96z", hair), path("M-26 2Q-31 -31 0 -31Q31 -31 26 2Q22 -13 12 -17Q6 -10 -6 -17Q-20 -12 -26 2z", hair) + circle(20, -20, 5, "#d0212f")) + sleeve("M-26 -50Q-48 -26 -34 -8", "#e39fb2") + sleeve("M26 -50Q48 -26 34 -8", "#e39fb2")) +
+      path("M206 328Q232 310 258 322Q284 310 310 328z", "#fffdf8") + line("M258 322V328M220 322Q236 315 250 321M266 321Q280 315 296 322", "#b9b2a4", 2) +
+      books(34, 328, [["#7a1f2b", 0, 118], ["#24507d", 8, 104], ["#3f5f4a", 2, 112]]) + move("iw-cap", at(92, 262, path("M-22 2V14Q0 26 22 14V2z", "#23233a") + path("M-44 -2L0 -20L44 -2L0 16z", "#2d2d4a") + line("M0 -2L32 6V22", "#f0c36d", 3) + circle(32, 24, 4, "#f0c36d"))) +
+      // The scales
+      at(432, 328, path("M-34 0Q-30 -14 0 -14Q30 -14 34 0z", "#c9963e") + rect(-5, -148, 10, 138, "#d9a94e") + circle(0, -154, 9, "#f0c36d") + at(0, -138, move("iw-tilt", line("M-66 0H66", "#f0c36d", 7) + [-66, 66].map(function (x) { return line("M" + x + " 0L" + (x - 24) + " 52M" + x + " 0L" + (x + 24) + " 52", "#f0c36d", 2) + path("M" + (x - 28) + " 52H" + (x + 28) + "Q" + (x + 20) + " 70 " + x + " 70Q" + (x - 20) + " 70 " + (x - 28) + " 52z", "#d9a94e"); }).join("")))) +
+      // From the Conan days
+      at(338, 316, circle(0, 0, 13, "#cfe6f2", ' stroke="#3a3a42" stroke-width="4" opacity="0.95"') + line("M10 9L22 14", "#3a3a42", 6));
+  }
+
   // name: [drawing, caption, description for people who cannot see it]
   var SCENES = {
+    father: [father, L("Phòng làm việc của bố", "Dad’s study"), L("Tranh vẽ: bố viết sách bên đèn bàn, sau lưng là bảng vẽ đường AS và AD, trên tường treo tranh lợn Đông Hồ, một trái tim đang bay lên", "Drawing: Dad writing by a desk lamp in front of a blackboard with AS and AD curves, a Đông Hồ pig print on the wall and a heart floating up")],
+    mother: [mother, L("Văn phòng của mẹ", "Mom’s office"), L("Tranh vẽ: mẹ đóng dấu giấy tờ bên bàn làm việc, ngoài cửa sổ là máy bay chở hàng cất cánh ở Nội Bài", "Drawing: Mom stamping papers at a desk while a cargo plane takes off from Nội Bài outside the window")],
+    sister: [sister, L("Góc thư viện của em gái", "My sister’s corner of the library"), L("Tranh vẽ: em gái đọc sách trong thư viện luật, trên bàn có cán cân công lý, mũ tốt nghiệp và kính lúp", "Drawing: my sister reading in a law library, with the scales of justice, a graduation cap and a magnifying glass on the table")],
     corridor: [corridor, L("Đang chơi thì có người sà lại", "Someone comes over"), L("Tranh vẽ: Minh ngồi chơi game trên điện thoại ở hành lang RMIT, một chú sói xanh mặc áo hoodie tò mò bước tới", "Drawing: Minh plays on a phone in a corridor at RMIT while a curious blue wolf in a hoodie walks over")],
     wish: [wish, L("Đến lượt BSIcewolf thử vận may", "BSIcewolf tries his luck"), L("Tranh vẽ: màn hình điện thoại có hình Shenhe, một bàn chân sói đang bấm nút quay", "Drawing: a phone screen showing Shenhe, with a wolf’s paw pressing the roll button")],
     breaks: [breaks, L("Khác lớp, chung giờ nghỉ", "Different classes, same breaks"), L("Tranh vẽ: hai thời khóa biểu không trùng môn nào, chỉ trùng giờ nghỉ, và hai người bạn cụng tay ngoài sảnh", "Drawing: two timetables that share only their breaks, and two friends bumping fists in the hall")],
