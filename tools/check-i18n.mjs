@@ -17,6 +17,7 @@ const TABS_AT_ONCE = 4;
 // Extra steps for pages whose text only shows after some use. Each one runs in the page.
 //   click(selector)  clicks every match, one after another, with time for the text to appear
 const STEPS = {
+  "work.html": [`await click("[data-wk]")`],
   "education.html": [`await click("[data-edu]")`],
   "interests.html": [
     ...["characters", "analytics", "lab", "vn-analytics", "novels", "anime", "manga", "light-novels", "music", "sports", "games", "game-favorites"].map(v => `setView("${v}")`),

@@ -17,7 +17,7 @@ I18N.add([
   ["Menu chính", "Main"],
   ["Trang chủ", "Home"],
   ["Học vấn", "Education"],
-  ["Công việc", "Jobs"],
+  ["Công việc", "Work"],
   ["Người quen", "Acquaintances"],
   ["Sở thích", "Interests"],
   ["Điểm đến", "Destinations"],
@@ -27,7 +27,6 @@ I18N.add([
   ["Lên đầu", "Back to top"],
 
   // Home
-  ["Về mình", "About me"],
   ["Hà Nội, Việt Nam", "Hanoi, Vietnam"],
   ["Hà Nội", "Hanoi"],
   ["Câu lạc bộ yêu thích", "Favorite club"],

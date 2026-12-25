@@ -26,23 +26,28 @@
       years: "2017–2019", grade: "10–12", place: L("Mayer, Arizona, Mỹ", "Mayer, Arizona, USA"),
       text: L("Trường nội trú nằm giữa một trang trại ở Arizona, khởi đầu là lớp học một phòng cho con chủ trại và con người làm. Ở đây cưỡi ngựa cũng là một môn học. Trường đã đóng cửa năm 2025.", "A boarding school on an Arizona ranch that began as a one-room school for the children of the owners and the ranch hands. Horsemanship was a subject here. The school closed in 2025."),
       facts: [[L("Thành lập", "Founded"), 1929], [L("Đóng cửa", "Closed"), 2025]], tap: L("Cho ngựa nhảy", "Make the horse jump") },
-    { x: 7200, sky: "night", ride: "motorbike", cover: "#1d2f7a", name: L("RMIT Việt Nam", "RMIT Vietnam"), short: "RMIT", level: L("Đại học, chặng một", "University, part one"),
+    { x: 6600, sky: "autumn", ride: "bus", cover: "#7a1f2b", name: "Miami University", short: "Miami University", level: L("Đại học, kỳ mùa thu", "University, fall term"),
+      years: "2019", grade: "", place: L("Oxford, Ohio, Mỹ", "Oxford, Ohio, USA"),
+      text: L("Từ Arizona mình chuyển sang Ohio học kỳ mùa thu, rồi về Việt Nam cuối năm 2019. Trường tên Miami nhưng không ở Florida: tên lấy từ bộ tộc bản địa Miami từng sống ở vùng này.", "From Arizona I moved to Ohio for the fall term, then flew home to Vietnam at the end of 2019. It is called Miami but it is not in Florida: the name comes from the Miami Tribe, who once lived in the area."),
+      facts: [[L("Thành lập", "Founded"), 1809]], tap: L("Tung lá vàng", "Throw the autumn leaves") },
+    { x: 9000, sky: "night", ride: "motorbike", cover: "#1d2f7a", name: L("RMIT Việt Nam", "RMIT Vietnam"), short: "RMIT", level: L("Đại học, chặng một", "University, part one"),
       years: "2020–2021", grade: "", place: L("Việt Nam", "Vietnam"),
-      text: L("Về nước và vào đại học. RMIT là trường đại học nước ngoài đầu tiên ở Việt Nam, mở lớp ở Hà Nội từ năm 2004.", "Back in Vietnam and on to university. RMIT was the country’s first foreign-owned university and has taught in Hanoi since 2004."),
+      text: L("Về nước và học tiếp đại học. RMIT là trường đại học nước ngoài đầu tiên ở Việt Nam, mở lớp ở Hà Nội từ năm 2004.", "Back in Vietnam, and on with university. RMIT was the country’s first foreign-owned university and has taught in Hanoi since 2004."),
       facts: [[L("Có mặt ở Việt Nam", "In Vietnam since"), 2000]], tap: L("Bật tắt đèn", "Flip the lights") },
-    { x: 8400, sky: "dusk", ride: "motorbike", cover: "#b3122b", name: L("RMIT Việt Nam", "RMIT Vietnam"), short: "RMIT", level: L("Đại học, chặng hai", "University, part two"),
+    { x: 10200, sky: "dusk", ride: "motorbike", cover: "#b3122b", name: L("RMIT Việt Nam", "RMIT Vietnam"), short: "RMIT", level: L("Đại học, chặng hai", "University, part two"),
       years: "2023–2025", grade: "", place: L("Việt Nam", "Vietnam"),
-      text: L("Hai năm sau, mình quay lại học tiếp và tốt nghiệp năm 2025.", "Two years later I went back, finished what I had started and graduated in 2025."),
+      text: L("Sau một thời gian đi làm, mình quay lại học tiếp và tốt nghiệp năm 2025.", "After some time working I went back, finished what I had started and graduated in 2025."),
       facts: [[L("Tốt nghiệp", "Graduated"), 2025]], tap: L("Tung mũ tốt nghiệp", "Toss the caps") }
   ];
 
   // Question, number of the right school in SCHOOLS, what to say afterwards
-  var SCHOOLS = [0, 1, 2, 3, 4].map(function (i) { return STOPS[i].short; });
+  var SCHOOLS = [0, 1, 2, 3, 4, 5].map(function (i) { return STOPS[i].short; });
   var QUIZ = [
     [L("Trường nào khởi đầu là lớp học một phòng giữa trang trại?", "Which school began as a one-room classroom on a ranch?"), 3, L("Orme mở năm 1929, trên trang trại của nhà Orme.", "Orme opened in 1929 on the Orme family’s ranch.")],
     [L("Trường nào có nhà Bát Giác?", "Which school has an Octagon House?"), 2, L("Nhà Bát Giác của Chu Văn An nay là thư viện.", "Chu Văn An’s Octagon House is now its library.")],
     [L("Trường nào mang tên một nữ sĩ?", "Which school is named after a woman poet?"), 0, L("Đoàn Thị Điểm là nữ sĩ sống ở thế kỷ 18.", "Đoàn Thị Điểm lived in the 18th century.")],
-    [L("Trường nào mở lớp đầu tiên ở Việt Nam năm 2001?", "Which school taught its first class in Vietnam in 2001?"), 4, L("RMIT được thành lập ở Việt Nam năm 2000 và khai giảng lớp đầu năm 2001.", "RMIT was established in Vietnam in 2000 and began teaching in 2001.")],
+    [L("Trường nào mở lớp đầu tiên ở Việt Nam năm 2001?", "Which school taught its first class in Vietnam in 2001?"), 5, L("RMIT được thành lập ở Việt Nam năm 2000 và khai giảng lớp đầu năm 2001.", "RMIT was established in Vietnam in 2000 and began teaching in 2001.")],
+    [L("Trường nào mang tên một bộ tộc bản địa Mỹ?", "Which school is named after a Native American tribe?"), 4, L("Miami University ở Ohio, lấy tên từ bộ tộc Miami.", "Miami University, in Ohio, takes its name from the Miami Tribe.")],
     [L("Trường nào nằm trên phố Trần Huy Liệu?", "Which school is on Trần Huy Liệu Street?"), 1, L("Giảng Võ ở số 1A Trần Huy Liệu.", "Giảng Võ is at 1A Trần Huy Liệu.")]
   ];
 
@@ -86,6 +91,11 @@
     path("M-236 6V-112M-154 6V-112M-250 -108H-140", "none", ' stroke="#6b3d20" stroke-width="10" stroke-linecap="round"') + rect(-228, -98, 66, 24, "#f3dfc0", ' rx="3"') + '<text x="-195" y="-80" text-anchor="middle" font-size="17" font-weight="700" fill="#5b2a1c">ORME</text>' +
     path("M92 0v-34M136 0v-34M180 0v-34M224 0v-34M86 -26h146M86 -12h146", "none", ' stroke="#8a5a34" stroke-width="6" stroke-linecap="round"');
 
+  // Red brick, white columns and a bell tower
+  var brick = rect(-190, -130, 380, 130, "#a5422f") + path("M-204 -128L-170 -172H170L204 -128z", "#4d5560") + rect(-26, -246, 52, 84, "#fff") + path("M-34 -244L0 -300L34 -244z", "#4d5560") + circle(0, -206, 15, "#f6e7b8", ' stroke="#4d5560" stroke-width="3"') + path("M0 -206V-216M0 -206L7 -202", "none", ' stroke="#4d5560" stroke-width="3" stroke-linecap="round"') + path("M-74 -128L0 -166L74 -128z", "#fff") + rect(-70, -128, 140, 10, "#fff") +
+    rect(-62, -118, 124, 118, "#8c3526") + [-58, -28, 16, 46].map(function (x) { return rect(x, -118, 12, 118, "#fff"); }).join("") + path("M-14 0v-52a14 14 0 0 1 28 0v52z", "#fff") + rect(-10, -48, 20, 48, "#3b2a26") +
+    grid(3, 2, function (c, r) { return [-1, 1].map(function (side) { var x = side * (92 + c * 38); return rect(x - 13, -116 + r * 60, 26, 36, "#fff") + rect(x - 9, -112 + r * 60, 18, 28, "#33475c", ' class="ed-pane"'); }).join(""); });
+
   var campus = path("M-190 0V-170L-60 -210V0z", "#dfe4ee") + path("M-60 0V-286L80 -258V0z", "#f6f7fb") + path("M80 0V-150H200V0z", "#cdd4e3") +
     grid(3, 5, function (c, r) { return rect(-172 + c * 36, -146 + r * 27, 26, 15, "#37507f", ' class="ed-pane" style="--d: ' + ((c * 3 + r * 5) % 7) / 10 + 's"'); }) + grid(4, 7, function (c, r) { return rect(-46 + c * 31, -206 + r * 26, 22, 14, "#37507f", ' class="ed-pane" style="--d: ' + ((c * 5 + r * 3) % 8) / 10 + 's"'); }) + grid(3, 4, function (c, r) { return rect(94 + c * 35, -132 + r * 28, 25, 15, "#37507f", ' class="ed-pane" style="--d: ' + ((c + r * 4) % 6) / 10 + 's"'); }) +
     rect(-60, -34, 140, 34, "#2a3a62") + rect(-28, -30, 76, 30, "#9fc4e8", ' class="ed-pane"') + path("M-60 -40H80V-34H-60z", "#e61e2a") + '<text x="10" y="-228" text-anchor="middle" font-size="26" font-weight="800" fill="#e61e2a">RMIT</text>';
@@ -108,10 +118,11 @@
   var back = "";
   function town(from, to) { for (var x = from, i = 0; x < to; i++) { var w = 34 + i * 29 % 44, h = 40 + i * 53 % 110; back += rect(x, 440 - h, w + 1, h, "var(--far)"); x += w + (i % 4 ? 0 : 18); } }
   town(-20, 2660);
-  [[2790, 150, 230], [3140, 200, 150], [3420, 120, 300], [3830, 180, 150]].forEach(function (m) { var x = m[0], h = m[1]; back += path("M" + x + " 440L" + (x + 44) + " " + (440 - h) + "H" + (x + m[2]) + "L" + (x + m[2] + 60) + " 440z", "#b9643a") + path("M" + (x + 28) + " " + (440 - h * 0.6) + "H" + (x + m[2] + 24), "none", ' stroke="#d08850" stroke-width="9"'); });
-  town(4320, 6260);
+  [[2790, 150, 230], [3140, 200, 150], [3400, 120, 260], [3730, 170, 110]].forEach(function (m) { var x = m[0], h = m[1]; back += path("M" + x + " 440L" + (x + 44) + " " + (440 - h) + "H" + (x + m[2]) + "L" + (x + m[2] + 60) + " 440z", "#b9643a") + path("M" + (x + 28) + " " + (440 - h * 0.6) + "H" + (x + m[2] + 24), "none", ' stroke="#d08850" stroke-width="9"'); });
+  for (i = 0; i < 16; i++) back += circle(3990 + i * 82, 470, 70 + i * 37 % 40, i % 3 ? "#b98a4a" : "#c9793c");
+  town(5380, 7340);
 
-  var world = land(-20, 3680, "#6f9c57", "#5d5a60") + sea(3680, 4720) + land(4720, 6080, "#d59a5b", "#b0713f") + sea(6080, 7120) + land(7120, 9640, "#6f9c57", "#4c4b57") +
+  var world = land(-20, 3680, "#6f9c57", "#5d5a60") + sea(3680, 4720) + land(4720, 6080, "#d59a5b", "#b0713f") + land(6080, 7880, "#a3a35a", "#5d5a60") + sea(7880, 8920) + land(8920, 11440, "#6f9c57", "#4c4b57") +
     // Đoàn Thị Điểm
     at(730, 446, tree(-230, 0, 1.1, "#4c8a45") + at(0, 0, schoolhouse(300, 3, "#ffd978", "#fff")) + tree(205, 0, 1.25, "#3f7d3e") + pole(-178, 8, 190)) + at(625, 462, drum) +
     // Giảng Võ
@@ -120,9 +131,11 @@
     path("M2230 432H3640V474Q2940 500 2230 470z", "#4b9bb0") + grid(11, 2, function (c, r) { return rect(2270 + c * 118 + r * 40, 446 + r * 13, 50, 3, "#fff", ' opacity="0.5" rx="1.500"'); }) + at(2400 + 690, 446, '<path d="M-170 22Q0 -26 170 22z" fill="#6f9c57"/>' + octagon) + tree(2905, 450, 1.3, "#3f7d3e") + tree(3400, 456, 1, "#4c8a45") +
     // Orme
     cactus(4800 + 90, 462, 1.15) + cactus(4800 + 1080, 458, 1.3) + cactus(4800 + 330, 448, 0.7) + at(4800 + 745, 448, ranch) +
+    // Miami University, in autumn
+    tree(6330, 450, 1.1, "#c9793c") + at(6600 + 745, 448, brick) + tree(6600 + 520, 452, 1.35, "#d9582b") + tree(6600 + 980, 452, 1.5, "#e0a030") + tree(6600 + 150, 450, 1.1, "#e0a030") + tree(6600 + 1120, 454, 1, "#c9432b") +
     // RMIT, twice
-    at(7200 + 700, 448, campus, "ed-first") + tree(7200 + 480, 454, 0.9, "#4c8a45") + tree(7200 + 935, 452, 1.1, "#3f7d3e") +
-    at(8400 + 730, 448, campus) + at(8400 + 815, 468, party) + tree(8400 + 990, 452, 1.1, "#3f7d3e");
+    at(9000 + 700, 448, campus, "ed-first") + tree(9000 + 480, 454, 0.9, "#4c8a45") + tree(9000 + 935, 452, 1.1, "#3f7d3e") +
+    at(10200 + 730, 448, campus) + at(10200 + 815, 468, party) + tree(10200 + 990, 452, 1.1, "#3f7d3e");
 
   /* ---------- What you ride ---------- */
 
@@ -133,6 +146,7 @@
     bike: wheel(-36, 23) + wheel(40, 23) + path("M-36 -23L-12 -56H30L6 -23H-36M-12 -56L6 -23M30 -56L40 -23M26 -66H38", "none", ' stroke="#1f6fb2" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"') + at(-10, -58, path("M2 0L16 26", "none", ' stroke="#2a3350" stroke-width="11" stroke-linecap="round"') + rider("#fff", hair) + path("M8 -28L38 -10", "none", ' stroke="#fff" stroke-width="8" stroke-linecap="round"')),
     motorbike: wheel(-38, 20) + wheel(44, 20) + path("M-54 -34Q-44 -56 -8 -50L8 -34H22L34 -66L44 -62L36 -24H-20Q-38 -22 -54 -34z", "#b3122b") + path("M-44 -52H-4", "none", ' stroke="#1d1d24" stroke-width="9" stroke-linecap="round"') + circle(44, -58, 6, "#ffe9a8") + at(-14, -54, path("M2 0L22 14V28", "none", ' stroke="#2a3350" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"') + rider("#f3efe4", path("M-9 -54A14 14 0 0 1 19 -56z", "#f0c36d")) + path("M8 -28L46 -12", "none", ' stroke="#f3efe4" stroke-width="8" stroke-linecap="round"')),
     horse: '<g class="ed-horse"><path class="leg a" d="M-34 -48V0"/><path class="leg b" d="M-22 -48V0"/><path class="leg b" d="M26 -48V0"/><path class="leg a" d="M38 -48V0"/>' + path("M-48 -64Q-46 -84 0 -80Q30 -84 46 -100L62 -122L70 -128L72 -116L92 -98L86 -88L66 -94Q58 -66 44 -48Q0 -38 -40 -46Q-50 -52 -48 -64z", "#8a4b26") + path("M-47 -68Q-70 -60 -64 -22Q-54 -40 -44 -54z", "#3a1c0e") + path("M36 -94L60 -126L52 -92z", "#3a1c0e") + circle(72, -108, 2.5, "#000") + at(0, -80, path("M2 0L12 34", "none", ' stroke="#2f4f86" stroke-width="12" stroke-linecap="round"') + rider("#d9b48a", path("M-7 -60V-72Q-6 -80 5 -76Q16 -80 17 -72V-60z", "#6b3d20") + '<ellipse cx="6" cy="-60" rx="24" ry="5" fill="#59311a"/>') + path("M8 -28L38 -20", "none", ' stroke="#d9b48a" stroke-width="8" stroke-linecap="round"')) + "</g>",
+    bus: path("M-92 -28V-84Q-92 -92 -84 -92H50Q58 -92 60 -84L64 -58H88Q96 -58 96 -48V-20H-92z", "#f2b51d") + path("M-92 -40H96M-92 -28H96", "none", ' stroke="#1d1d24" stroke-width="4"') + [-82, -56, -30, -4, 22].map(function (x) { return rect(x, -82, 21, 24, "#cfe6f2", ' rx="3"'); }).join("") + circle(-20, -66, 8, "#f0c9a0") + path("M-28 -67A8 8 0 0 1 -12 -69z", "#1d1d24") + rect(48, -82, 9, 34, "#cfe6f2") + circle(92, -36, 5, "#fff3bf") + wheel(-54, 20) + wheel(60, 20),
     plane: path("M-120 -30Q-130 -44 -112 -46H70Q116 -42 124 -22Q110 -6 60 -6H-70Q-104 -10 -120 -30z", "#fff") + path("M-112 -44L-138 -92H-112L-78 -46z", "#b3122b") + path("M-14 -20L-58 34H-28L38 -18z", "#cfd6e2") + path("M4 -44L-22 -74H-2L34 -46z", "#cfd6e2") + path("M-118 -26H122Q112 -14 90 -10H-72Q-104 -12 -118 -26z", "#b3122b") + [-70, -48, -26, -4, 18, 40, 62].map(function (x) { return circle(x, -33, 5, "#37507f"); }).join("") + path("M88 -38Q106 -34 112 -28H88z", "#37507f")
   };
 
@@ -167,7 +181,7 @@
     '<section><details class="notes"><summary>' + L("Ghi chú và nguồn", "Notes and sources") + "</summary><p>" +
     L("Năm học cấp 1 và cấp 2 được tính ngược từ kỳ đầu cấp 3 (2016) theo hệ 5 + 4 năm. Tranh chỉ mang tính minh họa, không vẽ theo kiến trúc thật của các trường.", "The primary and lower secondary years are counted back from the first term of high school (2016), at 5 + 4 years. The drawings are illustrations and do not follow the schools’ real architecture.") + '</p><p class="sources">' + [
       ["https://tapchitoaan.vn/ha-noi-truong-tieu-hoc-doan-thi-diem-ngoi-truong-cua-uoc-mo-va-long-nhan-ai12139.html", "Đoàn Thị Điểm"], ["https://daimo.namtuliem.hanoi.gov.vn/documents/2171496/9590992/Tr%C3%ADch+ngang+Anh+h%C3%B9ng+Lao+%C4%91%E1%BB%99ng.pdf/ac8ac2c0-c294-4236-b99a-8f632ad7661f", L("Đoàn Thị Điểm: năm thành lập", "Đoàn Thị Điểm: founding year")],
-      ["https://daibieunhandan.vn/ha-noi-tach-truong-thcs-giang-vo-thanh-2-truong-voi-mo-hinh-chat-luong-cao-10334406.html", "Giảng Võ"], ["https://en.wikipedia.org/wiki/Chu_V%C4%83n_An_High_School,_Hanoi", "Chu Văn An"], ["https://en.wikipedia.org/wiki/The_Orme_School", "The Orme School"], ["https://www.rmit.edu.vn/about-us/why-choose-rmit/our-heritage", "RMIT"]
+      ["https://daibieunhandan.vn/ha-noi-tach-truong-thcs-giang-vo-thanh-2-truong-voi-mo-hinh-chat-luong-cao-10334406.html", "Giảng Võ"], ["https://en.wikipedia.org/wiki/Chu_V%C4%83n_An_High_School,_Hanoi", "Chu Văn An"], ["https://en.wikipedia.org/wiki/The_Orme_School", "The Orme School"], ["https://miamioh.edu/about-miami/history-traditions/index.html", "Miami University"], ["https://en.wikipedia.org/wiki/Miami_University", "Miami University (Wikipedia)"], ["https://www.rmit.edu.vn/about-us/why-choose-rmit/our-heritage", "RMIT"]
     ].map(function (s) { return '<a href="' + s[0] + '">' + s[1] + "</a>"; }).join(" ") + "</p></details></section></div>";
 
   /* ---------- Travelling ---------- */
@@ -175,14 +189,14 @@
   var layers = all("[data-layer]"), wheels = all(".ed-wheel"), ride = $(".ed-ride"), hero = $(".ed-hero");
   var here = 0, camera = 0, frame = 0, touring = 0;
 
-  function overSea(x) { return (x > 2760 && x < 4560) || (x > 5160 && x < 6960); }
+  function overSea(x) { return (x > 2760 && x < 4560) || (x > 6960 && x < 8760); }
 
   // Puts the picture at x. lift is 0 on the ground and 1 high in the air.
   function draw(x) {
     camera = x;
     layers.forEach(function (g) { g.setAttribute("transform", "translate(" + -x * +g.dataset.layer + " 0)"); });
     wheels.forEach(function (w) { w.setAttribute("transform", "rotate(" + x * 2.6 % 360 + ")"); });
-    var from = x < 4800 ? 2760 : 5160, lift = overSea(x) ? Math.sin(Math.PI * (x - from) / 1800) : 0;
+    var from = x < 4800 ? 2760 : 6960, lift = overSea(x) ? Math.sin(Math.PI * (x - from) / 1800) : 0;
     ride.setAttribute("transform", "translate(500 " + (526 - Math.min(1, lift * 1.5) * 250) + ") rotate(" + (overSea(x) ? -12 * Math.cos(Math.PI * (x - from) / 1800) : 0) + ")");
     var land = STOPS.reduce(function (a, s) { return Math.abs(s.x - x) < Math.abs(a.x - x) ? s : a; });
     ride.dataset.now = overSea(x) ? "plane" : land.ride;
@@ -219,7 +233,7 @@
     $(".ed-card").innerHTML = '<div class="ed-book" style="--cover: ' + s.cover + '"><dl><dt class="ed-label">' + L("Nhãn vở", "Notebook") + "</dt>" +
       field(L("Họ tên", "Name"), "Minh Nguyen") + field(L("Trường", "School"), s.short) + field(L("Lớp", "Grade"), s.grade) + field(L("Năm", "Years"), s.years) + "</dl></div>" +
       "<div><h2>" + s.name + '</h2><p class="ed-place">' + s.place + "</p><p>" + s.text + '</p><dl class="numbers">' + s.facts.map(function (f) { return "<div><dt>" + f[0] + "</dt><dd>" + f[1] + "</dd></div>"; }).join("") + '</dl><div class="ed-actions">' +
-      (still && i !== 0 && i !== 4 ? "" : button("tap", i, s.tap, "play")) + (i ? button("stop", i - 1, L("Trường trước", "Previous"), "chip") : "") + (i < STOPS.length - 1 ? button("stop", i + 1, L("Trường tiếp theo", "Next school"), "chip") : "") + button("tour", "", touring ? L("Dừng", "Stop") : L("Đi cả chặng đường", "Take the whole trip"), "chip") + "</div></div>";
+      (still && i !== 0 && i !== 5 ? "" : button("tap", i, s.tap, "play")) + (i ? button("stop", i - 1, L("Trường trước", "Previous"), "chip") : "") + (i < STOPS.length - 1 ? button("stop", i + 1, L("Trường tiếp theo", "Next school"), "chip") : "") + button("tour", "", touring ? L("Dừng", "Stop") : L("Đi cả chặng đường", "Take the whole trip"), "chip") + "</div></div>";
     travel(s.x, done);
   }
 
@@ -257,7 +271,7 @@
 
   // Small pieces that fly or fall over the picture, then go away
   function throwIn(kind, count) {
-    var colors = kind === "petal" ? ["#e23a26", "#f2583a", "#ff8a5c"] : ["#f0c36d", "#e61e2a", "#8fd3f0", "#fff"];
+    var colors = kind === "petal" ? ["#e23a26", "#f2583a", "#ff8a5c"] : kind === "leaf" ? ["#d9582b", "#e0a030", "#c9432b", "#f2c14e"] : ["#f0c36d", "#e61e2a", "#8fd3f0", "#fff"];
     for (var i = 0; i < count; i++) {
       var p = document.createElement("i");
       p.className = kind;
@@ -279,8 +293,9 @@
     if (i === 1) { replay($(".ed-flame"), "shake"); throwIn("petal", 34); }
     if (i === 2) throwIn("paper", 1);
     if (i === 3) replay($(".ed-hop"), "jump");
-    if (i === 4) hero.classList.toggle("lights-off");
-    if (i === 5 && !still) { throwIn("cap", 7); throwIn("bit", 44); }
+    if (i === 4) throwIn("leaf", 40);
+    if (i === 5) hero.classList.toggle("lights-off");
+    if (i === 6 && !still) { throwIn("cap", 7); throwIn("bit", 44); }
   }
 
   /* ---------- Two clocks ---------- */
@@ -310,7 +325,7 @@
   var asked = 0, right = 0;
   function ask() {
     if (asked === QUIZ.length) {
-      var mark = right * 2;
+      var mark = Math.round(right / QUIZ.length * 10);
       $(".ed-paper").innerHTML = '<div class="ed-mark"><b>' + mark + "</b></div><h3>" + (mark === 10 ? L("Điểm mười! Bạn thuộc đường đi học của mình rồi đấy.", "Full marks! You know my way to school.") : mark >= 6 ? L("Khá lắm! Xem lại chặng đường phía trên một chút nữa nhé.", "Well done! One more look at the trip above and you have it.") : L("Phải học lại bài rồi. Lên đầu trang ôn một vòng nhé!", "Time to revise. Take the trip at the top once more!")) + "</h3><p>" + L("Đúng " + right + " trên " + QUIZ.length + " câu, thang điểm 10.", right + " of " + QUIZ.length + " right, marked out of 10.") + '</p><div class="ed-options">' + button("retry", "", L("Làm lại", "Try again"), "ed-option") + "</div>";
       return;
     }

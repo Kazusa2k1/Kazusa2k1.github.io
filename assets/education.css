@@ -4,6 +4,7 @@
 
 .ed-hero, .ed-sky { --top: #3d8fd0; --low: #d3ecf6; --far: #9dbccb; --sun: #fff3bf; }
 .ed-hero[data-sky="dawn"], .ed-sky[data-sky="dawn"] { --top: #6f8fd0; --low: #ffdcb0; --far: #b9a8bd; --sun: #ffe08a; }
+.ed-hero[data-sky="autumn"] { --top: #5a93c9; --low: #ffe6bf; --far: #cbb7a4; --sun: #ffe9a8; }
 .ed-hero[data-sky="desert"] { --top: #3f86c4; --low: #ffd9a0; --far: #c9b39a; --sun: #fff0b0; }
 .ed-hero[data-sky="dusk"], .ed-sky[data-sky="dusk"] { --top: #5a2d62; --low: #ff9a56; --far: #7a3d55; --sun: #ffb347; }
 .ed-hero[data-sky="night"], .ed-sky[data-sky="night"] { --top: #0a1030; --low: #2b3a70; --far: #1b2650; --sun: #f7f1d5; }
@@ -25,7 +26,7 @@
 .ed-ship { animation: ed-bob 4s ease-in-out infinite; transform-box: fill-box; }
 
 [data-ride] { display: none; }
-[data-now="bike"] [data-ride="bike"], [data-now="motorbike"] [data-ride="motorbike"], [data-now="horse"] [data-ride="horse"], [data-now="plane"] [data-ride="plane"] { display: inline; }
+[data-now="bike"] [data-ride="bike"], [data-now="motorbike"] [data-ride="motorbike"], [data-now="horse"] [data-ride="horse"], [data-now="bus"] [data-ride="bus"], [data-now="plane"] [data-ride="plane"] { display: inline; }
 .ed-ride.back .ed-hop { transform: scaleX(-1); }
 .ed-hop.jump { animation: ed-jump 1s cubic-bezier(0.3, 0, 0.6, 1); }
 .ed-horse .leg { fill: none; stroke: #6f3a1c; stroke-width: 10; stroke-linecap: round; transform-origin: 50% 0; transform-box: fill-box; }
@@ -44,6 +45,7 @@
 .ed-fx { position: absolute; inset: 0; pointer-events: none; }
 .ed-fx i { position: absolute; }
 .ed-fx .petal { left: calc(30% + var(--x) * 32%); top: calc(42% + var(--y) * 14%); width: 12px; height: 9px; border-radius: 70% 20% 70% 30%; background: var(--c); animation: ed-fall 2.4s var(--wait) ease-in both; }
+.ed-fx .leaf { left: calc(38% + var(--x) * 34%); top: 74%; width: 15px; height: 11px; border-radius: 80% 10% 80% 10%; background: var(--c); animation: ed-burst 3s var(--wait) cubic-bezier(0.2, 0.7, 0.5, 1) both; }
 .ed-fx .bit { left: 60%; top: 78%; width: 8px; height: 14px; background: var(--c); animation: ed-burst 2.6s var(--wait) cubic-bezier(0.2, 0.7, 0.5, 1) both; }
 .ed-fx .cap { left: calc(52% + var(--x) * 22%); top: 72%; width: 54px; height: 26px; background: #1c1c28; clip-path: polygon(50% 0, 100% 38%, 76% 56%, 76% 92%, 50% 100%, 24% 92%, 24% 56%, 0 38%); animation: ed-toss 2.2s var(--wait) ease-in-out both; }
 .ed-fx .paper { left: 34%; top: 58%; width: 74px; height: 40px; background: linear-gradient(170deg, #fff 55%, #cfd6e2 56%); clip-path: polygon(0 0, 100% 45%, 34% 60%, 26% 100%, 20% 52%); animation: ed-glide 3.4s ease-in-out both; }
@@ -61,7 +63,7 @@
 /* ---------- Stops ---------- */
 
 .ed-steps { background: var(--nav); }
-.ed-steps ol { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); margin: 0; padding: 14px 0 16px; list-style: none; }
+.ed-steps ol { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); margin: 0; padding: 14px 0 16px; list-style: none; }
 .ed-steps li { position: relative; }
 .ed-steps li + li::before { content: ""; position: absolute; top: 13px; right: 50%; width: 100%; border-top: 3px dashed #7a4a3c; }
 .ed-steps li.past + li::before { border-top-style: solid; border-color: var(--gold); }

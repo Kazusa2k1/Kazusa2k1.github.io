@@ -1,0 +1,156 @@
+/* Work page. Shared pieces (.travel, .wrap, .chip, .play, .quiet) come from destinations.css. */
+
+.wk-hero { overflow: hidden; background: radial-gradient(ellipse at 50% 30%, #a3483a, #5c1414 75%); }
+.work .wk-hero h1 { padding-top: 28px; font-size: clamp(42px, 6vw, 72px); line-height: 1.15; }
+.wk-lead { margin: 6px 0 22px; }
+
+/* ---------- The monitor ---------- */
+
+.wk-monitor { max-width: 1080px; margin: 0 auto; border: 14px solid #23232b; border-bottom-width: 26px; border-radius: 16px; background: linear-gradient(160deg, #24365e, #6c4a7c 55%, #e08a5a); box-shadow: 0 20px 50px rgb(0 0 0 / 0.45); scroll-margin-top: 64px; }
+.wk-menubar { display: flex; justify-content: space-between; padding: 4px 16px; background: rgb(12 12 24 / 0.75); font-size: 15px; font-variant-numeric: tabular-nums; }
+.wk-desktop { display: grid; grid-template-columns: 124px minmax(0, 1fr); gap: 20px; padding: 20px 24px 26px 14px; }
+.wk-icons { display: flex; flex-direction: column; gap: 6px; }
+.travel .wk-icon { display: block; width: 100%; padding: 8px 4px; border: 0; border-radius: 8px; background: none; color: #fff; font-size: 15px; line-height: 1.3; text-align: center; text-shadow: 0 1px 4px rgb(0 0 0 / 0.8); }
+.wk-icon i { display: grid; place-items: center; width: 52px; height: 52px; margin: 0 auto 5px; border-radius: 13px; box-shadow: 0 4px 10px rgb(0 0 0 / 0.35); font: 700 26px/1 var(--font-body); transition: transform 0.2s ease; }
+.wk-icon:hover i { transform: translateY(-4px); }
+.travel .wk-icon[aria-pressed="true"] { background: rgb(0 0 0 / 0.42); }
+.wk-window { overflow: hidden; min-height: 640px; border-radius: 10px; background: #fffdf8; color: #2a1a1a; box-shadow: 0 16px 40px rgb(0 0 0 / 0.45); }
+.wk-window.opened { animation: wk-open 0.35s ease-out; transform-origin: 0 40%; }
+.wk-title { display: flex; align-items: center; gap: 7px; min-height: 38px; padding: 4px 14px; color: #fff; font-size: 16px; font-weight: 600; line-height: 1.3; }
+.wk-title i { flex: none; width: 12px; height: 12px; border-radius: 50%; background: rgb(255 255 255 / 0.55); }
+.wk-title span { margin-left: 8px; }
+.wk-window > svg { display: block; width: 100%; height: 250px; }
+.wk-body { padding: 22px 28px 26px; }
+.travel .wk-body h2 { margin: 0; color: #2a1a1a; font-size: 32px; }
+.wk-body p { margin: 0 0 10px; line-height: 1.6; }
+.wk-body .wk-dates { color: #6d4444; font-size: 16px; }
+.wk-body ul { margin: 14px 0 0; padding: 0; list-style: none; }
+.wk-body li { position: relative; padding: 4px 0 4px 34px; line-height: 1.5; }
+.wk-body li::before { content: ""; position: absolute; left: 0; top: 8px; width: 20px; height: 20px; border-radius: 5px; background: #2f8a4c; }
+.wk-body li::after { content: ""; position: absolute; left: 7px; top: 10px; width: 6px; height: 11px; border: solid #fff; border-width: 0 3px 3px 0; transform: rotate(42deg); }
+.opened .wk-body li::after { animation: wk-tick 0.3s calc(0.35s + var(--i) * 0.16s) backwards; }
+.wk-things { display: block; width: 100%; min-width: 900px; margin-left: 50%; transform: translateX(-50%); overflow: visible; }
+
+@keyframes wk-open { from { opacity: 0; transform: scale(0.9); } }
+@keyframes wk-tick { from { opacity: 0; transform: rotate(42deg) scale(2.4); } }
+@keyframes wk-spin { to { transform: rotate(360deg); } }
+@keyframes wk-bounce { 50% { transform: translateY(-7px); } }
+@keyframes wk-dash { to { stroke-dashoffset: -32; } }
+@keyframes wk-sound { 50% { transform: scaleY(0.35); } }
+@keyframes wk-play { to { transform: translateX(560px); } }
+@keyframes wk-grow { from { opacity: 0; transform: scaleY(0); } }
+@keyframes wk-steam { 0%, 100% { opacity: 0; } 50% { opacity: 0.8; } }
+.wk-bot { animation: wk-bounce 2s var(--d) ease-in-out infinite; }
+.wk-flow { animation: wk-dash 1s linear infinite; }
+.wk-wave { transform-box: fill-box; transform-origin: center; animation: wk-sound 1.1s var(--d) ease-in-out infinite; }
+.wk-head { animation: wk-play 9s linear infinite; }
+.wk-blades { animation: wk-spin 5s var(--d) linear infinite; }
+.wk-leaf { transform-box: fill-box; transform-origin: center; animation: wk-bounce 3s var(--d) ease-in-out infinite; }
+.wk-candle { transform-box: fill-box; transform-origin: center; animation: wk-grow 0.4s var(--d) backwards; }
+.wk-steam path { animation: wk-steam 3s ease-in-out infinite; }
+.wk-steam path + path { animation-delay: -1.5s; }
+
+/* ---------- Agents ---------- */
+
+.wk-pick { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+.wk-stages { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; margin: 0 0 16px; padding: 0; list-style: none; }
+.wk-stages li { display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 8px 14px; border: 2px solid transparent; border-radius: 8px; background: var(--nav); color: var(--cream); font-size: 16px; line-height: 1.2; }
+.wk-stages i { flex: none; width: 18px; height: 18px; border: 3px solid #8a5c50; border-radius: 50%; }
+.wk-stages .busy { border-color: var(--gold); color: #fff; }
+.wk-stages .busy i { border-color: var(--gold) transparent var(--gold) var(--gold); animation: wk-spin 0.9s linear infinite; }
+.wk-stages .wait { border-color: var(--gold); border-style: dashed; color: #fff; }
+.wk-stages .wait i { border-color: var(--gold); background: var(--gold); }
+.wk-stages .done i { border-color: #3fb970; background: #3fb970; }
+.wk-factory { display: grid; grid-template-columns: minmax(0, 1fr) 250px; gap: 24px; align-items: stretch; }
+.wk-log { display: flex; flex-direction: column; min-height: 420px; border-radius: 10px; background: #140a0a; }
+.wk-lines { flex: 1; max-height: 340px; padding: 20px 24px; overflow-y: auto; font: 16px/1.6 Consolas, "Cascadia Mono", Menlo, monospace; }
+.wk-lines p { margin: 0 0 8px; }
+.wk-lines b { color: #8ff0d0; }
+.wk-lines .you b { color: var(--gold); }
+.wk-gate { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; min-height: 76px; padding: 12px 24px; border-top: 1px solid #4a2a2a; }
+.wk-gate p { flex: 1 1 260px; margin: 0; line-height: 1.5; }
+.wk-phone { padding: 14px 12px; border-radius: 30px; background: #23232b; }
+.wk-phone > div { display: flex; flex-direction: column; justify-content: center; height: 100%; min-height: 390px; padding: 24px 18px; border-radius: 20px; background: #35353f; text-align: center; }
+.wk-phone h3 { margin: 0 0 14px; font-size: 23px; line-height: 1.3; }
+.wk-phone output { min-height: 60px; font-size: 18px; line-height: 1.5; }
+.travel .wk-phone button { min-height: 52px; padding: 10px; border: 0; border-radius: 12px; font-weight: 700; }
+.wk-phone .sketch { background: #fffef8; color: #444; }
+.wk-phone .sketch button { border: 2px dashed #888; background: none; color: #444; }
+.wk-phone .built, .wk-phone .live { background: linear-gradient(#ffe9c2, #ffd08a); color: #3a1a0a; }
+.wk-phone .built button, .wk-phone .live button { background: #800000; color: #fff; }
+.wk-phone .built button { opacity: 0.6; }
+.wk-phone .live button:active { transform: scale(0.95); }
+
+/* ---------- Vibe code ---------- */
+
+.wk-vibe { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); overflow: hidden; border-radius: 10px; }
+.wk-vibe pre { height: 380px; margin: 0; padding: 22px 26px; overflow: auto; background: #140a0a; color: #ffe2b0; font: 16px/1.6 Consolas, "Cascadia Mono", Menlo, monospace; white-space: pre-wrap; }
+.wk-vibe pre::after { content: ""; display: inline-block; width: 9px; height: 19px; background: var(--gold); vertical-align: text-bottom; animation: wk-blink 1.1s steps(2) infinite; }
+@keyframes wk-blink { 50% { opacity: 0; } }
+.wk-preview { display: grid; place-items: center; min-height: 380px; padding: 24px; overflow: hidden; background: #cfc6b8; }
+/* This card is the one the typed CSS changes */
+.wk-card { width: min(100%, 320px); padding: 30px 26px; border: 1px solid #999; background: #fff; color: #222; text-align: center; transition: all 0.6s ease; }
+.wk-card h3 { margin: 0 0 8px; font-size: 28px; }
+.wk-card p { margin: 0 0 18px; line-height: 1.5; }
+.travel .wk-card button { padding: 6px 14px; border: 1px solid #777; border-radius: 6px; background: #eee; color: #222; font-size: 16px; transition: all 0.6s ease; }
+@keyframes sway { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
+
+/* ---------- Work and study ---------- */
+
+.wk-legend { display: flex; gap: 22px; margin: 0 0 12px; padding: 0; list-style: none; font-size: 16px; }
+.wk-legend li::before { content: ""; display: inline-block; width: 22px; height: 12px; margin-right: 8px; border-radius: 4px; background: #c98a1e; vertical-align: -1px; }
+.wk-legend .study-bar::before { background: #3b8fc6; }
+.wk-gantt { padding: 16px 20px; border-radius: 10px; background: var(--nav); }
+.travel .wk-row { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 20px; align-items: center; width: 100%; min-height: 56px; padding: 4px 8px; border: 0; border-radius: 6px; background: none; text-align: left; font-size: 16px; line-height: 1.35; }
+.travel button.wk-row:hover { background: var(--nav-active); }
+.wk-row strong, .wk-row small { display: block; }
+.wk-row small { color: var(--cream); font-size: 15px; font-variant-numeric: tabular-nums; }
+.wk-row > div { position: relative; height: 24px; }
+.wk-row i { position: absolute; top: 4px; height: 16px; border-radius: 4px; }
+.wk-row i.work { background: #c98a1e; }
+.wk-row i.study { background: #3b8fc6; }
+.travel .wk-years { min-height: 30px; }
+.wk-years b { position: absolute; color: var(--cream); font-size: 14px; font-weight: 400; }
+.travel .wk-small { margin-top: 12px; }
+
+/* ---------- Skills ---------- */
+
+.wk-skills { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap); margin: 0; padding: 0; list-style: none; }
+.wk-skills li { padding: 22px; border-radius: 10px; background: var(--paper); color: var(--ink); transition: transform 0.25s ease; }
+.wk-skills li:hover { transform: translateY(-6px) rotate(-1deg); }
+.wk-skills h3 { width: fit-content; margin: 0 0 12px; padding: 3px 12px; border-radius: 6px; background: var(--c); color: #fff; font-size: 20px; line-height: 1.5; }
+.wk-skills p { margin: 0 0 8px; font-size: 17px; line-height: 1.5; }
+
+.work :focus-visible { outline-color: var(--gold); }
+.work.still *, .work.still *::before, .work.still *::after { animation: none !important; transition: none !important; }
+
+@media (max-width: 900px) {
+  .wk-stages { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .wk-vibe { grid-template-columns: minmax(0, 1fr); }
+  .wk-vibe pre { height: 260px; }
+  .wk-skills { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 700px) {
+  .wk-monitor { border-width: 8px 8px 16px; }
+  .wk-desktop { grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 12px 8px; }
+  .wk-icons { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 2px; }
+  .travel .wk-icon { padding: 6px 1px; font-size: 13px; }
+  .wk-icon i { width: 42px; height: 42px; font-size: 21px; }
+  .wk-window { min-height: 0; }
+  .wk-window > svg { height: 140px; }
+  .wk-body { padding: 18px 16px 20px; }
+  .travel .wk-body h2 { font-size: 27px; }
+  .wk-factory { grid-template-columns: minmax(0, 1fr); }
+  .wk-phone { width: 250px; margin: 0 auto; }
+  .wk-stages li { gap: 6px; padding: 8px 7px; font-size: 14px; }
+  .wk-stages i { width: 14px; height: 14px; }
+  .wk-lines { padding: 16px; }
+  .wk-gate { padding: 12px 16px; }
+  .wk-gantt { padding: 12px 6px; }
+  .travel .wk-row { grid-template-columns: 116px minmax(0, 1fr); gap: 8px; }
+  .wk-row small { font-size: 13px; }
+  .wk-years b:nth-child(even) { display: none; }
+}
+
+@media (max-width: 480px) { .wk-skills { grid-template-columns: minmax(0, 1fr); } }
