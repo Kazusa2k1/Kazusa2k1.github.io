@@ -17,7 +17,7 @@ const TABS_AT_ONCE = 4;
 // Extra steps for pages whose text only shows after some use. Each one runs in the page.
 //   click(selector)  clicks every match, one after another, with time for the text to appear
 const STEPS = {
-  "acqua.html": [`await click("[data-photo]")`, `await click(".tabs [data-open]")`],
+  "acqua.html": [`await click("[data-photo]")`, `await click(".tabs [data-open]")`, `for (let i = 0; i < 3; i++) { await click('[data-iw="roll"]'); await tick(); await tick(); }`],
   "quiz.html": [`for (let i = 0; i < 10; i++) { document.querySelector('[data-qz="answer"]').click(); await tick(); document.querySelector('[data-qz="next"]').click(); await tick(); }`, `await click('[data-qz="copy"]'); await click('[data-qz="again"]')`],
   "work.html": [`await click("[data-wk]")`, `await click("[data-photo]")`],
   "education.html": [`await click("[data-edu]")`, `await click('[data-edu="stop"][data-value="2"]'); await click("[data-photo]")`],

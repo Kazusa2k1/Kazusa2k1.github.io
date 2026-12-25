@@ -1,0 +1,97 @@
+/* Drawn scenes on a friend's board (acqua-scenes.js). The still picture is the end of each entrance, so it is complete without motion. */
+
+.iw-print { margin: 0; }
+.iw { display: block; width: 100%; height: auto; font-family: var(--font-body); }
+/* Only for the moving parts: on a group with a transform of its own it would shift the drawing */
+.iw [class] { transform-box: fill-box; }
+.iw .iw-meteor { transform-box: view-box; }
+
+.iw-roll { display: grid; justify-items: center; gap: 8px; padding: 8px 0 4px; }
+.travel .iw-roll button { min-height: 46px; padding: 8px 22px; border: 0; border-radius: 8px; background: #8a0d1c; color: #fff; font-weight: 600; font-size: 17px; }
+.travel .iw-roll button:hover { background: #b3122b; }
+.travel .iw-roll button[aria-disabled] { opacity: 0.6; cursor: default; }
+.iw-roll button:focus-visible { outline: 3px solid #8a0d1c; outline-offset: 3px; }
+.iw-roll p { min-height: 3em; margin: 0; font-size: 17px; line-height: 1.5; text-align: center; text-wrap: balance; }
+
+/* The roll */
+.iw-dark, .iw-meteor, .iw-flash { opacity: 0; }
+.iw-dark, .iw-banner { transition: opacity 0.3s; }
+.rolling .iw-dark { opacity: 0.55; }
+.open .iw-dark { opacity: 0.8; }
+.iw-cards, .open .iw-banner, .open .iw-paw { opacity: 0; }
+.open .iw-cards { opacity: 1; }
+.iw-paw { transition: opacity 0.3s; }
+
+/* ---------- Motion ---------- */
+
+.iw-live:not(.on) .iw-walk { transform: translateX(330px); }
+.iw-live:not(.on) .iw-pop { opacity: 0; }
+
+.on .iw-walk { animation: iw-walk 2.4s cubic-bezier(0.3, 0.5, 0.4, 1) backwards; }
+.on .iw-leg { transform-origin: 50% 0; animation: iw-leg 0.3s ease-in-out 8 alternate; }
+.on .iw-leg.b { animation-direction: alternate-reverse; }
+.on .iw-lean { transform-origin: 50% 100%; animation: iw-lean 1.6s ease-in-out 2.4s infinite alternate; }
+.on .iw-pop { transform-origin: 20% 100%; animation: iw-pop 0.5s cubic-bezier(0.3, 1.6, 0.5, 1) 2.2s backwards; }
+.on .iw-spark { transform-origin: center; animation: iw-spark 2.5s ease-out var(--d) infinite backwards; }
+.on .iw-eyes { transform-origin: center; animation: iw-blink 4.6s infinite; }
+.on .iw-ear { transform-origin: 70% 100%; animation: iw-ear 5s infinite; }
+.on .iw-tail { transform-origin: 0 90%; animation: iw-tail 0.5s ease-in-out infinite alternate; }
+.on .iw-cloud { animation: iw-cloud 9s ease-in-out infinite alternate; }
+.on .iw-star { animation: iw-star 2s ease-in-out var(--d) infinite alternate; }
+.on .iw-steam { animation: iw-steam 2.6s ease-out infinite; }
+.on .iw-steam.late { animation-delay: 1.2s; }
+.on .iw-lamp { transform-box: view-box; transform-origin: 150px 0; animation: iw-lamp 3.2s ease-in-out infinite alternate; }
+.on .iw-lamp.b { transform-origin: 410px 0; animation-direction: alternate-reverse; }
+.on .iw-cheers { transform-origin: 100% 50%; animation: iw-cheers 2.2s ease-in-out infinite; }
+.on .iw-stamp { transform-origin: center; animation: iw-stamp 4s ease-in infinite; }
+
+/* One school day in 10 seconds: two breaks, at 20–40% and 60–80% */
+.iw-hand { transform: translateX(123px); }
+.on .iw-hand { animation: iw-hand 10s linear infinite; }
+.on .iw-meet { animation: iw-meet 10s ease-in-out infinite; }
+.on .iw-meet.b { --from: 200px; }
+.on .iw-bump { transform-origin: 50% 100%; animation: iw-bump 10s infinite; }
+
+.on .iw-send { --x: -46px; animation: iw-send 7s ease-in-out infinite backwards; }
+.on .iw-send.b { --x: 46px; animation-delay: 2.2s; }
+.on .iw-send.c { animation-delay: 4.4s; }
+.on .iw-dot { animation: iw-dot 0.5s ease-in-out var(--d) infinite alternate; }
+
+.on .iw-ride { animation: iw-ride 7s linear infinite; }
+.on .iw-wheel { transform-origin: center; animation: iw-turn 0.5s linear infinite; }
+.on .iw-neon { animation: iw-neon 6s infinite; }
+
+.on .iw-shenhe { animation: iw-float 3s ease-in-out infinite alternate; }
+.on .iw-paw { animation: iw-paw 1.8s ease-in-out infinite; }
+.on .rolling .iw-paw { opacity: 0; animation: none; }
+.on .rolling .iw-meteor { animation: iw-meteor 1.4s cubic-bezier(0.5, 0, 0.9, 0.6); }
+.on .rolling .iw-flash { transform-origin: center; animation: iw-flash 0.6s ease-in 1.1s; }
+.on .iw-card { transform-origin: center; animation: iw-card 0.45s cubic-bezier(0.3, 1.4, 0.5, 1) var(--d) backwards; }
+
+@keyframes iw-walk { from { transform: translateX(330px); } }
+@keyframes iw-leg { from { transform: rotate(16deg); } to { transform: rotate(-16deg); } }
+@keyframes iw-lean { to { transform: rotate(-5deg); } }
+@keyframes iw-pop { from { opacity: 0; transform: scale(0.2); } }
+@keyframes iw-spark { 0% { opacity: 0; transform: translateY(14px) scale(0.3); } 35% { opacity: 1; } 100% { opacity: 0; transform: translateY(-46px) scale(1.1) rotate(60deg); } }
+@keyframes iw-blink { 0%, 94%, 100% { transform: scaleY(1); } 97% { transform: scaleY(0.1); } }
+@keyframes iw-ear { 0%, 84%, 92%, 100% { transform: rotate(0); } 88%, 96% { transform: rotate(-12deg); } }
+@keyframes iw-tail { from { transform: rotate(-8deg); } to { transform: rotate(14deg); } }
+@keyframes iw-cloud { to { transform: translateX(46px); } }
+@keyframes iw-star { to { opacity: 0.35; } }
+@keyframes iw-steam { 0% { opacity: 0; transform: translateY(8px); } 40% { opacity: 1; } 100% { opacity: 0; transform: translateY(-10px); } }
+@keyframes iw-lamp { from { transform: rotate(-3deg); } to { transform: rotate(3deg); } }
+@keyframes iw-cheers { 0%, 60%, 100% { transform: rotate(0); } 80% { transform: rotate(12deg); } }
+@keyframes iw-stamp { 0%, 30% { opacity: 0; transform: scale(3) translateY(-10px); } 42%, 100% { opacity: 1; transform: none; } }
+@keyframes iw-hand { from { transform: none; } to { transform: translateX(402px); } }
+@keyframes iw-meet { 0%, 18%, 44%, 58%, 84%, 100% { transform: translateX(var(--from, -200px)); } 25%, 38%, 65%, 78% { transform: none; } }
+@keyframes iw-bump { 0%, 25%, 36%, 65%, 76%, 100% { opacity: 0; transform: scale(0.3); } 27%, 33%, 67%, 73% { opacity: 1; transform: none; } }
+@keyframes iw-send { 0% { opacity: 0; transform: translate(var(--x), 60px) scale(0.4); } 14%, 76% { opacity: 1; transform: none; } 90%, 100% { opacity: 0; transform: translateY(-26px); } }
+@keyframes iw-dot { to { transform: translateY(-5px); } }
+@keyframes iw-ride { from { transform: translateX(-420px); } to { transform: translateX(420px); } }
+@keyframes iw-turn { to { transform: rotate(360deg); } }
+@keyframes iw-neon { 0%, 90%, 94%, 100% { opacity: 1; } 92%, 96% { opacity: 0.45; } }
+@keyframes iw-float { to { transform: translateY(-8px); } }
+@keyframes iw-paw { 0%, 50%, 100% { transform: translateY(26px); } 70% { transform: none; } }
+@keyframes iw-meteor { 0% { opacity: 1; transform: translate(40px, 40px) rotate(30deg) scale(0.4); } 100% { opacity: 1; transform: translate(280px, 178px) rotate(30deg) scale(1.5); } }
+@keyframes iw-flash { from { opacity: 0; transform: scale(0.2); } to { opacity: 1; transform: scale(9); } }
+@keyframes iw-card { from { opacity: 0; transform: translateY(26px) scale(0.6); } }

@@ -37,7 +37,7 @@ The owner's photos are listed once, in `assets/photos.js` (size, caption and des
 
 ## Acquaintances
 
-Two tabs, Friends and Family (`data-view` sections in `acqua.html`). Friends opens on a chart of when each friend was met, from the `FRIENDS` list in `assets/acqua.js`. A friend with a story also has a view and a button in the `sub` tab row, and the view's name as the third item in `FRIENDS`. The view holds an `<article class="friend">`: a header, then a `.board` of two columns holding `.prints` photos and `.notes` with `.note` papers (add `blue` or `pink`). `assets/acqua.js` draws the red string between them in page order. `data-photo-group` on the board lets the photo viewer go through all of that friend's photos.
+Two tabs, Friends and Family (`data-view` sections in `acqua.html`). Friends opens on a chart of when each friend was met, from the `FRIENDS` list in `assets/acqua.js`. A friend with a story also has a view and a button in the `sub` tab row, and the view's name as the third item in `FRIENDS`. The view holds an `<article class="friend">`: a header, then a `.board` of two columns holding `.prints` photos and `.notes` with `.note` papers (add `blue` or `pink`). `assets/acqua.js` draws the red string between them in page order. `data-photo-group` on the board lets the photo viewer go through all of that friend's photos. A friend without photos gets drawings instead: `<div class="prints" data-scene="NAME">`, one entry in `SCENES` in `assets/acqua-scenes.js` (motion in `acqua-scenes.css`), as on BSIcewolf's board.
 
 ## Quiz
 
