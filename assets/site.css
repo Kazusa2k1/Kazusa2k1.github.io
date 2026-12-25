@@ -1,0 +1,249 @@
+/* Shared layout for every page.
+   Each page only sets its own theme in a small <style> block:
+   --bg, --fg, --heading, --accent, --font-display */
+
+:root {
+  --bg: #212121;
+  --fg: #ffffff;
+  --heading: var(--fg);
+  --accent: var(--fg);
+  --font-display: "Trebuchet MS", sans-serif;
+  --font-body: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+  --surface: color-mix(in srgb, var(--fg) 10%, var(--bg));
+  --surface-alt: color-mix(in srgb, var(--fg) 18%, var(--bg));
+  --line: color-mix(in srgb, var(--fg) 28%, var(--bg));
+  --nav: #e22d6c;
+  --nav-active: #ab2855;
+  --page: 1200px;
+  --gap: 24px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-body);
+  font-size: 18px;
+  line-height: 1.75;
+}
+
+img { display: block; max-width: 100%; }
+
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+/* ---------- Navigation ---------- */
+
+.site-nav {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--nav);
+}
+
+.site-nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  max-width: var(--page);
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+
+.site-nav a {
+  display: block;
+  padding: 12px 24px;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.site-nav a:hover,
+.site-nav a[aria-current] { background: var(--nav-active); }
+
+.site-nav a:focus-visible { outline-color: #fff; outline-offset: -4px; }
+
+/* ---------- Page frame ---------- */
+
+main {
+  max-width: calc(var(--page) + 48px);
+  margin: 0 auto;
+  padding: 32px 24px 96px;
+}
+
+.breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 15px;
+}
+
+.breadcrumb li + li::before { content: "\203A"; margin: 0 10px; }
+.breadcrumb a { color: inherit; text-underline-offset: 3px; }
+
+.page-head { margin: 24px 0 40px; text-align: center; }
+
+h1, h2 {
+  color: var(--heading);
+  font-family: var(--font-display);
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+h1 { margin: 0; font-size: clamp(34px, 5vw, 52px); }
+h2 { margin: 0 0 24px; font-size: clamp(24px, 3vw, 30px); text-align: center; }
+
+.subtitle { margin: 8px 0 0; font-size: 20px; }
+
+section { margin-top: 64px; }
+.page-head + section { margin-top: 0; }
+
+.prose { max-width: 760px; margin-inline: auto; }
+.prose p { margin: 0 0 1.2em; overflow-wrap: break-word; }
+
+/* ---------- Card grid ---------- */
+
+.cards {
+  --cols: 3;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--gap);
+}
+
+.cards.two { --cols: 2; }
+.cards.four { --cols: 4; }
+
+.card {
+  flex: 0 0 calc((100% - (var(--cols) - 1) * var(--gap)) / var(--cols));
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--fg);
+  text-decoration: none;
+}
+
+.card-image { overflow: hidden; background: var(--surface-alt); }
+
+.card-image img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.cards.four .card-image img { aspect-ratio: 3 / 4; object-position: top; }
+
+a.card:hover { background: var(--surface-alt); }
+a.card:hover img { transform: scale(1.05); }
+
+.card-text { padding: 14px 16px; line-height: 1.4; text-align: center; }
+.card-text strong { display: block; font-weight: 600; }
+.card-text small { display: block; margin-top: 2px; font-size: 15px; }
+
+/* ---------- Banner (game pages) ---------- */
+
+.banner {
+  width: 100%;
+  aspect-ratio: 21 / 9;
+  object-fit: cover;
+  border-radius: 8px;
+  background: var(--surface);
+}
+
+/* ---------- Tables ---------- */
+
+.facts {
+  width: 100%;
+  max-width: 640px;
+  margin: 0 auto;
+  border-collapse: collapse;
+}
+
+.facts th, .facts td {
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+}
+
+.facts th { font-weight: 400; }
+.facts td { font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }
+.facts tr:nth-child(even) { background: var(--surface); }
+.facts td img { width: auto; height: 28px; margin-left: auto; }
+.facts td img.element { width: 48px; height: 48px; object-fit: contain; }
+
+/* ---------- Profile: tables on the left, portrait on the right ---------- */
+
+.profile {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 400px);
+  gap: 56px;
+  align-items: start;
+}
+
+.profile .facts { max-width: none; }
+.profile section:first-child { margin-top: 0; }
+.profile section + section { margin-top: 40px; }
+
+.portrait { position: sticky; top: 80px; margin: 0; }
+
+.portrait img {
+  width: 100%;
+  max-height: calc(100vh - 112px);
+  aspect-ratio: 1 / 2;
+  object-fit: cover;
+  border-radius: 8px;
+  background: var(--surface);
+}
+
+.portrait.square img { aspect-ratio: 1; }
+.portrait figcaption { margin-top: 8px; font-size: 16px; text-align: center; }
+
+/* ---------- Back to top ---------- */
+
+.to-top {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 10;
+  padding: 12px 18px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--nav);
+  color: #fff;
+  font: 600 16px var(--font-body);
+  cursor: pointer;
+}
+
+.to-top:hover { background: var(--nav-active); }
+.to-top[hidden] { display: none; }
+
+/* ---------- Smaller screens ---------- */
+
+@media (max-width: 900px) {
+  .cards { --cols: 2; }
+  .cards.four { --cols: 2; }
+  .profile { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+  .portrait { position: static; order: -1; width: 100%; max-width: 360px; margin: 0 auto; }
+  .portrait img { max-height: none; aspect-ratio: 2 / 3; }
+}
+
+@media (max-width: 600px) {
+  :root { --gap: 16px; }
+  body { font-size: 17px; }
+  main { padding: 20px 16px 88px; }
+  .site-nav { position: static; }
+  .site-nav a { padding: 10px 14px; font-size: 15px; }
+  .cards, .cards.two { --cols: 1; }
+  section { margin-top: 48px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
