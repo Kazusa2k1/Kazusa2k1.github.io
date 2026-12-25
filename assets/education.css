@@ -1,0 +1,149 @@
+/* Education page. Shared pieces (.travel, .wrap, .numbers, .chip, .play) come from destinations.css. */
+
+/* ---------- The way to school ---------- */
+
+.ed-hero, .ed-sky { --top: #3d8fd0; --low: #d3ecf6; --far: #9dbccb; --sun: #fff3bf; }
+.ed-hero[data-sky="dawn"], .ed-sky[data-sky="dawn"] { --top: #6f8fd0; --low: #ffdcb0; --far: #b9a8bd; --sun: #ffe08a; }
+.ed-hero[data-sky="desert"] { --top: #3f86c4; --low: #ffd9a0; --far: #c9b39a; --sun: #fff0b0; }
+.ed-hero[data-sky="dusk"], .ed-sky[data-sky="dusk"] { --top: #5a2d62; --low: #ff9a56; --far: #7a3d55; --sun: #ffb347; }
+.ed-hero[data-sky="night"], .ed-sky[data-sky="night"] { --top: #0a1030; --low: #2b3a70; --far: #1b2650; --sun: #f7f1d5; }
+
+.ed-hero { position: relative; overflow: hidden; height: clamp(500px, 46vw, 640px); background: linear-gradient(var(--top), var(--low) 76%); }
+.ed-scene { position: absolute; inset: 0; width: 100%; height: 100%; }
+.ed-scene text { font-family: var(--font-body); }
+.ed-stars { opacity: 0; transition: opacity 1.2s ease; }
+[data-sky="night"] .ed-stars { opacity: 1; }
+.ed-clouds { opacity: 0.8; transition: opacity 1.2s ease; }
+[data-sky="night"] .ed-clouds { opacity: 0.12; }
+.ed-sun { fill: var(--sun); transform: translate(930px, 120px); transition: transform 1.6s ease, fill 1.2s ease; }
+[data-sky="dawn"] .ed-sun { transform: translate(1010px, 190px); }
+[data-sky="dusk"] .ed-sun { transform: translate(1010px, 230px); }
+.ed-pane { transition: fill 0.4s var(--d, 0s) ease; }
+[data-sky="night"] .ed-pane, [data-sky="dusk"] .ed-pane { fill: #ffd98a; }
+.lights-off[data-sky="night"] .ed-first .ed-pane { fill: #1b2650; }
+.ed-flag { animation: ed-wave 2.6s ease-in-out infinite; transform-origin: 0 50%; }
+.ed-ship { animation: ed-bob 4s ease-in-out infinite; transform-box: fill-box; }
+
+[data-ride] { display: none; }
+[data-now="bike"] [data-ride="bike"], [data-now="motorbike"] [data-ride="motorbike"], [data-now="horse"] [data-ride="horse"], [data-now="plane"] [data-ride="plane"] { display: inline; }
+.ed-ride.back .ed-hop { transform: scaleX(-1); }
+.ed-hop.jump { animation: ed-jump 1s cubic-bezier(0.3, 0, 0.6, 1); }
+.ed-horse .leg { fill: none; stroke: #6f3a1c; stroke-width: 10; stroke-linecap: round; transform-origin: 50% 0; transform-box: fill-box; }
+.moving .ed-horse .leg, .jump .ed-horse .leg { animation: ed-gallop 0.42s ease-in-out infinite alternate; }
+.moving .ed-horse .leg.b, .jump .ed-horse .leg.b { animation-direction: alternate-reverse; }
+.ed-drum.hit { animation: ed-hit 0.42s ease-out 3; transform-origin: 50% 100%; transform-box: fill-box; }
+.ed-flame.shake { animation: ed-shake 0.18s ease-in-out 6 alternate; transform-origin: 50% 100%; transform-box: fill-box; }
+
+@keyframes ed-wave { 50% { transform: skewY(5deg) scaleX(0.94); } }
+@keyframes ed-bob { 50% { translate: 0 5px; } }
+@keyframes ed-gallop { from { transform: rotate(-26deg); } to { transform: rotate(26deg); } }
+@keyframes ed-jump { 0%, 100% { transform: none; } 45% { transform: translate(30px, -130px) rotate(-10deg); } 75% { transform: translate(40px, -40px) rotate(8deg); } }
+@keyframes ed-hit { 0% { transform: scale(1); } 25% { transform: scale(1.18, 0.88); } 100% { transform: scale(1); } }
+@keyframes ed-shake { from { transform: rotate(-3deg); } to { transform: rotate(3deg); } }
+
+.ed-fx { position: absolute; inset: 0; pointer-events: none; }
+.ed-fx i { position: absolute; }
+.ed-fx .petal { left: calc(30% + var(--x) * 32%); top: calc(42% + var(--y) * 14%); width: 12px; height: 9px; border-radius: 70% 20% 70% 30%; background: var(--c); animation: ed-fall 2.4s var(--wait) ease-in both; }
+.ed-fx .bit { left: 60%; top: 78%; width: 8px; height: 14px; background: var(--c); animation: ed-burst 2.6s var(--wait) cubic-bezier(0.2, 0.7, 0.5, 1) both; }
+.ed-fx .cap { left: calc(52% + var(--x) * 22%); top: 72%; width: 54px; height: 26px; background: #1c1c28; clip-path: polygon(50% 0, 100% 38%, 76% 56%, 76% 92%, 50% 100%, 24% 92%, 24% 56%, 0 38%); animation: ed-toss 2.2s var(--wait) ease-in-out both; }
+.ed-fx .paper { left: 34%; top: 58%; width: 74px; height: 40px; background: linear-gradient(170deg, #fff 55%, #cfd6e2 56%); clip-path: polygon(0 0, 100% 45%, 34% 60%, 26% 100%, 20% 52%); animation: ed-glide 3.4s ease-in-out both; }
+@keyframes ed-fall { from { opacity: 0; } 15% { opacity: 1; } to { opacity: 0; transform: translate(calc((var(--x) - 0.5) * 160px), 260px) rotate(var(--turn)); } }
+@keyframes ed-burst { from { opacity: 1; } 55% { opacity: 1; transform: translate(calc((var(--x) - 0.5) * 760px), calc(-120px - var(--y) * 260px)) rotate(var(--turn)); } to { opacity: 0; transform: translate(calc((var(--x) - 0.5) * 860px), 40px) rotate(calc(var(--turn) * 2)); } }
+@keyframes ed-toss { 45% { transform: translateY(calc(-190px - var(--y) * 130px)) rotate(calc(var(--turn) * 0.14)); } to { transform: none; } }
+@keyframes ed-glide { 0% { transform: rotate(-14deg); } 40% { transform: translate(24vw, -130px) rotate(-6deg); } 70% { transform: translate(40vw, -70px) rotate(10deg); } 100% { transform: translate(78vw, -240px) rotate(-14deg); } }
+
+.ed-hero-text { position: relative; padding-top: 32px; pointer-events: none; }
+.edu .ed-hero h1 { color: #fff; font-size: clamp(42px, 6vw, 76px); line-height: 1.15; text-shadow: 0 2px 16px rgb(0 0 0 / 0.55); }
+.ed-now { display: inline-block; margin: 14px 0 0; padding: 10px 18px; border-radius: 8px; background: rgb(28 8 8 / 0.82); line-height: 1.4; }
+.ed-now strong { display: block; color: var(--gold); font-size: 21px; }
+.ed-now span { font-size: 16px; }
+
+/* ---------- Stops ---------- */
+
+.ed-steps { background: var(--nav); }
+.ed-steps ol { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); margin: 0; padding: 14px 0 16px; list-style: none; }
+.ed-steps li { position: relative; }
+.ed-steps li + li::before { content: ""; position: absolute; top: 13px; right: 50%; width: 100%; border-top: 3px dashed #7a4a3c; }
+.ed-steps li.past + li::before { border-top-style: solid; border-color: var(--gold); }
+.travel .ed-steps button { position: relative; z-index: 1; display: block; width: 100%; min-height: 78px; padding: 32px 4px 4px; border: 0; border-radius: 6px; background: none; color: var(--nav-text); line-height: 1.35; }
+.ed-steps button::before { content: ""; position: absolute; top: 4px; left: 50%; width: 20px; height: 20px; box-sizing: border-box; border: 3px solid var(--gold); border-radius: 50%; background: var(--nav); transform: translateX(-50%); transition: transform 0.25s ease; }
+.ed-steps .past button::before { background: var(--gold); }
+.ed-steps button[aria-current]::before { background: #fff; transform: translateX(-50%) scale(1.35); }
+.ed-steps button:hover span { text-decoration: underline; text-underline-offset: 3px; }
+.ed-steps b { display: block; font-size: 15px; font-weight: 400; font-variant-numeric: tabular-nums; }
+.ed-steps span { font-size: 17px; font-weight: 600; }
+.ed-steps button[aria-current] { color: var(--gold); }
+
+/* ---------- Notebook and story ---------- */
+
+.ed-card { display: grid; grid-template-columns: minmax(0, 400px) minmax(0, 1fr); gap: 56px; align-items: center; }
+.ed-card p { max-width: 62ch; margin: 0 0 20px; line-height: 1.65; }
+.travel .ed-card h2 { margin-bottom: 4px; }
+.ed-card .ed-place { margin-bottom: 14px; color: var(--gold); font-weight: 600; }
+.ed-card .numbers { max-width: 360px; }
+.ed-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+.ed-book { position: relative; padding: 46px 34px 46px 58px; border-radius: 6px 14px 14px 6px; background: linear-gradient(90deg, rgb(0 0 0 / 0.35) 0 22px, transparent 24px), radial-gradient(circle at 85% 10%, rgb(255 255 255 / 0.2), transparent 45%), var(--cover); box-shadow: 6px 6px 0 -1px #f5efe0, 8px 8px 0 #b9ad97, 0 22px 40px rgb(0 0 0 / 0.35); transform: rotate(-2deg); }
+.ed-book dl { margin: 0; padding: 16px 18px 20px; border: 3px double #1d478a; border-radius: 4px; background: #fffdf5; color: #1d2f63; }
+.ed-label { margin-bottom: 8px; font-size: 15px; font-weight: 700; text-align: center; }
+.ed-book div { display: flex; align-items: baseline; gap: 8px; }
+.ed-book div dt { flex: none; font-size: 15px; }
+.ed-book dd { flex: 1; min-width: 0; margin: 0; border-bottom: 2px dotted #8ea0c8; font: 24px/1.55 var(--font-display); white-space: nowrap; }
+.ed-numbers { padding: 28px; border-radius: 8px; background: var(--nav); }
+
+/* ---------- Two clocks ---------- */
+
+.ed-skies { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.ed-sky { position: relative; overflow: hidden; min-height: 220px; padding: 22px 26px; border-radius: 10px; background: linear-gradient(var(--top), var(--low)); color: #fff; line-height: 1.4; text-shadow: 0 1px 8px rgb(0 0 0 / 0.8); }
+.ed-sky strong, .ed-sky b, .ed-sky span { position: relative; display: block; }
+.ed-sky strong { font-size: 20px; }
+.ed-sky b { font-size: 58px; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.ed-sky span { font-size: 18px; }
+/* Sun or moon: from left to right as the day goes by */
+.ed-sky i { position: absolute; left: calc(8% + var(--p) * 80%); bottom: 20px; width: 46px; height: 46px; border-radius: 50%; background: var(--sun); box-shadow: 0 0 34px 8px rgb(255 240 190 / 0.45); }
+.ed-slide { display: flex; align-items: center; gap: 16px; margin-top: 18px; }
+.ed-slide input { flex: 1; min-width: 0; height: 44px; margin: 0; accent-color: var(--gold); cursor: pointer; }
+
+/* ---------- Quiz ---------- */
+
+.ed-paper { position: relative; min-height: 300px; padding: 32px 36px 32px 92px; border-radius: 4px; background: linear-gradient(90deg, transparent 63px, #e58a8a 64px 66px, transparent 67px), linear-gradient(#cfdcf0 1px, transparent 1px) 0 0 / 100% 16px, linear-gradient(90deg, #cfdcf0 1px, transparent 1px) 0 0 / 16px 100%, #fffef8; color: #1d2f63; box-shadow: 0 12px 30px rgb(0 0 0 / 0.3); }
+.ed-paper p { margin: 0 0 6px; line-height: 1.6; }
+.ed-paper h3 { max-width: 34ch; margin: 0 0 20px; font-size: 25px; line-height: 1.4; }
+.ed-options { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
+.travel .ed-option { min-height: 46px; padding: 8px 18px; border: 2px solid #1d478a; border-radius: 6px; background: #fff; color: #1d2f63; font-weight: 600; font-size: 17px; }
+.travel .ed-option:not(:disabled):hover { background: #e4ecfa; }
+.travel .ed-option:disabled { opacity: 0.6; cursor: default; }
+.travel .ed-option.right { border-color: #1f7a3d; background: #1f7a3d; color: #fff; opacity: 1; }
+.travel .ed-option.wrong { border-color: #b3122b; color: #b3122b; opacity: 1; text-decoration: line-through; }
+.edu :focus-visible { outline-color: var(--gold); }
+.ed-paper :focus-visible { outline-color: #b3122b; }
+.ed-reply { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; min-height: 48px; }
+.ed-mark { float: right; display: grid; place-items: center; width: 120px; height: 120px; margin: 0 0 12px 20px; border: 5px solid #d3222a; border-radius: 48% 52% 55% 45%; color: #d3222a; transform: rotate(-8deg); }
+.ed-mark b { font: 64px/1 var(--font-display); }
+
+.still .ed-scene *, .still .ed-hero * { animation: none !important; transition: none !important; }
+
+@media (max-width: 900px) {
+  .ed-card { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+  .ed-book { max-width: 400px; }
+  .ed-steps .wrap { padding: 0; }
+  .ed-steps ol { display: flex; overflow-x: auto; padding-inline: 8px; scrollbar-width: none; }
+  .ed-steps li { flex: 0 0 150px; }
+}
+
+@media (max-width: 600px) {
+  .ed-hero { height: 540px; }
+  .ed-hero-text { padding-top: 20px; }
+  .ed-numbers { padding: 20px 16px; }
+  .ed-book { padding: 34px 20px 34px 42px; }
+  .ed-skies { gap: 10px; }
+  .ed-sky { min-height: 210px; padding: 16px 14px; }
+  .ed-sky b { font-size: 40px; }
+  .ed-sky span { font-size: 16px; }
+  .ed-paper { padding: 24px 18px 24px 40px; background: linear-gradient(90deg, transparent 23px, #e58a8a 24px 26px, transparent 27px), linear-gradient(#cfdcf0 1px, transparent 1px) 0 0 / 100% 16px, linear-gradient(90deg, #cfdcf0 1px, transparent 1px) 0 0 / 16px 100%, #fffef8; }
+  .ed-paper h3 { font-size: 21px; }
+  .ed-mark { width: 92px; height: 92px; }
+  .ed-mark b { font-size: 48px; }
+}
+
+/* School names keep their Vietnamese letters in English too, and Kaushan Script has none */
+.edu .ed-card h2, .ed-book dd { font-family: "Charm", cursive; font-weight: 700; }

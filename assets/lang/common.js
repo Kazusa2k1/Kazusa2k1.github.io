@@ -16,7 +16,7 @@ I18N.add([
   // Menu
   ["Menu chính", "Main"],
   ["Trang chủ", "Home"],
-  ["Trường học", "Schools"],
+  ["Học vấn", "Education"],
   ["Công việc", "Jobs"],
   ["Người quen", "Acquaintances"],
   ["Sở thích", "Interests"],
