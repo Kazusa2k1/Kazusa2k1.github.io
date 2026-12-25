@@ -1,5 +1,5 @@
 // Words used on every page, plus Home and the small pages in interests/. How this works: assets/i18n.js
-I18N.keep(["Minh Nguyen", "MingMenly", "Anime", "Manga", "Light novel", "Visual novel", "Manhwa", "Genshin Impact", "Honkai Star Rail", "Honkai: Star Rail", "Star Rail", "Genshin", "FGO", "Fate/Grand Order", "PES 2021", "Outlast", "F1 2020",
+I18N.keep(["Minh Nguyen", "Levi", "Anime", "Manga", "Light novel", "Visual novel", "Manhwa", "Genshin Impact", "Honkai Star Rail", "Honkai: Star Rail", "Star Rail", "Genshin", "FGO", "Fate/Grand Order", "PES 2021", "Outlast", "F1 2020",
   "Manchester United", "Cristiano Ronaldo", "Lewis Hamilton", "Valentino Rossi", "Faker", "T1", "F1", "Top",
   "Arima Kana", "Alice Kuonji", "Makima", "Kyouko Kirigiri", "Sumi Sakurasawa", "Owarimonogatari", "Bunny Girl Senpai", "Frieren", "Three Days of Happiness", "ReLIFE", "Kaguya-sama", "Utsuro no Hako", "Oregairu", "Spice and Wolf", "White Album 2", "Mahoutsukai no Yoru", "Hakuchuumu no Aojashin",
   "supercell", "Taylor Swift", "LINKIN PARK", "Lemonade Factory", "Eminem", "Melida Angel", "Rihanna & Eminem", "CHiCO with HoneyWorks", "Bad Meets Evil feat. Bruno Mars", "moumoon", "DAOKO × Kenshi Yonezu", "Vivy", "Stray Kids",
@@ -23,6 +23,7 @@ I18N.add([
   ["Điểm đến", "Destinations"],
   ["Quê hương", "Hometown"],
   ["Thói quen", "Habit"],
+  ["Đố vui", "Quiz"],
   ["Đường dẫn", "Breadcrumb"],
   ["Lên đầu", "Back to top"],
 
@@ -46,6 +47,7 @@ I18N.add([
   ["Các mối quan hệ của mình", "My relationships"],
   ["Gia đình", "Family"],
   ["Bạn bè", "Friends"],
+  ["Mọi người", "Everyone"],
 
   // Old interests page
   ["Bộ sưu tập yêu thích", "Favorite Codex"],

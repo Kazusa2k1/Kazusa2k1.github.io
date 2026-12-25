@@ -37,7 +37,11 @@ The owner's photos are listed once, in `assets/photos.js` (size, caption and des
 
 ## Acquaintances
 
-Two tabs, Friends and Family (`data-view` sections in `acqua.html`). Each friend is an `<article class="friend">`: a header, then a `.board` of two columns holding `.prints` photos and `.notes` with `.note` papers (add `blue` or `pink`). `assets/acqua.js` draws the red string between them in page order. `data-photo-group` on the board lets the photo viewer go through all of that friend's photos.
+Two tabs, Friends and Family (`data-view` sections in `acqua.html`). Friends opens on a chart of when each friend was met, from the `FRIENDS` list in `assets/acqua.js`. A friend with a story also has a view and a button in the `sub` tab row, and the view's name as the third item in `FRIENDS`. The view holds an `<article class="friend">`: a header, then a `.board` of two columns holding `.prints` photos and `.notes` with `.note` papers (add `blue` or `pink`). `assets/acqua.js` draws the red string between them in page order. `data-photo-group` on the board lets the photo viewer go through all of that friend's photos.
+
+## Quiz
+
+`assets/quiz.js` asks ten questions whose answers are on the other pages. When a fact on the site changes (job, latest trip, favorites, friends), check the question about it.
 
 ## Interests scenes
 
@@ -45,7 +49,7 @@ The interactive scene at the top of each Interests view (the room, the TV, the b
 
 ## Menu order
 
-Interests, Destinations, Acquaintances, Education, Work. A new page goes at the right end, just before the VI/EN switch, unless the owner says otherwise. Every page has its own copy of the menu, so change all of them.
+Interests, Destinations, Acquaintances, Education, Work, Quiz. A new page goes at the right end, just before the VI/EN switch, unless the owner says otherwise. Every page has its own copy of the menu, so change all of them.
 
 ## Privacy
 

@@ -24,6 +24,7 @@
     <li><a href="work.html">Work</a></li>
     <li><a href="hometown.html">Hometown</a></li>
     <li><a href="habit.html">Habit</a></li>
+    <li><a href="quiz.html">Quiz</a></li>
   </ul>
 </nav>
 
@@ -33,15 +34,22 @@
     <!-- Each tab opens the data-view section of the same name -->
     <nav class="tabs" aria-label="Acquaintances">
       <div class="tab-row">
-        <button class="tab" data-open="friends" type="button">Friends</button>
+        <button class="tab" data-group="friends" data-open="friends" type="button">Friends</button>
         <button class="tab" data-open="family" type="button">Family</button>
+      </div>
+      <!-- One more button here for each friend with a story of their own -->
+      <div class="tab-row sub" data-group-row="friends">
+        <button class="tab" data-open="friends" type="button">Everyone</button>
+        <button class="tab" data-open="brian" type="button" translate="no">Brian Vu</button>
       </div>
     </nav>
   </header>
 
   <div class="wrap view">
-    <section data-view="friends" aria-label="Friends">
-      <!-- One article per friend. A .board is rows of two columns; the red string joins its notes in order. -->
+    <!-- Built by acqua.js from the list of friends there -->
+    <section data-view="friends" id="friends-chart" translate="no"></section>
+    <section data-view="brian" aria-label="Friends" hidden>
+      <!-- One view per friend. A .board is rows of two columns; the red string joins its notes in order. -->
       <article class="friend">
         <header>
           <h2 translate="no">Brian Vu</h2>

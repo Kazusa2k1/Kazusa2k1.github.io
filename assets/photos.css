@@ -23,7 +23,6 @@
 .acqua-head h1 { margin-bottom: 20px; font-size: clamp(42px, 6vw, 68px); line-height: 1.15; }
 .acqua .view { padding-top: 40px; }
 .acqua .view > * + * { margin-top: 0 !important; }
-.friend + .friend { margin-top: 88px; }
 
 /* The family photo hangs on the wall in a wooden frame */
 .framed { max-width: 1000px; margin: 0 auto; }
@@ -39,6 +38,22 @@
 .board .notes .prints figure { --tilt: 1.2deg; }
 .string { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
 .string path { fill: none; stroke: #b3122b; stroke-width: 3; filter: drop-shadow(0 3px 2px rgb(0 0 0 / 0.4)); }
+
+/* Friends over time: name, bar, number of years */
+.since { padding: 20px 24px; border-radius: 10px; background: var(--nav); }
+.since ul { margin: 0; padding: 0; list-style: none; }
+.travel .since-row { display: grid; grid-template-columns: 200px minmax(0, 1fr) 76px; gap: 20px; align-items: center; width: 100%; min-height: 54px; padding: 4px 8px; border: 0; border-radius: 6px; background: none; font-size: 17px; line-height: 1.35; text-align: left; }
+.travel .since-row:not(.since-years):hover { background: var(--nav-active); }
+.since-row strong, .since-row small { display: block; }
+.since-row small { color: var(--cream); font-size: 15px; }
+.since-row u { color: var(--gold); text-underline-offset: 3px; }
+.since-row > span:last-child { text-align: right; font-variant-numeric: tabular-nums; }
+.since-row > div { position: relative; align-self: stretch; }
+.since-row i { position: absolute; top: calc(50% - 7px); height: 14px; border-radius: 7px 4px 4px 7px; background: #c98a1e; transform-origin: left; animation: since 0.7s cubic-bezier(0.2, 0.9, 0.3, 1) calc(var(--i) * 0.06s) backwards; }
+.since-row i b { position: absolute; top: -8px; left: 0; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 0 2px var(--nav); color: #2a0a0a; font: 700 15px/1 var(--font-body); }
+.travel .since-years { min-height: 30px; }
+.since-years b { position: absolute; color: var(--cream); font-size: 15px; font-weight: 400; font-variant-numeric: tabular-nums; }
+@keyframes since { from { clip-path: inset(-10px 100% -10px 0); } to { clip-path: inset(-10px -4px -10px -4px); } }
 
 .friend header { margin-bottom: 28px; }
 .travel .friend h2 { margin-bottom: 4px; font-family: "Kaushan Script", cursive; font-size: clamp(38px, 5vw, 56px); }
@@ -90,6 +105,12 @@
   .photo-row { flex-direction: column; gap: 28px; }
   .board { grid-template-columns: minmax(0, 1fr); gap: 44px; }
   .board .notes { gap: 36px; }
+  .since { padding: 14px 6px; }
+  .travel .since-row { grid-template-columns: 112px minmax(0, 1fr) 58px; gap: 10px; font-size: 16px; }
+  .since-row u { display: block; }
+  .since-row i b { width: 24px; height: 24px; top: -5px; font-size: 13px; }
+  .since-years b { font-size: 13px; }
+  .since-years b:nth-child(2n) { display: none; }
   .photo-row figure { flex: none; width: 100%; }
   .wk-photos .photo-row { gap: 16px; }
   .wk-photos { padding: 0 12px 18px; }
@@ -104,4 +125,5 @@
 
 @media (prefers-reduced-motion: reduce) {
   .photos *, .prints figure { transition: none !important; }
+  .since-row i { animation: none; }
 }
