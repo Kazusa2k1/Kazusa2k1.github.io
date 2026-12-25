@@ -10,6 +10,20 @@ var Globe = (function () {
   var RAD = Math.PI / 180, TURN = Math.PI * 2, STEPS = 40;
   var OCEAN = "#350d0d", COAST = "#8f3527", GRID = "rgb(245 230 208 / 0.07)", RIM = "#6d2119";
 
+  // Vietnam's two archipelagos. Their islands are too small for the coastlines in land.js,
+  // so each one is drawn as a dot: [lon, lat]. The name goes under the group at `label`.
+  var ARCHIPELAGOS = [
+    { name: "Quần đảo Hoàng Sa", label: [112.0, 15.55], islands: [
+      [112.339, 16.834], [112.27, 16.98], [112.33, 16.93], [112.733, 16.667], [111.608, 16.534], [111.589, 16.506],
+      [111.711, 16.45], [111.73, 16.465], [111.505, 16.448], [111.202, 15.785], [112.54, 16.05], [111.5, 17.08]
+    ] },
+    { name: "Quần đảo Trường Sa", label: [113.6, 7.55], islands: [
+      [111.92, 8.645], [111.67, 8.667], [112.22, 8.85], [112.92, 7.892], [113.7, 8.97], [112.89, 9.55], [114.331, 11.429],
+      [114.354, 11.454], [114.285, 11.053], [114.425, 10.668], [114.366, 10.18], [114.479, 10.375], [114.366, 10.377],
+      [114.329, 9.886], [115.802, 10.733], [115.824, 10.818], [113.85, 7.98], [115.1, 9.75]
+    ] }
+  ];
+
   function vector(lon, lat) {
     var a = lon * RAD, b = lat * RAD;
     return [Math.cos(b) * Math.cos(a), Math.cos(b) * Math.sin(a), Math.sin(b)];
@@ -161,6 +175,34 @@ var Globe = (function () {
     ctx.fill("evenodd");
   };
 
+  // The islands are always on the map; their names appear once Vietnam fills it.
+  Globe.prototype.drawArchipelagos = function () {
+    var ctx = this.ctx, self = this, zoom = this.view.zoom, width = this.width;
+    this.names = [];
+    ARCHIPELAGOS.forEach(function (group) {
+      group.v = group.v || group.islands.map(function (p) { return vector(p[0], p[1]); });
+      ctx.fillStyle = zoom > 3 ? "#e0795f" : COAST;
+      group.v.forEach(function (v) {
+        var s = self.project(v);
+        if (s[2] <= 0) return;
+        ctx.beginPath();
+        ctx.arc(s[0], s[1], Math.max(0.8, Math.min(4, zoom * 0.32)), 0, TURN);
+        ctx.fill();
+      });
+      var at = self.project(vector(group.label[0], group.label[1]));
+      if (zoom < 3 || at[2] <= 0 || at[0] < 0 || at[0] > width) return;
+      ctx.font = 'italic 600 13px "Segoe UI", system-ui, sans-serif';
+      var w = ctx.measureText(group.name).width, x = Math.max(6, Math.min(width - w - 6, at[0] - w / 2));
+      ctx.lineJoin = "round";
+      ctx.lineWidth = 4;
+      ctx.strokeStyle = "rgb(28 8 8 / 0.85)";
+      ctx.strokeText(group.name, x, at[1] + 5);
+      ctx.fillStyle = "#f5e6d0";
+      ctx.fillText(group.name, x, at[1] + 5);
+      self.names.push([x, at[1] - 8, x + w, at[1] + 9]);
+    });
+  };
+
   Globe.prototype.drawGrid = function () {
     var ctx = this.ctx, self = this;
     function line(at) {
@@ -249,7 +291,7 @@ var Globe = (function () {
   };
 
   Globe.prototype.drawPlaces = function () {
-    var ctx = this.ctx, self = this, taken = [], width = this.width;
+    var ctx = this.ctx, self = this, taken = this.names.slice(), width = this.width;
     var rank = { home: 0, main: 1, minor: 2 };
     var order = this.places.slice().sort(function (a, b) {
       return (b.on ? 1 : 0) - (a.on ? 1 : 0) || rank[a.kind] - rank[b.kind];
@@ -322,6 +364,7 @@ var Globe = (function () {
     ctx.fill();
     this.land.forEach(function (ring) { self.fillRing(ring); });
     this.drawGrid();
+    this.drawArchipelagos();
     ctx.beginPath();
     ctx.arc(c.x, c.y, c.r, 0, TURN);
     ctx.strokeStyle = RIM;

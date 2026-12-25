@@ -127,7 +127,7 @@
       routes: []
     },
     vietnam: {
-      home: [106.6, 15.9, 6.6], play: "Go north to south", hint: "Pick a place to see how far it is from Hanoi.",
+      home: [108.6, 15.6, 6.4], play: "Go north to south", hint: "Pick a place to see how far it is from Hanoi.",
       places: [hanoi].concat(local.map(function (p) { return { id: p.id, name: p.name, lon: p.at[1], lat: p.at[0], kind: "main" }; })),
       routes: fromHanoi(local, GOLD, false)
     },
