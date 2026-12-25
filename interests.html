@@ -794,15 +794,12 @@
     /* Page layout: site menu, then section tabs, then content. No sidebar. */
     .app-shell { display: block; max-width: 1248px; min-height: 0; margin: 0 auto; }
     .main-content { width: 100%; margin: 0; padding: 0 24px 68px; }
-    .section-nav { display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 6px; padding: 20px 24px 0; }
-    .section-nav .nav-button { width: auto; flex: none; padding: 8px 13px; border-radius: 8px; color: var(--nav-text); font-size: 15px; }
-    .section-nav .nav-button:hover { background: rgba(0, 0, 0, 0.25); }
-    .section-nav .nav-button.active { border-color: transparent; background: var(--nav); color: var(--nav-accent); }
+    .tabs { padding: 20px 24px 0; }
     @media (min-width: 781px) { .universe-kpis { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
     .main-content .eyebrow, .main-content .panel-kicker { color: var(--nav-accent); }
     @media (max-width: 620px) {
       .main-content { padding: 0 14px 40px; }
-      .section-nav { flex-wrap: nowrap; padding: 14px 14px 4px; overflow-x: auto; }
+      .tabs { padding: 14px 14px 0; }
       .sports-timeline-head { flex-wrap: wrap; }
     }
   </style>
@@ -816,23 +813,34 @@
     <li><a href="jobs.html">Jobs</a></li>
     <li><a href="acqua.html">Acquaintances</a></li>
     <li><a href="interests.html" aria-current="page">Interests</a></li>
+    <li><a href="destinations.html">Destinations</a></li>
     <li><a href="hometown.html">Hometown</a></li>
     <li><a href="habit.html">Habit</a></li>
   </ul>
 </nav>
     <div class="app-shell">
-      <nav class="nav section-nav" aria-label="Interests">
-        <button class="nav-button active" data-view="overview" type="button">Tổng quan</button>
-        <button class="nav-button" data-view="characters" type="button">Characters</button>
-        <button class="nav-button" data-view="analytics" type="button">Character Analytics</button>
-        <button class="nav-button" data-view="lab" type="button">Character Lab</button>
-        <button class="nav-button" data-view="novels" type="button">Visual novels</button>
-        <button class="nav-button" data-view="vn-analytics" type="button">VN Analytics</button>
-        <button class="nav-button" data-view="anime" type="button">Anime</button>
-        <button class="nav-button" data-view="manga" type="button">Manga</button>
-        <button class="nav-button" data-view="light-novels" type="button">Light novels</button>
-        <button class="nav-button" data-view="music" type="button">Music</button>
-        <button class="nav-button" data-view="sports" type="button">Sports</button>
+      <!-- A tab with several views is a data-group button here plus a data-group-row below.
+           To add Games: one data-group="games" button and one <div data-group-row="games"> row. -->
+      <nav class="tabs" aria-label="Interests">
+        <div class="tab-row">
+          <button class="nav-button tab" data-view="overview" type="button">Tổng quan</button>
+          <button class="tab" data-group="characters" type="button">Characters</button>
+          <button class="tab" data-group="stories" type="button">Stories</button>
+          <button class="nav-button tab" data-view="music" type="button">Music</button>
+          <button class="nav-button tab" data-view="sports" type="button">Sports</button>
+        </div>
+        <div class="tab-row sub" data-group-row="characters" hidden>
+          <button class="nav-button tab" data-view="characters" type="button">Collection</button>
+          <button class="nav-button tab" data-view="analytics" type="button">Analytics</button>
+          <button class="nav-button tab" data-view="lab" type="button">Character Lab</button>
+        </div>
+        <div class="tab-row sub" data-group-row="stories" hidden>
+          <button class="nav-button tab" data-view="anime" type="button">Anime</button>
+          <button class="nav-button tab" data-view="manga" type="button">Manga</button>
+          <button class="nav-button tab" data-view="light-novels" type="button">Light novels</button>
+          <button class="nav-button tab" data-view="novels" type="button">Visual novels</button>
+          <button class="nav-button tab" data-view="vn-analytics" type="button">VN Analytics</button>
+        </div>
       </nav>
 
       <main class="main-content">
@@ -1431,10 +1439,11 @@
         Object.entries(views).forEach(([key,id]) => { document.getElementById(id).hidden = key !== view; });
         $$(".nav-button").forEach(button => { button.classList.toggle("active", button.dataset.view === view); if(button.dataset.view === view)button.setAttribute('aria-current','page');else button.removeAttribute('aria-current'); });
         ['analytics','lab','novels','anime','characters','vn-analytics'].forEach(name=>document.body.classList.toggle(name+'-active',view===name));
-        $$(".nav-parent").forEach(button => button.classList.toggle("has-active-child", button.dataset.view === "characters" ? ["analytics","lab"].includes(view) : view === "vn-analytics"));
+        const row = $(`.nav-button[data-view="${view}"]`).closest(".tab-row"), group = row.dataset.groupRow;
+        $$("[data-group-row]").forEach(item => { item.hidden = item !== row; });
+        $$("[data-group]").forEach(button => { const open = button.dataset.group === group; button.classList.toggle("active", open); if (open) button.setAttribute("aria-current", "true"); else button.removeAttribute("aria-current"); });
         history.replaceState(null, "", view==='overview'?location.pathname+location.search:'#'+(view==='novels'?'visual-novels':view));
-        const tabs = $(".section-nav"), tab = $(".nav-button.active", tabs);
-        tabs.scrollLeft = tab.offsetLeft - (tabs.clientWidth - tab.offsetWidth) / 2;
+        $$(".tabs .tab.active").forEach(tab => { const line = tab.parentElement; line.scrollLeft = tab.offsetLeft - line.offsetLeft - (line.clientWidth - tab.offsetWidth) / 2; });
         window.scrollTo({ top: 0, behavior: "smooth" });
       }
 
@@ -1447,14 +1456,8 @@
         $$(".filter-button").forEach(button => button.addEventListener("click", () => { state.filter = button.dataset.filter; $$(".filter-button").forEach(item => item.classList.toggle("active", item === button)); renderRoster(); }));
         $("#searchInput").addEventListener("input", event => { state.search = event.target.value; renderRoster(); });
         $("#sortSelect").addEventListener("change", event => { state.sort = event.target.value; renderRoster(); });
-        $$(".nav-button").forEach(button => button.addEventListener("click", () => {
-          if (button.dataset.submenu) {
-            const submenu = document.getElementById(button.dataset.submenu);
-            submenu.hidden = !submenu.hidden;
-            button.setAttribute("aria-expanded", String(!submenu.hidden));
-          }
-          setView(button.dataset.view);
-        }));
+        $$(".nav-button").forEach(button => button.addEventListener("click", () => setView(button.dataset.view)));
+        $$("[data-group]").forEach(button => button.addEventListener("click", () => setView($(`[data-group-row="${button.dataset.group}"] .nav-button`).dataset.view)));
         $("#labCharacterSelect").addEventListener("change", event => { state.labCharacter = event.target.value; renderLab(); });
         $("#detailClose").addEventListener("click", closeDetail);
         $("#detailLayer").addEventListener("click", event => { if (event.target === $("#detailLayer")) closeDetail(); });

@@ -61,10 +61,6 @@
 .tile { display: block; width: 64px; height: 64px; border-radius: 6px; object-fit: cover; }
 .tile.top { object-position: top; }
 
-.calendar { overflow: hidden; background: #fff; color: #2a0a0a; text-align: center; }
-.calendar span { display: block; background: #d11a2a; color: #fff; font: 600 14px/22px var(--font-body); }
-.calendar strong { display: block; font: 700 28px/42px var(--font-body); }
-
 .clock circle { fill: #fff; }
 .clock line { stroke: #2a0a0a; stroke-width: 3.5; stroke-linecap: round; }
 .clock .second { stroke: #d11a2a; stroke-width: 1.5; }
@@ -219,7 +215,6 @@
   .wrap { padding-inline: 16px; }
   .about > div { grid-template-columns: 56px minmax(0, 1fr); gap: 0 14px; }
   .about .tile { grid-row: 1 / 3; width: 56px; height: 56px; }
-  .calendar strong { font-size: 25px; line-height: 34px; }
   .about dt { align-self: end; font-size: 15px; }
   .about dd { align-self: start; text-align: left; }
   .track a, .track img { width: 144px; }

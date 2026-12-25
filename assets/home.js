@@ -1,9 +1,8 @@
-// Home page: live birthday countdown, Hanoi clock, and the moving song strip.
+// Home page: Hanoi clock and the moving song strip.
 
 // Vietnam has no daylight saving, so Hanoi is always UTC+7. Reading the shifted
 // date with the getUTC* methods gives Hanoi time wherever the visitor is.
 (function () {
-  var birthday = document.getElementById("birthday-note");
   var clock = document.getElementById("hanoi-note");
   var hands = {
     hour: document.querySelector(".clock .hour"),
@@ -22,16 +21,6 @@
     turn(hands.minute, m * 6 + s / 10);
     turn(hands.second, s * 6);
     clock.textContent = (h % 12 || 12) + ":" + String(m).padStart(2, "0") + (h < 12 ? " am" : " pm") + " there now";
-
-    var year = now.getUTCFullYear();
-    var today = Date.UTC(year, now.getUTCMonth(), now.getUTCDate());
-    var next = Date.UTC(year, 4, 20);
-    if (next < today) next = Date.UTC(++year, 4, 20);
-    var days = Math.round((next - today) / 86400000);
-    var age = year - 2001;
-    birthday.textContent = days === 0
-      ? "Turning " + age + " today!"
-      : "Turning " + age + " in " + days + (days === 1 ? " day" : " days");
   }
 
   tick();

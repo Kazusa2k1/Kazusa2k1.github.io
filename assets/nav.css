@@ -43,9 +43,42 @@
 .site-nav .logo img { display: block; width: auto; height: 28px; }
 
 @media (max-width: 600px) {
-  .site-nav { position: static; font-size: 14px; }
-  .site-nav a { padding: 9px; }
-  .site-nav a.logo { padding: 9px; }
+  .site-nav { position: static; font-size: 13px; }
+  .site-nav a { padding: 9px 5px; }
+  .site-nav a.logo { padding: 11px 5px; }
+  .site-nav .logo img { height: 24px; }
+}
+
+/* ---------- Tabs inside a page (Interests, Destinations): groups, then the views of the open group ---------- */
+
+.tab-row { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
+.tab-row::-webkit-scrollbar { display: none; }
+.tab-row[hidden] { display: none; }
+
+.tabs .tab {
+  flex: none;
+  width: auto;
+  min-height: 42px;
+  padding: 8px 16px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--nav-text);
+  font: 600 16px/1.4 "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+  cursor: pointer;
+}
+
+.tabs .tab:hover { background: rgb(0 0 0 / 0.25); }
+.tabs .tab.active { background: var(--nav); color: var(--nav-accent); }
+.tabs .tab:focus-visible { outline: 3px solid var(--nav-accent); outline-offset: -3px; }
+
+.tab-row.sub { margin-top: 8px; padding: 4px; border-radius: 8px; background: var(--nav); }
+.tabs .sub .tab { min-height: 38px; padding: 6px 14px; border-radius: 6px; font-size: 15px; font-weight: 400; }
+.tabs .sub .tab:hover { background: var(--nav-active); }
+.tabs .sub .tab.active { background: var(--nav-active); font-weight: 600; }
+
+@media (max-width: 600px) {
+  .tabs .tab { padding-inline: 11px; font-size: 15px; }
 }
 
 /* Hidden for now: these pages do not exist yet. Delete a line once its page is added. */
