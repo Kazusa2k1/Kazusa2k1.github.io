@@ -7,18 +7,8 @@
 <link rel="icon" type="image/png" href="assets/t1-icon.png">
 <link rel="apple-touch-icon" href="assets/t1-icon.png">
 <link rel="stylesheet" href="assets/site.css">
-<style>
-:root {
-  --font-display: "Brush Script MT", cursive;
-}
-
-/* Playful tilt on the info rows */
-.zigzag { border-collapse: separate; border-spacing: 0 28px; margin-top: -20px; }
-.zigzag tr { background: var(--surface); }
-.zigzag tr:nth-child(odd) { transform: rotate(1deg); }
-.zigzag tr:nth-child(even) { transform: rotate(-1deg); }
-.zigzag th, .zigzag td { border: 0; }
-</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kaushan+Script&display=swap">
+<link rel="stylesheet" href="assets/home.css">
 </head>
 <body>
 <nav class="site-nav" aria-label="Main">
@@ -34,31 +24,159 @@
   </ul>
 </nav>
 
-<main>
-  <header class="page-head">
-    <h1>Minh Nguyen</h1>
-    <p class="subtitle">About me</p>
-  </header>
+<main class="home">
+  <section class="wrap intro">
+    <header class="intro-name">
+      <h1>Minh Nguyen</h1>
+      <p class="subtitle">About me</p>
+    </header>
 
-  <div class="profile">
-    <table class="facts zigzag">
-      <tbody>
-        <tr><th scope="row">Birthday</th><td>May 20th 2001</td></tr>
-        <tr><th scope="row">Hometown</th><td>Hanoi, Vietnam</td></tr>
-        <tr><th scope="row">Favorite club</th><td>Manchester United</td></tr>
-        <tr><th scope="row">Favorite player</th><td>Cristiano Ronaldo</td></tr>
-        <tr><th scope="row">F1</th><td>Lewis Hamilton</td></tr>
-      </tbody>
-    </table>
-
-    <figure class="portrait square">
-      <img src="image/profile.jpg" alt="Minh Nguyen">
-      <figcaption>MingMenly</figcaption>
+    <figure class="snapshot">
+      <img class="cover" src="assets/codex/cover-060.webp" alt="" style="--x: -62%; --y: -34%; --r: -14deg">
+      <img class="cover" src="assets/codex/cover-052.webp" alt="" style="--x: 64%; --y: -36%; --r: 13deg">
+      <img class="cover" src="assets/codex/cover-078.webp" alt="" style="--x: -60%; --y: 34%; --r: -7deg">
+      <img class="cover" src="assets/codex/cover-085.webp" alt="" style="--x: 62%; --y: 32%; --r: 8deg">
+      <div class="snapshot-photo">
+        <img src="image/profile.jpg" alt="Minh Nguyen" width="720" height="717">
+        <figcaption>MingMenly</figcaption>
+      </div>
     </figure>
-  </div>
+
+    <dl class="about">
+      <div>
+        <span class="tile calendar" aria-hidden="true"><span>May</span><strong>20</strong></span>
+        <dt>Birthday</dt>
+        <dd>May 20th 2001 <small id="birthday-note"></small></dd>
+      </div>
+      <div>
+        <svg class="tile clock" viewBox="0 0 64 64" aria-hidden="true">
+          <circle cx="32" cy="32" r="31"/>
+          <line class="hour" x1="32" y1="32" x2="32" y2="18"/>
+          <line class="minute" x1="32" y1="32" x2="32" y2="9"/>
+          <line class="second" x1="32" y1="37" x2="32" y2="7"/>
+        </svg>
+        <dt>Hometown</dt>
+        <dd>Hanoi, Vietnam <small id="hanoi-note"></small></dd>
+      </div>
+      <div>
+        <img class="tile" src="assets/codex/cover-001.jpg" alt="">
+        <dt>Favorite club</dt>
+        <dd><a href="interests.html#sports/manchester-united">Manchester United</a></dd>
+      </div>
+      <div>
+        <img class="tile" src="assets/codex/cover-002.jpg" alt="">
+        <dt>Favorite player</dt>
+        <dd><a href="interests.html#sports/cristiano-ronaldo">Cristiano Ronaldo</a></dd>
+      </div>
+      <div>
+        <img class="tile top" src="assets/codex/cover-005.jpg" alt="">
+        <dt>F1</dt>
+        <dd><a href="interests.html#sports/lewis-hamilton">Lewis Hamilton</a></dd>
+      </div>
+    </dl>
+  </section>
+
+  <section class="songs" aria-labelledby="songs-title">
+    <div class="wrap songs-head">
+      <h2 id="songs-title">Songs I love</h2>
+      <button id="strip-toggle" type="button" hidden>Pause</button>
+    </div>
+    <div class="strip">
+      <div class="track">
+        <ul>
+          <li><a href="interests.html#music"><img src="assets/codex/cover-014.jpg" alt="" width="176" height="176"><strong>Kimi no Shiranai Monogatari</strong><small>supercell</small></a></li>
+          <li><a href="interests.html#music"><img src="assets/codex/cover-008.jpg" alt="" width="176" height="176"><strong>All Too Well</strong><small>Taylor Swift</small></a></li>
+          <li><a href="interests.html#music"><img src="assets/codex/cover-019.jpg" alt="" width="176" height="176"><strong>New Divide</strong><small>LINKIN PARK</small></a></li>
+          <li><a href="interests.html#music"><img src="assets/codex/cover-007.jpg" alt="" width="176" height="176"><strong>Gentou Hanabi (Live)</strong><small>Lemonade Factory</small></a></li>
+          <li><a href="interests.html#music"><img src="assets/codex/cover-020.jpg" alt="" width="176" height="176"><strong>Not Afraid</strong><small>Eminem</small></a></li>
+          <li><a href="interests.html#music"><img src="assets/codex/cover-029.jpg" alt="" width="176" height="176"><strong>Ijin-tachi no Jikan</strong><small>Melida Angel</small></a></li>
+          <li><a href="interests.html#music"><img src="assets/codex/cover-017.jpg" alt="" width="176" height="176"><strong>Love The Way You Lie (Part II)</strong><small>Rihanna &amp; Eminem</small></a></li>
+          <li><a href="interests.html#music"><img src="assets/codex/cover-027.jpg" alt="" width="176" height="176"><strong>Otome-domo yo.</strong><small>CHiCO with HoneyWorks</small></a></li>
+          <li><a href="interests.html#music"><img src="assets/codex/cover-016.jpg" alt="" width="176" height="176"><strong>Love Story</strong><small>Taylor Swift</small></a></li>
+          <li><a href="interests.html#music"><img src="assets/codex/cover-015.jpg" alt="" width="176" height="176"><strong>Lighters</strong><small>Bad Meets Evil feat. Bruno Mars</small></a></li>
+          <li><a href="interests.html#music"><img src="assets/codex/cover-012.jpg" alt="" width="176" height="176"><strong>Hello, shooting-star</strong><small>moumoon</small></a></li>
+          <li><a href="interests.html#music"><img src="assets/codex/cover-025.jpg" alt="" width="176" height="176"><strong>Uchiage Hanabi</strong><small>DAOKO × Kenshi Yonezu</small></a></li>
+          <li><a href="interests.html#music"><img src="assets/codex/cover-011.jpg" alt="" width="176" height="176"><strong>Fluorite Eye's Song</strong><small>Vivy</small></a></li>
+          <li><a href="interests.html#music"><img src="assets/codex/cover-021.jpg" alt="" width="176" height="176"><strong>SLUMP -Japanese ver.-</strong><small>Stray Kids</small></a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap shelves" aria-labelledby="shelves-title">
+    <h2 id="shelves-title">My interests</h2>
+    <div class="shelf-grid">
+      <a class="shelf wide" href="interests.html#characters">
+        <span class="fan">
+          <img src="assets/codex/cover-033.webp" alt="" loading="lazy" style="--x: -2">
+          <img src="assets/codex/cover-031.webp" alt="" loading="lazy" style="--x: -1">
+          <img src="assets/codex/cover-030.webp" alt="" loading="lazy" style="--x: 0">
+          <img src="assets/codex/cover-032.webp" alt="" loading="lazy" style="--x: 1">
+          <img src="assets/codex/cover-034.webp" alt="" loading="lazy" style="--x: 2">
+        </span>
+        <span class="shelf-name">Characters <b>24</b></span>
+        <small>Arima Kana, Alice Kuonji, Makima, Kyouko Kirigiri, Sumi Sakurasawa</small>
+      </a>
+      <a class="shelf" href="interests.html#anime">
+        <span class="fan">
+          <img src="assets/codex/cover-053.webp" alt="" loading="lazy" style="--x: -1">
+          <img src="assets/codex/cover-051.webp" alt="" loading="lazy" style="--x: 0">
+          <img src="assets/codex/cover-066.webp" alt="" loading="lazy" style="--x: 1">
+        </span>
+        <span class="shelf-name">Anime <b>20</b></span>
+        <small>Owarimonogatari, Bunny Girl Senpai, Frieren</small>
+      </a>
+      <a class="shelf" href="interests.html#manga">
+        <span class="fan">
+          <img src="assets/codex/cover-072.webp" alt="" loading="lazy" style="--x: -1">
+          <img src="assets/codex/cover-071.webp" alt="" loading="lazy" style="--x: 0">
+          <img src="assets/codex/cover-073.webp" alt="" loading="lazy" style="--x: 1">
+        </span>
+        <span class="shelf-name">Manga <b>20</b></span>
+        <small>Three Days of Happiness, ReLIFE, Kaguya-sama</small>
+      </a>
+      <a class="shelf" href="interests.html#light-novels">
+        <span class="fan">
+          <img src="assets/codex/cover-092.webp" alt="" loading="lazy" style="--x: -1">
+          <img src="assets/codex/cover-091.webp" alt="" loading="lazy" style="--x: 0">
+          <img src="assets/codex/cover-100.webp" alt="" loading="lazy" style="--x: 1">
+        </span>
+        <span class="shelf-name">Light novels <b>20</b></span>
+        <small>Utsuro no Hako, Oregairu, Spice and Wolf</small>
+      </a>
+      <a class="shelf" href="interests.html#visual-novels">
+        <span class="fan">
+          <img src="assets/codex/cover-036.jpg" alt="" loading="lazy" style="--x: -1">
+          <img src="assets/codex/cover-035.jpg" alt="" loading="lazy" style="--x: 0">
+          <img src="assets/codex/cover-037.jpg" alt="" loading="lazy" style="--x: 1">
+        </span>
+        <span class="shelf-name">Visual novels <b>16</b></span>
+        <small>White Album 2, Mahoutsukai no Yoru, Hakuchuumu no Aojashin</small>
+      </a>
+      <a class="shelf" href="interests.html#music">
+        <span class="fan square">
+          <img src="assets/codex/cover-008.jpg" alt="" loading="lazy" style="--x: -1">
+          <img src="assets/codex/cover-014.jpg" alt="" loading="lazy" style="--x: 0">
+          <img src="assets/codex/cover-019.jpg" alt="" loading="lazy" style="--x: 1">
+        </span>
+        <span class="shelf-name">Music <b>24</b></span>
+        <small>supercell, Taylor Swift, LINKIN PARK</small>
+      </a>
+      <a class="shelf" href="interests.html#sports">
+        <span class="fan square">
+          <img src="assets/codex/cover-003.jpg" alt="" loading="lazy" style="--x: -1">
+          <img src="assets/codex/cover-004.jpg" alt="" loading="lazy" style="--x: 0">
+          <img src="assets/codex/cover-006.jpg" alt="" loading="lazy" style="--x: 1">
+        </span>
+        <span class="shelf-name">Sports <b>6</b></span>
+        <small>T1, Faker, Valentino Rossi</small>
+      </a>
+    </div>
+  </section>
 </main>
 
 <button class="to-top" type="button" hidden>Top</button>
+<script src="assets/home.js"></script>
 <script src="assets/site.js"></script>
 </body>
 </html>

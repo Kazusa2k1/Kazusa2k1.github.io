@@ -47,3 +47,9 @@
   .site-nav a { padding: 9px; }
   .site-nav a.logo { padding: 9px; }
 }
+
+/* Hidden for now: these pages do not exist yet. Delete a line once its page is added. */
+.site-nav a[href$="schools.html"] { display: none; }
+.site-nav a[href$="jobs.html"] { display: none; }
+.site-nav a[href$="hometown.html"] { display: none; }
+.site-nav a[href$="habit.html"] { display: none; }

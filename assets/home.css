@@ -1,0 +1,234 @@
+/* Home page only. Colours and base text come from site.css and nav.css. */
+
+:root { --font-display: "Kaushan Script", "Brush Script MT", cursive; }
+
+.home { max-width: none; padding: 0; overflow-x: clip; }
+
+.wrap {
+  max-width: calc(var(--page) + 48px);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.home section { margin-top: 0; }
+.home h2 { font-size: clamp(32px, 4vw, 44px); text-align: left; }
+
+/* ---------- Intro: name and facts on the left, portrait on the right ---------- */
+
+.intro {
+  display: grid;
+  grid-template: "name portrait" auto "facts portrait" 1fr / minmax(0, 1fr) minmax(0, 440px);
+  gap: 32px 72px;
+  padding-top: 48px;
+  padding-bottom: 80px;
+}
+
+.intro-name { grid-area: name; }
+.intro-name h1 { font-size: clamp(54px, 8vw, 104px); line-height: 1.1; }
+.intro-name .subtitle { margin-top: 4px; }
+
+.about { grid-area: facts; display: grid; align-content: start; gap: 14px; margin: 0; }
+
+.about > div {
+  --tilt: 1deg;
+  position: relative;
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0 18px;
+  padding: 8px 20px 8px 8px;
+  border-radius: 8px;
+  background: var(--surface);
+  transform: rotate(var(--tilt));
+  transition: transform 0.25s ease, background-color 0.25s ease;
+  animation: deal-row 0.6s cubic-bezier(0.2, 0.9, 0.3, 1.15) backwards;
+}
+
+.about > div:nth-child(even) { --tilt: -1deg; animation-delay: 0.08s; }
+.about > div:hover, .about > div:focus-within { transform: none; background: var(--surface-alt); }
+
+.about dt, .about dd { margin: 0; line-height: 1.35; }
+.about dd { font-weight: 600; text-align: right; }
+.about dd small { display: block; font-size: 15px; font-weight: 400; font-variant-numeric: tabular-nums; }
+.about dd small:empty { display: none; }
+
+.about a { color: inherit; text-decoration: none; }
+.about a::after { content: ""; position: absolute; inset: 0; border-radius: 8px; }
+.about a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.about a:focus-visible { outline: 0; }
+.about a:focus-visible::after { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+.tile { display: block; width: 64px; height: 64px; border-radius: 6px; object-fit: cover; }
+.tile.top { object-position: top; }
+
+.calendar { overflow: hidden; background: #fff; color: #2a0a0a; text-align: center; }
+.calendar span { display: block; background: #d11a2a; color: #fff; font: 600 14px/22px var(--font-body); }
+.calendar strong { display: block; font: 700 28px/42px var(--font-body); }
+
+.clock circle { fill: #fff; }
+.clock line { stroke: #2a0a0a; stroke-width: 3.5; stroke-linecap: round; }
+.clock .second { stroke: #d11a2a; stroke-width: 1.5; }
+
+/* Portrait: a print lying on top of a few favourite covers */
+
+.snapshot {
+  grid-area: portrait;
+  align-self: center;
+  position: relative;
+  width: 76%;
+  margin: 24px auto;
+}
+
+.snapshot-photo {
+  position: relative;
+  z-index: 1;
+  padding: 14px 14px 0;
+  border-radius: 4px;
+  background: #fff;
+  box-shadow: 0 14px 34px rgb(0 0 0 / 0.4);
+  transform: rotate(-3deg);
+  transition: transform 0.35s ease;
+}
+
+.snapshot-photo img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; }
+
+.snapshot figcaption {
+  padding: 8px 0 12px;
+  color: #5c0000;
+  font: 28px/1.4 var(--font-display);
+  text-align: center;
+}
+
+.snapshot .cover {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 52%;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  border-radius: 6px;
+  box-shadow: 0 8px 20px rgb(0 0 0 / 0.35);
+  transform: translate(calc(-50% + var(--x)), calc(-50% + var(--y))) rotate(var(--r));
+  transition: transform 0.35s ease;
+  animation: deal-cover 0.8s cubic-bezier(0.2, 0.9, 0.3, 1.15) backwards;
+}
+
+.snapshot:hover .snapshot-photo { transform: none; }
+.snapshot:hover .cover {
+  transform: translate(calc(-50% + var(--x) * 1.12), calc(-50% + var(--y) * 1.12)) rotate(calc(var(--r) * 1.3));
+}
+
+@keyframes deal-row { from { transform: translateX(-32px) rotate(0); } }
+@keyframes deal-cover { from { transform: translate(-50%, -50%) rotate(0); } }
+
+/* ---------- Songs: a strip of sleeves that keeps moving ---------- */
+
+.songs { padding: 48px 0 40px; background: var(--nav); }
+
+.songs-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; margin-bottom: 24px; }
+.songs-head h2 { margin: 0; }
+
+.songs button {
+  min-width: 92px;
+  min-height: 44px;
+  padding: 8px 18px;
+  border: 1px solid var(--nav-accent);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--nav-text);
+  font: 600 16px var(--font-body);
+  cursor: pointer;
+}
+
+.songs button:hover { background: var(--nav-active); }
+.songs button[hidden] { display: none; }
+
+.strip { overflow-x: auto; padding: 6px 0; }
+.strip.moving { overflow: hidden; }
+.track { display: flex; width: max-content; }
+.moving .track { animation: strip 80s linear infinite; }
+.moving .track:hover, .moving .track:focus-within, .moving.paused .track { animation-play-state: paused; }
+
+@keyframes strip { to { transform: translateX(-50%); } }
+
+.track ul { display: flex; gap: 24px; margin: 0; padding: 0 24px 0 0; list-style: none; }
+.track a { display: block; width: 176px; color: var(--nav-text); line-height: 1.35; text-decoration: none; }
+.track img { width: 176px; height: 176px; object-fit: cover; border-radius: 6px; transition: transform 0.25s ease; }
+.track a:hover img { transform: rotate(-2deg) scale(1.03); }
+.track a:focus-visible { outline-offset: 2px; }
+.track strong { display: block; margin-top: 12px; font-size: 16px; font-weight: 600; }
+.track small { display: block; font-size: 15px; }
+
+/* ---------- Shelves: each one a small hand of covers ---------- */
+
+.shelves { padding-top: 64px; padding-bottom: 112px; }
+
+.shelf-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap); }
+
+.shelf {
+  --spread: 56%;
+  display: flex;
+  flex-direction: column;
+  padding: 28px 16px 18px;
+  overflow: hidden;
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--fg);
+  text-decoration: none;
+  transition: background-color 0.25s ease;
+}
+
+.shelf.wide { grid-column: span 2; --spread: 78%; }
+.shelf:hover, .shelf:focus-visible { --spread: 68%; background: var(--surface-alt); }
+.shelf.wide:hover, .shelf.wide:focus-visible { --spread: 92%; }
+
+.fan { flex: 1; display: grid; place-items: center; padding-bottom: 26px; }
+
+.fan img {
+  grid-area: 1 / 1;
+  z-index: calc(5 - var(--x) * var(--x));
+  width: 38%;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  border-radius: 5px;
+  background: #fff;
+  box-shadow: 0 4px 12px rgb(0 0 0 / 0.35);
+  transform: translate(calc(var(--x) * var(--spread)), calc(var(--x) * var(--x) * 5px)) rotate(calc(var(--x) * 6deg));
+  transition: transform 0.3s ease;
+}
+
+.wide .fan img { width: 18%; }
+.fan.square img { width: 46%; aspect-ratio: 1; }
+.fan.square { --spread: 46%; }
+.shelf:hover .fan.square { --spread: 54%; }
+
+.shelf-name { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; font-size: 20px; font-weight: 600; line-height: 1.3; }
+.shelf-name b { font-size: 26px; font-variant-numeric: tabular-nums; }
+.shelf small { margin-top: 4px; font-size: 15px; line-height: 1.4; }
+
+/* ---------- Smaller screens ---------- */
+
+@media (max-width: 900px) {
+  .intro { grid-template: "name" auto "portrait" auto "facts" auto / minmax(0, 1fr); gap: 24px; padding-top: 32px; padding-bottom: 64px; }
+  .intro-name { text-align: center; }
+  .snapshot { width: min(58%, 300px); margin: 32px auto 40px; }
+  .shelf-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 600px) {
+  .wrap { padding-inline: 16px; }
+  .about > div { grid-template-columns: 56px minmax(0, 1fr); gap: 0 14px; }
+  .about .tile { grid-row: 1 / 3; width: 56px; height: 56px; }
+  .calendar strong { font-size: 25px; line-height: 34px; }
+  .about dt { align-self: end; font-size: 15px; }
+  .about dd { align-self: start; text-align: left; }
+  .track a, .track img { width: 144px; }
+  .track img { height: 144px; }
+  .shelf { padding: 20px 12px 14px; }
+  .shelf-name { font-size: 17px; }
+  .shelf-name b { font-size: 20px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home * { animation: none !important; }
+}
