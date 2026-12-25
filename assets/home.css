@@ -1,6 +1,8 @@
 /* Home page only. Colours and base text come from site.css and nav.css. */
 
 :root { --font-display: "Kaushan Script", "Brush Script MT", cursive; }
+/* Kaushan Script has no Vietnamese letters */
+:root[lang="vi"] { --font-display: "Charm", cursive; }
 
 .home { max-width: none; padding: 0; overflow-x: clip; }
 
@@ -78,7 +80,9 @@
 .snapshot-photo {
   position: relative;
   z-index: 1;
-  padding: 14px 14px 0;
+  width: 74%;
+  margin: 40px auto;
+  padding: 12px 12px 0;
   border-radius: 4px;
   background: #fff;
   box-shadow: 0 14px 34px rgb(0 0 0 / 0.4);
@@ -99,7 +103,7 @@
   position: absolute;
   top: 50%;
   left: 50%;
-  width: 52%;
+  width: 47%;
   aspect-ratio: 2 / 3;
   object-fit: cover;
   border-radius: 6px;
@@ -108,6 +112,9 @@
   transition: transform 0.35s ease;
   animation: deal-cover 0.8s cubic-bezier(0.2, 0.9, 0.3, 1.15) backwards;
 }
+
+/* The T1 logo is wide: show all of it, in the part the portrait leaves free */
+.snapshot .cover.logo { padding-right: 15%; object-fit: contain; background: #151826; }
 
 .snapshot:hover .snapshot-photo { transform: none; }
 .snapshot:hover .cover {
@@ -207,7 +214,7 @@
 @media (max-width: 900px) {
   .intro { grid-template: "name" auto "portrait" auto "facts" auto / minmax(0, 1fr); gap: 24px; padding-top: 32px; padding-bottom: 64px; }
   .intro-name { text-align: center; }
-  .snapshot { width: min(58%, 300px); margin: 32px auto 40px; }
+  .snapshot { width: min(72%, 340px); margin: 32px auto 40px; }
   .shelf-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 

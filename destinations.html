@@ -1,14 +1,18 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="vi">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="assets/i18n.js"></script>
+<script src="assets/lang/common.js"></script>
+<script src="assets/lang/destinations.js"></script>
 <title>Destinations | Minh Nguyen</title>
 <link rel="icon" type="image/png" href="assets/t1-icon.png">
 <link rel="apple-touch-icon" href="assets/t1-icon.png">
 <link rel="stylesheet" href="assets/site.css">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kaushan+Script&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Charm:wght@700&family=Kaushan+Script&display=swap">
 <link rel="stylesheet" href="assets/destinations.css">
+<link rel="stylesheet" href="assets/hanoi.css">
 </head>
 <body>
 <nav class="site-nav" aria-label="Main">
@@ -31,13 +35,17 @@
     <nav class="tabs" aria-label="Destinations">
       <div class="tab-row">
         <button class="tab" data-group="abroad" data-open="flights" type="button">Abroad</button>
-        <button class="tab" data-open="vietnam" type="button">Vietnam</button>
+        <button class="tab" data-group="vietnam" data-open="vietnam" type="button">Vietnam</button>
         <button class="tab" data-open="wishlist" type="button">Wishlist</button>
       </div>
       <div class="tab-row sub" data-group-row="abroad">
         <button class="tab" data-open="flights" type="button">Flights</button>
         <button class="tab" data-open="stays" type="button">Stays</button>
         <button class="tab" data-open="akihabara" type="button">Akihabara</button>
+      </div>
+      <div class="tab-row sub" data-group-row="vietnam">
+        <button class="tab" data-open="vietnam" type="button">Trips</button>
+        <button class="tab" data-open="hanoi" type="button">Hanoi</button>
       </div>
     </nav>
   </header>
@@ -248,6 +256,9 @@
     </section>
   </div>
 
+  <!-- My hometown: built by assets/hanoi.js in both languages -->
+  <div class="hanoi" data-view="hanoi" translate="no" hidden></div>
+
   <div class="wrap view" data-view="wishlist" hidden>
     <section class="wish" id="wish" aria-live="polite"></section>
     <section class="columns">
@@ -290,6 +301,7 @@
 <script src="assets/land.js"></script>
 <script src="assets/globe.js"></script>
 <script src="assets/destinations-data.js"></script>
+<script src="assets/hanoi.js"></script>
 <script src="assets/destinations.js"></script>
 <script src="assets/site.js"></script>
 </body>

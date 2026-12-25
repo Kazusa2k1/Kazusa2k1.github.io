@@ -5,6 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#800000" />
     <meta name="description" content="Interests — 130 hồ sơ nhân vật, anime, manga, light novel, visual novel, bài hát và thể thao yêu thích với ranking, heatmap và lịch hoàn thành." />
+    <script src="assets/i18n.js"></script>
+    <script src="assets/lang/common.js"></script>
+    <script src="assets/lang/interests.js"></script>
     <title>Interests | Minh Nguyen</title>
     <link rel="preconnect" href="https://static.zerochan.net" crossorigin />
     <link rel="preconnect" href="https://s1.zerochan.net" crossorigin />
@@ -1073,7 +1076,7 @@
 
 <section id="sportsView" class="va-view sports-view" hidden aria-label="Thể thao yêu thích">
  <header class="va-head"><div><p class="eyebrow">Sports / Your hall of fame</p><h1>Favorite champions</h1><p>Những đội, tuyển thủ và huyền thoại bạn luôn dõi theo.</p></div><span class="vn-source-badge"><b>6</b> favorites · 4 bộ môn</span></header>
- <div class="va-controls sports-controls"><div class="va-field"><label for="spSearch">Tìm hồ sơ</label><input id="spSearch" type="search" placeholder="MU, CR7, Faker, T1…"></div><div class="va-field"><label for="spDiscipline">Bộ môn</label><select id="spDiscipline"><option value="all">Tất cả</option><option>Football</option><option>League of Legends</option><option>Formula 1</option><option>MotoGP</option></select></div><div class="va-field"><label for="spType">Loại hồ sơ</label><select id="spType"><option value="all">Tất cả</option><option value="athlete">Vận động viên / tuyển thủ</option><option value="team">Đội tuyển / CLB</option></select></div><button id="spClear" class="va-button" type="button">Xóa bộ lọc</button></div>
+ <div class="va-controls sports-controls"><div class="va-field"><label for="spSearch">Tìm hồ sơ</label><input id="spSearch" type="search" placeholder="MU, CR7, Faker, T1…"></div><div class="va-field"><label for="spDiscipline">Bộ môn</label><select id="spDiscipline"><option value="all">Tất cả</option><option value="Football">Football</option><option value="League of Legends">League of Legends</option><option value="Formula 1">Formula 1</option><option value="MotoGP">MotoGP</option></select></div><div class="va-field"><label for="spType">Loại hồ sơ</label><select id="spType"><option value="all">Tất cả</option><option value="athlete">Vận động viên / tuyển thủ</option><option value="team">Đội tuyển / CLB</option></select></div><button id="spClear" class="va-button" type="button">Xóa bộ lọc</button></div>
  <div id="spScope" class="va-filters" role="status" aria-live="polite"></div><div id="spKpis" class="va-kpis"></div>
  <div id="spCollection" class="sports-collection"></div>
  <article class="panel va-panel sports-full"><div class="va-panel-head"><div><span class="panel-kicker">01 / Championship calendar</span><h2>Những năm viết nên lịch sử</h2><p>Heatmap danh hiệu tiêu biểu · bấm ô sáng để xem cột mốc.</p></div><select id="spRange" class="va-select va-small-select" aria-label="Khoảng năm heatmap"><option value="1995">1995–2025</option><option value="2000">2000–2025</option><option value="2010">2010–2025</option></select></div><div class="sports-heat-scroll" id="spHeatmap"></div><div class="sports-heat-legend"><span><i class="sports-key"></i>1 danh hiệu</span><span><i class="sports-key strong"></i>2+ danh hiệu</span><span>Ô trống: không có cột mốc trong bộ dữ liệu này</span></div><p class="va-footnote">MU: vô địch Anh & châu Âu · CR7: Ballon d’Or & Champions League · Faker / T1: Worlds · Hamilton: F1 Drivers’ Championship · Rossi: vô địch thế giới ở các hạng đua. Danh hiệu Faker và T1 cùng năm thuộc cùng một lần đăng quang.</p></article>
@@ -1086,7 +1089,7 @@
  <header class="va-head"><div><p class="eyebrow">Music / Curated favorites</p><h1>Favorite songs</h1></div><span class="vn-source-badge"><b>24</b> songs · điểm /100</span></header>
  <div class="va-controls">
   <div class="va-field"><label for="muSearch">Bài hát / artist</label><input id="muSearch" type="search" placeholder="Tên bài, artist, album…"></div>
-  <div class="va-field"><label for="muRegion">Nhóm nhạc</label><select id="muRegion"><option value="all">Tất cả</option><option>Nhật</option><option>Âu Mỹ</option></select></div>
+  <div class="va-field"><label for="muRegion">Nhóm nhạc</label><select id="muRegion"><option value="all">Tất cả</option><option value="Nhật">Nhật</option><option value="Âu Mỹ">Âu Mỹ</option></select></div>
   <div class="va-field"><label for="muGenre">Thể loại</label><select id="muGenre"><option value="all">Tất cả</option></select></div>
   <div class="va-field"><label for="muScore">Điểm yêu thích</label><select id="muScore"><option value="all">Tất cả điểm</option><option value="95">Từ 95</option><option value="90">Từ 90</option><option value="85">Từ 85</option></select></div>
   <div class="va-field"><label for="muDuration">Thời lượng</label><select id="muDuration"><option value="all">Tất cả</option></select></div>
@@ -1187,6 +1190,9 @@
         {
           id: "kiriha-tsukimizaka", name: "Kiriha Tsukimizaka", native: "月見坂 桐葉", initials: "KT", origin: "Sousaku Kanojo no Ren'ai Koushiki", media: ["visual-novel"], mediums: ["Visual novel", "Trial version", "Romance route"], role: "Voice actress · Main heroine", image: "https://static.zerochan.net/Tsukimizaka.Kiriha.full.3872649.jpg", imageSource: "https://www.zerochan.net/3872649", source: "https://www.animecharactersdatabase.com/characters.php?id=111430", color: "#75e6bd", tags: ["Kuudere", "Actress", "Sharp"], bio: "Kiriha là một diễn viên lồng tiếng với vẻ ngoài dịu dàng và một lưỡi dao sắc được giấu rất khéo sau nụ cười. Cô gắn với những câu hỏi về tài năng, lao động sáng tạo và điều mình thật sự muốn theo đuổi.", stats: { cuteness: 88, intelligence: 89, combat: 12, charisma: 92, mystery: 71, strategy: 73, emotional: 88, impact: 90 }, note: "Kiriha là kiểu nhân vật càng bỏ qua lớp “thiên thần” bên ngoài thì càng thấy nhiều góc cạnh thú vị." }
       ];
+
+      // Names are the same in both languages (see assets/i18n.js)
+      I18N.keep(characters.flatMap(c => [c.name, c.name.split(" ")[0], c.native, c.origin, c.initials]));
 
       const characterRatingImport = JSON.parse(document.getElementById('favorite-character-ratings').textContent);
       const characterRatingMap = new Map(characterRatingImport.ratings.map(r => [r.id, r.rating]));
@@ -1445,7 +1451,7 @@
         $("#toggleFavoriteDetail").addEventListener("click", () => { toggleFavorite(character.id); renderDetail(character); });
       }
 
-      function getNote(character) { return localStorage.getItem(`character-codex-note-${character.id}`) || character.note; }
+      function getNote(character) { return localStorage.getItem(`character-codex-note-${character.id}`) || I18N.t(character.note); }
       function escapeHtml(value) { return value.replace(/[&<>'"]/g, char => ({"&":"&amp;","<":"&lt;",">":"&gt;","'":"&#39;",'"':"&quot;"}[char])); }
       function openDetail(id, updateHash = true) { const character = getCharacter(id); if (!character) return; state.activeId = id; renderDetail(character); $("#detailLayer").hidden = false; document.body.classList.add("detail-open"); if (updateHash) history.replaceState(null, "", `#character=${id}`); setTimeout(() => $("#detailClose").focus(), 50); }
       function closeDetail() { $("#detailLayer").hidden = true; document.body.classList.remove("detail-open"); state.activeId = null; if (location.hash.startsWith("#character=")) history.replaceState(null, "", location.pathname + location.search); }
@@ -1499,6 +1505,7 @@
     (() => {
       const database = JSON.parse(document.getElementById('favorite-library-data').textContent);
       const works = database.works;
+      I18N.keep(works.flatMap(w => [w.id, w.title, w.native, w.developers.join(' · '), ...w.developers]));
       const byId = new Map(works.map(work => [work.id, work]));
       const ui = { query: '', theme: 'all', score: 'all', year: 'all', month: null, sort: 'score', mode: 'cards', active: null, returnFocus: null };
       const bins = [
@@ -1508,8 +1515,8 @@
       ];
       const $vn = id => document.getElementById(id);
       const esc = value => escapeHtml(String(value ?? ''));
-      const number = (value, decimals = 1) => Number.isFinite(value) ? value.toLocaleString('vi-VN', { minimumFractionDigits: decimals, maximumFractionDigits: decimals }) : '—';
-      const dateLabel = date => date ? date.split('-').reverse().join('/') : 'Chưa rõ';
+      const number = (value, decimals = 1) => Number.isFinite(value) ? value.toLocaleString(I18N.locale, { minimumFractionDigits: decimals, maximumFractionDigits: decimals }) : '—';
+      const dateLabel = date => date ? I18N.date(date) : 'Chưa rõ';
       const calendarDays = work => work.started && work.finished ? Math.round((Date.parse(work.finished + 'T00:00:00Z') - Date.parse(work.started + 'T00:00:00Z')) / 86400000) + 1 : null;
       const themeValue = (work, theme) => work.tags.find(tag => tag.name === theme)?.strength ?? null;
       const rankLabel = work => '#' + String(work.rank).padStart(2, '0');
@@ -1586,7 +1593,7 @@
 
       function renderCalendar(visible) {
         const years = [2020, 2021, 2022, 2023, 2024, 2025, 2026];
-        const cells = ['<span class="vn-calendar-label">Năm</span>', ...Array.from({ length: 12 }, (_, i) => `<span class="vn-calendar-label">T${i + 1}</span>`)];
+        const cells = ['<span class="vn-calendar-label">Năm</span>', ...Array.from({ length: 12 }, (_, i) => `<span class="vn-calendar-label">${I18N.month(i + 1)}</span>`)];
         years.forEach(year => {
           cells.push(`<span class="vn-calendar-label">${year}</span>`);
           for (let month = 1; month <= 12; month++) {
@@ -1727,10 +1734,11 @@
   const data = JSON.parse(document.getElementById('favorite-anime-data').textContent);
   const anime = data.works, novels = [...window.favoriteDatabase.works];
   const readingData=JSON.parse(document.getElementById('favorite-reading-data').textContent),readingWorks=readingData.works;
+  I18N.keep([...anime.flatMap(a=>[a.title,a.shortTitle,a.native,a.studios.join(' · '),...a.studios]),...readingWorks.flatMap(w=>[w.title,w.shortTitle,w.native,w.authors.join(' · '),...w.authors])]);
   const byId = new Map(anime.map(a => [a.id,a]));
   const el = id => document.getElementById(id), esc = v => escapeHtml(String(v ?? ''));
-  const f = (v,n=1) => Number(v).toLocaleString('vi-VN',{minimumFractionDigits:n,maximumFractionDigits:n});
-  const date = v => v ? v.split('-').reverse().join('/') : 'Chưa rõ';
+  const f = (v,n=1) => Number(v).toLocaleString(I18N.locale,{minimumFractionDigits:n,maximumFractionDigits:n});
+  const date = v => v ? I18N.date(v) : 'Chưa rõ';
   const mean = (items,key) => items.length ? items.reduce((s,w)=>s+w[key],0)/items.length : null;
   const palette = ['var(--cyan)','var(--pink)','var(--violet)','var(--mint)','var(--orange)'];
   const ui = {query:'',genre:'all',format:'all',mal:'all',origin:null,sort:'score',mode:'cards',active:null,returnFocus:null};
@@ -1834,7 +1842,7 @@
 <script id="favorite-reading-runtime">
 (() => {
   const data=JSON.parse(document.getElementById('favorite-reading-data').textContent),works=data.works,byId=new Map(works.map(w=>[w.id,w]));
-  const el=id=>document.getElementById(id),esc=v=>escapeHtml(String(v??'')),num=(v,n=1)=>Number(v).toLocaleString('vi-VN',{minimumFractionDigits:n,maximumFractionDigits:n}),date=v=>v?v.split('-').reverse().join('/'):'Chưa rõ';
+  const el=id=>document.getElementById(id),esc=v=>escapeHtml(String(v??'')),num=(v,n=1)=>Number(v).toLocaleString(I18N.locale,{minimumFractionDigits:n,maximumFractionDigits:n}),date=v=>v?I18N.date(v):'Chưa rõ';
   const configs={manga:{p:'manga',route:'manga',color:'var(--mint)',read:'readChapters',total:'totalChapters',unit:'chương'},'light-novel':{p:'lightNovels',route:'light-novels',color:'var(--orange)',read:'readVolumes',total:'totalVolumes',unit:'tập'}};
   const states=Object.fromEntries(Object.keys(configs).map(k=>[k,{query:'',genre:'all',status:'all',mal:'all',month:null,sort:'score',mode:'cards'}]));
   let active=null,returnFocus=null;const overrides={};
@@ -1846,7 +1854,7 @@
   const kpi=(title,value,note)=>`<div class="vn-kpi"><small>${esc(title)}</small><strong>${value}</strong><span>${esc(note)}</span></div>`;
   function render(kind){
     const c=configs[kind],s=states[kind],p=c.p,a=filtered(kind),done=a.filter(w=>w.status==='Completed').length,ranks=new Map(works.filter(w=>w.type===kind).sort((a,b)=>score(b)-score(a)||a.rank-b.rank).map((w,i)=>[w.id,i+1]));
-    el(p+'Scope').innerHTML=`<strong>${a.length} / 20</strong> tác phẩm${s.month?' · Tháng '+s.month.slice(5)+'/'+s.month.slice(0,4):''}`;
+    el(p+'Scope').innerHTML=`<strong>${a.length} / 20</strong> tác phẩm${s.month?' · Tháng '+I18N.date(s.month):''}`;
     el(p+'Kpis').innerHTML=kpi('Tác phẩm đang hiển thị',a.length,`${done} hoàn thành · ${a.length-done} đang đọc`)+kpi('Trung bình MAL gốc',a.length?num(a.reduce((n,w)=>n+w.malScore,0)/a.length,2):'—','Điểm của bạn trong file /10')+kpi('Trung bình xếp hạng',a.length?num(a.reduce((n,w)=>n+score(w),0)/a.length,2):'—','Đề xuất / bạn chỉnh · thang 10')+kpi(c.unit==='tập'?'Tập sách đã ghi nhận':'Chương đã ghi nhận',num(a.reduce((n,w)=>n+w[c.read],0),0),'Tổng tiến độ theo file MAL');
     el(p+'Ranking').innerHTML=[...a].sort((a,b)=>score(b)-score(a)||a.rank-b.rank).map(w=>`<button class="vn-rank-row" type="button" data-reading-open="${w.id}" title="${esc(w.title)} · ${label(w)} ${num(score(w))} / MAL ${w.malScore}"><span class="vn-rank-number">${String(ranks.get(w.id)).padStart(2,'0')}</span><span class="vn-rank-name">${esc(w.shortTitle)}</span><span class="vn-paired"><span><i style="width:${score(w)*10}%"></i></span><span><i style="width:${w.malScore*10}%"></i></span></span><span class="vn-rank-scores">${num(score(w))} <small>/ ${w.malScore}</small></span></button>`).join('')||empty();
     const percent=a.length?done/a.length*100:0;el(p+'Donut').innerHTML=`<svg class="vn-donut" viewBox="0 0 220 220" role="img" aria-label="${done} hoàn thành, ${a.length-done} đang đọc"><circle cx="110" cy="110" r="78" fill="none" stroke="${a.length?'var(--violet)':'rgba(255,255,255,.06)'}" stroke-width="18"/><circle cx="110" cy="110" r="78" fill="none" stroke="${c.color}" stroke-width="18" pathLength="100" stroke-dasharray="${percent} ${100-percent}" transform="rotate(-90 110 110)"/><text x="110" y="108" text-anchor="middle" fill="#f4f6ff" font-size="36" font-weight="650">${Math.round(percent)}%</text><text x="110" y="133" text-anchor="middle" fill="#e5c8bf" font-size="12">đã hoàn thành</text></svg>`;
@@ -1885,7 +1893,7 @@
   const works = data.works, byId = new Map(works.map(w => [w.id,w]));
   const el = id => document.getElementById(id);
   const esc = value => String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
-  const number = (value, digits=1) => typeof value === 'number' && Number.isFinite(value) ? value.toLocaleString('vi-VN',{minimumFractionDigits:digits,maximumFractionDigits:digits}) : '—';
+  const number = (value, digits=1) => typeof value === 'number' && Number.isFinite(value) ? value.toLocaleString(I18N.locale,{minimumFractionDigits:digits,maximumFractionDigits:digits}) : '—';
   const numeric = value => typeof value === 'number' && Number.isFinite(value);
   const average = values => values.length ? values.reduce((a,b)=>a+b,0)/values.length : null;
   const gap = w => numeric(w.vndbRating) ? w.userScore-w.vndbRating : null;
@@ -1920,6 +1928,7 @@
     v3770:[9.2,9.0,9.2,9.2,8.8,9.6,9.1,8.6]
   };
   const names = {v7771:'WHITE ALBUM2',v777:'Mahoutsukai no Yoru',v26987:'Hakuchuumu no Aojashin',v31136:'Sousaku Kanojo',v3271:'Akatsuki no Goei',v211:'G-senjou no Maou',v19513:'Inochi no Spare',v17909:'Tsukihime Remake',v1913:'BALDR SKY Dive2',v5834:'Irotoridori no Sekai',v32101:'Grisaia: Chronos Rebellion',v3112:'999',v6747:'Mirai Nostalgia',v18334:'Danganronpa V3',v28683:'SINce Memories',v3770:'Aiyoku no Eustia'};
+  I18N.keep(Object.values(names));
   const title = w => names[w.id] || w.title;
   const themes = [
     {label:'Romance',short:'Romance',match:/Romance|Love Overcomes All/i},
@@ -2095,7 +2104,7 @@
   }
   el('vnAnalyticsView').addEventListener('click',e=>{const target=e.target.closest('[data-va-focus],[data-va-pair],[data-va-studio],[data-va-clear]');if(target)handleAction(target);});
   el('vnAnalyticsView').addEventListener('keydown',e=>{if(!['Enter',' '].includes(e.key))return;const target=e.target.closest('g[data-va-focus]');if(target){e.preventDefault();handleAction(target);}});
-  const date=data.snapshotDate?.split('-').reverse().join('/') || 'chưa xác định';
+  const date=data.snapshotDate ? I18N.date(data.snapshotDate) : 'chưa xác định';
   el('vaSnapshotNote').textContent=`VNDB snapshot ${date} · điểm, lượt đánh giá, thời lượng và tags đã lưu.`;
   window.favoriteVNAnalytics={render,filteredWorks,profile,metrics,focus,clearFilters};
   render();
@@ -2108,6 +2117,7 @@
  const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const cleanTitle=s=>s.replace(/\s*\(\?+\)|\?{2,}/g,'').trim(),key='favorite-codex-music-profiles-v2';let edits={};
  const ratingRevision=data.ratingImport.revision,baseRating=t=>t.userScore??t.proposedScore;
+ I18N.keep(originals.flatMap(t=>[t.title,t.artist,t.album,t.filename,t.romanizedTitle,t.artistRaw,t.format,t.connection?.family,data.sourceFile,...t.genreSources.map(s=>s.value),...(t.artistSources||[]).map(s=>s.label)]));
  const ids=new Set(originals.map(t=>t.id));
  try {const saved=localStorage.getItem(key);if(saved){const parsed=JSON.parse(saved);if(parsed&&typeof parsed==='object'&&!Array.isArray(parsed))edits=Object.fromEntries(Object.entries(parsed).filter(([id])=>ids.has(id)));}else {const legacy=JSON.parse(localStorage.getItem('favorite-codex-music-profiles')||'{}');for(const t of originals){const e=legacy[t.id];if(!e||typeof e!=='object')continue;const next={};for(const k of ['title','note','mood'])if(typeof e[k]==='string'&&e[k].trim())next[k]=k==='title'?cleanTitle(e[k]):e[k];if(typeof e.artist==='string'&&e.artist.trim()&&e.artist!=='<unknown>')next.artist=e.artist;const rating=Number(e.rating)*10;if(rating>=85&&rating<=100)next.rating=rating;if(Object.keys(next).length)edits[t.id]=next;}}}catch{}
  const cleaned=id=>{const raw=edits[id];if(!raw||typeof raw!=='object')return {};const out={};for(const k of ['title','artist','note','mood'])if(typeof raw[k]==='string')out[k]=raw[k].slice(0,k==='note'?4000:300);if(raw.ratingRevision===ratingRevision&&Number.isFinite(raw.rating)&&raw.rating>=0&&raw.rating<=100)out.rating=raw.rating;return out;};
@@ -2118,7 +2128,7 @@
  const buckets=[{id:'short',label:'< 3 phút',min:0,max:180},{id:'three',label:'3–4 phút',min:180,max:240},{id:'four',label:'4–5 phút',min:240,max:300},{id:'five',label:'5–6 phút',min:300,max:360},{id:'six',label:'6+ phút',min:360,max:Infinity}];
  const colors=['#9b8cff','#6bdfff','#dfb86e','#ff82c8','#7ce3bc','#dfbbb0','#ba9eea','#df987a'];
  const ui={query:'',region:'all',genre:'all',score:'all',duration:'all',artist:null,family:null,sort:'rating',artistMetric:'count',heatMetric:'score',mode:'cards',active:null,lastFocus:null};
- const duration=s=>`${Math.floor(s/60)}:${String(Math.round(s%60)).padStart(2,'0')}`,totalDuration=s=>`${Math.floor(s/3600)}h ${String(Math.floor(s%3600/60)).padStart(2,'0')}m`,num=(n,d=1)=>n.toLocaleString('vi-VN',{maximumFractionDigits:d});
+ const duration=s=>`${Math.floor(s/60)}:${String(Math.round(s%60)).padStart(2,'0')}`,totalDuration=s=>`${Math.floor(s/3600)}h ${String(Math.floor(s%3600/60)).padStart(2,'0')}m`,num=(n,d=1)=>n.toLocaleString(I18N.locale,{maximumFractionDigits:d});
  const bucket=t=>buckets.find(b=>t.durationSeconds>=b.min&&t.durationSeconds<b.max),sum=list=>list.reduce((s,t)=>s+t.durationSeconds,0),mean=list=>list.reduce((s,t)=>s+t.rating,0)/(list.length||1);
  const filteredTracks=()=>tracks().filter(t=>{const hay=[t.title,t.nativeTitle,t.originalTitle,t.artist,t.nativeArtist,t.artistRaw,t.album,t.connection?.family,t.note,t.mood,...t.genres].filter(Boolean).join(' ').toLocaleLowerCase();return (!ui.query||hay.includes(ui.query.trim().toLocaleLowerCase()))&&(ui.region==='all'||t.region===ui.region)&&(ui.genre==='all'||t.genres.includes(ui.genre))&&(ui.score==='all'||t.rating>=Number(ui.score))&&(ui.duration==='all'||bucket(t).id===ui.duration)&&(!ui.artist||t.artist===ui.artist)&&(!ui.family||t.connection?.family===ui.family);}).sort((a,b)=>ui.sort==='duration'?b.durationSeconds-a.durationSeconds||a.position-b.position:ui.sort==='title'?a.title.localeCompare(b.title):ui.sort==='artist'?a.artist.localeCompare(b.artist)||a.position-b.position:ui.sort==='rating'?b.rating-a.rating||a.position-b.position:a.position-b.position);
  const grouped=(list,field)=>{const map=new Map();list.forEach(t=>{const label=field(t);if(!label)return;const g=map.get(label)||{label,count:0,seconds:0};g.count++;g.seconds+=t.durationSeconds;map.set(label,g);});return [...map.values()];};
@@ -2163,11 +2173,12 @@
 (() => {
 'use strict';
 const el=id=>document.getElementById(id),data=JSON.parse(el('favorite-sports-data').textContent),profiles=data.profiles,byId=new Map(profiles.map(p=>[p.id,p]));
+I18N.keep(profiles.flatMap(p=>[p.name,p.shortName,p.number]));
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fold=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(),kindLabel=k=>data.kindLabels[k]||k,typeLabel=p=>p.type==='team'?'Đội / CLB':'Vận động viên / tuyển thủ';
 let notes={};try{const saved=JSON.parse(localStorage.getItem('favorite-codex-sports-notes-v1')||'{}');if(saved&&typeof saved==='object'&&!Array.isArray(saved))notes=saved;}catch{}
 const ui={query:'',discipline:'all',type:'all',family:null,range:1995,spotlight:profiles[0].id,kind:'all',active:null,returnFocus:null,overflow:''};
-function filtered(){return profiles.filter(p=>(!ui.query||fold([p.name,p.country,p.discipline,...p.aliases].join(' ')).includes(fold(ui.query)))&&(ui.discipline==='all'||p.discipline===ui.discipline)&&(ui.type==='all'||p.type===ui.type)&&(!ui.family||p.family===ui.family));}
+function filtered(){return profiles.filter(p=>(!ui.query||fold([p.name,p.country,I18N.t(p.country),p.discipline,I18N.t(p.discipline),...p.aliases].join(' ')).includes(fold(ui.query)))&&(ui.discipline==='all'||p.discipline===ui.discipline)&&(ui.type==='all'||p.type===ui.type)&&(!ui.family||p.family===ui.family));}
 function card(p){return `<button type="button" class="sports-card" data-sp-open="${p.id}" style="--accent:${p.color}" aria-label="Mở hồ sơ ${esc(p.name)}"><div class="sports-card-cover"><img src="${p.cover}" class="${p.logo?'sports-logo':''} ${p.id==='lewis-hamilton'?'sports-hamilton':''}" alt="${esc(p.name)}" width="400" height="300" loading="eager" decoding="async"><span class="sports-card-type">${esc(p.discipline)}</span><span class="sports-card-number">${p.number}</span></div><div class="sports-card-body"><h2>${esc(p.name)}</h2><p>${esc(p.country)} · ${p.type==='team'?'Đội / CLB':'Athlete'}</p><div class="sports-card-stat"><b>${p.headline.value}</b><span>${esc(p.headline.label)}</span></div></div></button>`;}
 function render(){const list=filtered();el('spScope').textContent=`${list.length} / 6 hồ sơ${ui.family?' · '+ui.family:''}`;
  el('spKpis').innerHTML=[['Favorites',list.length,'Người và đội bạn yêu thích'],['Athletes',list.filter(p=>p.type==='athlete').length,'Vận động viên / tuyển thủ'],['Teams',list.filter(p=>p.type==='team').length,'Đội tuyển / câu lạc bộ'],['Bộ môn',new Set(list.map(p=>p.discipline)).size,'Football · LoL · F1 · MotoGP']].map(([label,value,note])=>`<div class="va-kpi"><small>${label}</small><strong>${value}</strong><span>${note}</span></div>`).join('');

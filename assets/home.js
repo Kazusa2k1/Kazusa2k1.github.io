@@ -20,7 +20,8 @@
     turn(hands.hour, (h % 12) * 30 + m / 2);
     turn(hands.minute, m * 6 + s / 10);
     turn(hands.second, s * 6);
-    clock.textContent = (h % 12 || 12) + ":" + String(m).padStart(2, "0") + (h < 12 ? " am" : " pm") + " there now";
+    m = String(m).padStart(2, "0");
+    clock.textContent = I18N.lang === "vi" ? "bây giờ là " + h + ":" + m : (h % 12 || 12) + ":" + m + (h < 12 ? " am" : " pm") + " there now";
   }
 
   tick();

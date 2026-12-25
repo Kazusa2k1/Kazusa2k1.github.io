@@ -1,0 +1,126 @@
+/* Destinations → Vietnam → Hanoi. Colours and shared pieces come from destinations.css. */
+
+.hn-hero { position: relative; overflow: hidden; height: clamp(440px, 58vw, 620px); --top: #3d8fd0; --low: #cfeaf6; --water: #3f8a80; --deep: #1c5650; --far: #7ea9bd; --leaf: #2f6b46; --orb: #fff3bf; background: linear-gradient(var(--top), var(--low) 64%); }
+.hn-hero[data-sky="dawn"] { --top: #5b6fa8; --low: #ffc9a3; --water: #7d7f92; --deep: #35405e; --far: #9a7f94; --leaf: #35584a; --orb: #ffd98a; }
+.hn-hero[data-sky="dusk"] { --top: #5a2d62; --low: #ff9a56; --water: #8a4a4e; --deep: #38203c; --far: #7a3d55; --leaf: #2f3f34; --orb: #ffb347; }
+.hn-hero[data-sky="night"] { --top: #070b22; --low: #1f2a56; --water: #16224a; --deep: #080c20; --far: #10162f; --leaf: #0f2a22; --orb: #f7f1d5; }
+
+.hn-lake { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hn-lake * { transition: fill 1.2s ease, stroke 1.2s ease, opacity 1.2s ease; }
+.hn-stars { fill: #fff; opacity: 0; }
+[data-sky="night"] .hn-stars { opacity: 1; }
+.hn-stars circle { animation: hn-twinkle 4s var(--d) ease-in-out infinite; }
+.hn-orb { fill: var(--orb); transition: transform 1.4s ease; }
+.hn-glow { opacity: 0.25; }
+.hn-city { fill: var(--far); }
+.hn-lights { fill: #ffd98a; opacity: 0; }
+[data-sky="night"] .hn-lights { opacity: 0.9; }
+[data-sky="dusk"] .hn-lights { opacity: 0.55; }
+.hn-trees { fill: var(--leaf); }
+.hn-grass { fill: color-mix(in srgb, var(--leaf) 75%, #a8c060); }
+.hn-water { fill: var(--water); }
+.hn-stone { fill: #cbbf9e; }
+.hn-roof { fill: #8d8368; }
+.hn-window { fill: #4c4534; }
+[data-sky="night"] .hn-stone { fill: #e2b45c; }
+[data-sky="night"] .hn-window { fill: #fff1b0; }
+[data-sky="dusk"] .hn-window { fill: #ffd98a; }
+.hn-bridge { fill: none; stroke: #d3222a; stroke-width: 4; stroke-linecap: round; }
+.hn-deck { stroke-width: 9; }
+.hn-mirror { opacity: 0.3; }
+.hn-ripples path { stroke: #fff; stroke-width: 2; stroke-linecap: round; opacity: 0.22; animation: hn-drift 7s var(--d) ease-in-out infinite; }
+.hn-willow path { fill: none; stroke: color-mix(in srgb, var(--leaf) 82%, #9ac06a); stroke-width: 7; stroke-linecap: round; stroke-dasharray: 9 6; transform-origin: 50% 0; transform-box: fill-box; animation: hn-sway 6s var(--d) ease-in-out infinite; }
+
+@keyframes hn-twinkle { 50% { opacity: 0.25; } }
+@keyframes hn-drift { 50% { transform: translateX(26px); opacity: 0.08; } }
+@keyframes hn-sway { 0%, 100% { transform: rotate(-2deg); } 50% { transform: rotate(3deg); } }
+@keyframes hn-steam { 0% { opacity: 0; transform: translateY(8px); } 50% { opacity: 0.9; } 100% { opacity: 0; transform: translateY(-8px); } }
+
+.hn-hero-text { position: relative; padding-top: 36px; }
+.travel .hn-hero h2 { margin: 0; color: #fff; font-size: clamp(42px, 7vw, 84px); line-height: 1.15; text-shadow: 0 2px 18px rgb(0 0 0 / 0.55); }
+.hn-clock { display: flex; align-items: baseline; gap: 12px; margin: 6px 0 16px; color: #fff; font-size: 18px; text-shadow: 0 1px 8px rgb(0 0 0 / 0.75); }
+.hn-clock b { font-size: 34px; font-variant-numeric: tabular-nums; }
+.hn-skies { display: flex; flex-wrap: wrap; gap: 6px; }
+.travel .hn-skies .chip { background: rgb(28 8 8 / 0.78); color: var(--nav-text); }
+.travel .hn-skies .chip[aria-pressed="true"] { background: var(--gold); color: #2a0a0a; }
+
+.hn-numbers { padding: 28px; border-radius: 8px; background: var(--nav); }
+
+.hn-food { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 40px; align-items: center; }
+.travel .hn-food .quiet { margin-bottom: 16px; }
+.hn-dish { display: flex; align-items: center; gap: 24px; min-height: 190px; padding: 22px 28px; border-radius: 10px; background: var(--paper); color: var(--ink); box-shadow: 0 12px 30px rgb(0 0 0 / 0.3); }
+.hn-dish svg { flex: none; width: 150px; }
+.hn-dish h3, .hn-place h3 { margin: 0 0 6px; font-size: 24px; line-height: 1.25; }
+.hn-dish p { margin: 0; font-size: 17px; line-height: 1.55; }
+.hn-ring { fill: none; stroke: #1d478a; stroke-width: 6; }
+.hn-bowl { fill: #fdfdfb; stroke: #1d478a; stroke-width: 3; }
+.hn-band { fill: none; stroke: #1d478a; stroke-width: 4; stroke-dasharray: 7 5; }
+.hn-sticks { stroke: #7a3b30; stroke-width: 4; stroke-linecap: round; }
+.hn-steam path { fill: none; stroke: #c9a58c; stroke-width: 4; stroke-linecap: round; animation: hn-steam 3s ease-in-out infinite; }
+.hn-steam path:nth-child(2) { animation-delay: -1s; }
+.hn-steam path:nth-child(3) { animation-delay: -2s; }
+
+.hn-walk { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 28px; align-items: start; }
+.hn-map { position: relative; overflow: hidden; min-height: 460px; height: 100%; border-radius: 10px; background: #f3e2c4; }
+.hn-map svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hn-map path { fill: none; vector-effect: non-scaling-stroke; }
+.hn-river { stroke: #d98e6a; stroke-width: 46; }
+.hn-map .hn-westlake { fill: #8fc3cf; }
+.hn-road { stroke: #a8321f; stroke-width: 2.5; stroke-dasharray: 3 8; stroke-linecap: round; }
+.hn-label { position: absolute; color: #4a3324; font-size: 15px; font-style: italic; font-weight: 600; transform: translate(-50%, -50%); }
+.travel .hn-pin { position: absolute; display: grid; place-items: center; width: 34px; height: 34px; padding: 0; border: 2px solid #fff; border-radius: 50%; background: #800000; color: #fff; font-size: 15px; font-weight: 700; transform: translate(-50%, -50%); transition: transform 0.25s ease, background-color 0.25s ease; }
+.hn-pin::after { content: ""; position: absolute; inset: -7px; }
+.hn-pin:hover { transform: translate(-50%, -50%) scale(1.15); }
+.travel .hn-pin[aria-pressed="true"] { z-index: 1; background: var(--gold); color: #2a0a0a; transform: translate(-50%, -50%) scale(1.3); }
+.hn-place { min-height: 460px; padding: 16px 16px 22px; border-radius: 6px; background: var(--paper); color: var(--ink); box-shadow: 0 12px 30px rgb(0 0 0 / 0.3); }
+.hn-place img { display: block; width: 100%; height: auto; margin-bottom: 16px; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 3px; }
+.hn-place p { margin: 0; font-size: 17px; line-height: 1.6; }
+.hn-walk-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin: 20px 0 0; }
+.hn-walk-bar .quiet { margin: 0; font-size: 15px; }
+
+.hn-scroll { overflow-x: auto; }
+.hn-year { display: grid; grid-template-columns: 150px repeat(12, minmax(44px, 1fr)); gap: 4px; min-width: 740px; align-items: center; }
+.hn-year strong { font-size: 16px; font-weight: 600; }
+.travel .hn-year button { min-height: 44px; padding: 4px 0; border: 0; border-radius: 6px; background: var(--surface); font-size: 15px; }
+.travel .hn-year button:hover { background: var(--surface-alt); }
+.travel .hn-year button[aria-pressed="true"] { background: var(--gold); color: #2a0a0a; font-weight: 700; }
+.hn-year i { position: relative; height: 34px; border-radius: 6px; background: rgb(0 0 0 / 0.16); }
+.hn-year i.now { background: rgb(240 195 109 / 0.24); }
+/* A flower: five petals around a gold heart */
+.hn-year i.on::before { content: ""; position: absolute; inset: 0; margin: auto; width: 28px; height: 28px; background: radial-gradient(circle, #e0a63c 0 4px, transparent 4.5px), radial-gradient(circle at 50% 20%, var(--c) 0 6px, transparent 6.5px), radial-gradient(circle at 79% 41%, var(--c) 0 6px, transparent 6.5px), radial-gradient(circle at 68% 74%, var(--c) 0 6px, transparent 6.5px), radial-gradient(circle at 32% 74%, var(--c) 0 6px, transparent 6.5px), radial-gradient(circle at 21% 41%, var(--c) 0 6px, transparent 6.5px); transition: transform 0.4s ease; }
+.hn-year i.on.now::before { transform: scale(1.2) rotate(36deg); }
+.hn-bloom { min-height: 3.2em; margin: 18px 0 0; font-size: 18px; line-height: 1.6; }
+.hn-bloom b { margin-right: 6px; color: var(--gold); }
+
+.hn-history { display: flex; gap: 0; margin: 0; padding: 0 0 14px; overflow-x: auto; list-style: none; }
+.hn-history li { flex: none; width: 236px; padding-right: 26px; }
+.hn-history b { display: block; color: var(--gold); font-size: 30px; line-height: 1.3; font-variant-numeric: tabular-nums; }
+.hn-history b::after { content: ""; display: block; width: 14px; height: 14px; margin: 8px 0 -7px; border-radius: 50%; background: var(--gold); position: relative; z-index: 1; }
+.hn-history p { margin: 0 -26px 0 0; padding: 22px 26px 0 0; border-top: 2px solid var(--gold); font-size: 16px; line-height: 1.55; }
+
+.hn-streets { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap); margin: 0; padding: 0; list-style: none; }
+/* Like the blue enamel street signs of Hanoi */
+.hn-streets li { padding: 16px 18px; border: 3px solid #fff; border-radius: 6px; background: #17408b; color: #fff; line-height: 1.5; box-shadow: 0 0 0 3px #17408b; }
+.hn-streets strong { display: block; margin-bottom: 4px; font-size: 21px; }
+.hn-streets span { display: block; font-size: 16px; }
+
+.still .hn-lake *, .still .hn-steam path { animation: none; transition: none; }
+.still .hn-steam path { opacity: 0.7; }
+
+@media (max-width: 1000px) {
+  .hn-food, .hn-walk { grid-template-columns: minmax(0, 1fr); }
+  .hn-place { min-height: 0; }
+  .hn-streets { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 600px) {
+  .hn-hero { height: 650px; }
+  /* Keep both the tower and the bridge in sight */
+  .hn-lake { left: -575px; width: 1200px; }
+  .hn-hero-text { padding-top: 24px; }
+  .hn-numbers { padding: 20px 16px; }
+  .hn-dish { flex-direction: column; padding: 20px; text-align: center; }
+  .hn-map { min-height: 400px; }
+  .hn-year { grid-template-columns: 116px repeat(12, 44px); }
+  .hn-year strong { position: sticky; left: 0; z-index: 1; align-self: stretch; display: flex; align-items: center; background: var(--bg); font-size: 15px; }
+}

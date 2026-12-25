@@ -192,13 +192,13 @@ var Globe = (function () {
       var at = self.project(vector(group.label[0], group.label[1]));
       if (zoom < 3 || at[2] <= 0 || at[0] < 0 || at[0] > width) return;
       ctx.font = 'italic 600 13px "Segoe UI", system-ui, sans-serif';
-      var w = ctx.measureText(group.name).width, x = Math.max(6, Math.min(width - w - 6, at[0] - w / 2));
+      var w = ctx.measureText(I18N.t(group.name)).width, x = Math.max(6, Math.min(width - w - 6, at[0] - w / 2));
       ctx.lineJoin = "round";
       ctx.lineWidth = 4;
       ctx.strokeStyle = "rgb(28 8 8 / 0.85)";
-      ctx.strokeText(group.name, x, at[1] + 5);
+      ctx.strokeText(I18N.t(group.name), x, at[1] + 5);
       ctx.fillStyle = "#f5e6d0";
-      ctx.fillText(group.name, x, at[1] + 5);
+      ctx.fillText(I18N.t(group.name), x, at[1] + 5);
       self.names.push([x, at[1] - 8, x + w, at[1] + 9]);
     });
   };
@@ -329,7 +329,7 @@ var Globe = (function () {
 
       // A label goes right, left, above or below, wherever it covers nothing. No room, no label.
       ctx.font = (place.kind === "minor" && !place.on ? "400 13px" : "600 14px") + ' "Segoe UI", system-ui, sans-serif';
-      var w = ctx.measureText(place.name).width, gap = r + 7;
+      var w = ctx.measureText(I18N.t(place.name)).width, gap = r + 7;
       var spots = [[s[0] + gap, s[1] - 8], [s[0] - gap - w, s[1] - 8], [s[0] - w / 2, s[1] - gap - 16], [s[0] - w / 2, s[1] + gap - 2], [s[0] + r + 2, s[1] - gap - 14], [s[0] + r + 2, s[1] + gap - 5]];
       for (var i = 0; i < spots.length; i++) {
         var box = [spots[i][0], spots[i][1], spots[i][0] + w, spots[i][1] + 17];
@@ -339,9 +339,9 @@ var Globe = (function () {
         ctx.lineJoin = "round";
         ctx.lineWidth = 4;
         ctx.strokeStyle = "rgb(28 8 8 / 0.85)";
-        ctx.strokeText(place.name, box[0], box[1] + 13);
+        ctx.strokeText(I18N.t(place.name), box[0], box[1] + 13);
         ctx.fillStyle = "#fff";
-        ctx.fillText(place.name, box[0], box[1] + 13);
+        ctx.fillText(I18N.t(place.name), box[0], box[1] + 13);
         break;
       }
       ctx.globalAlpha = 1;

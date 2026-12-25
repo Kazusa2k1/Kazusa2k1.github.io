@@ -253,7 +253,7 @@
   globe.onpick = function (found) {
     var id = (found.place || found.route).id;
     if (state.view === "flights") { if (found.place) choosePlace(id); else chooseTrip(id); }
-    else if (id === "HAN") return;
+    else if (id === "HAN") { if (state.view === "vietnam") open("hanoi", true); }
     else if (state.view === "stays") chooseStay(id);
     else if (state.view === "vietnam") chooseLocal(id);
     else chooseWish(id);
@@ -347,7 +347,7 @@
       var when = a.kind === "Home" ? "Every trip" : a.kind === "Transit" ? "×" + a.transits : a.kind === "Lived" ? a.years[0] + (a.years.length > 1 ? "–" + a.years[a.years.length - 1] : "") : a.years.join(", ");
       if (a.transits && a.kind !== "Transit") when += ", transit ×" + a.transits;
       return '<button type="button" class="airport" data-airport="' + a.code + '"><b>' + a.code + "</b><span>" + a.name + "<small>" + a.country + (a.guess ? ", " + a.guess : "") + "</small></span><span>" +
-        a.kind + "<small>" + when + "</small></span><strong>" + a.landings + "</strong></button>";
+        (a.kind === "Home" ? "Home base" : a.kind) + "<small>" + when + "</small></span><strong>" + a.landings + "</strong></button>";
     }).join("");
 
     var count = {};
@@ -545,9 +545,10 @@
     all("[data-view]").forEach(function (s) { s.hidden = s.dataset.view !== view; });
 
     var row = document.querySelector('.sub [data-open="' + view + '"]');
-    document.querySelector("[data-group-row]").hidden = !row;
+    var open = row && row.closest("[data-group-row]").dataset.groupRow;
+    all("[data-group-row]").forEach(function (r) { r.hidden = r.dataset.groupRow !== open; });
     all(".tabs .tab").forEach(function (b) {
-      var group = b.dataset.group, on = group ? !!row : b.dataset.open === view;
+      var group = b.dataset.group, on = group ? group === open : b.dataset.open === view;
       b.classList.toggle("active", on);
       if (on) b.setAttribute("aria-current", group ? "true" : "page"); else b.removeAttribute("aria-current");
     });
@@ -574,7 +575,7 @@
   document.addEventListener("click", function (e) {
     var t = e.target.closest("[data-open], [data-trip], [data-airport], [data-filter], [data-sort], [data-stay], [data-local], [data-wish]");
     if (!t) return;
-    var d = t.dataset, ticketFocus = t.classList.contains("ticket") ? d.trip : null, chip = t.classList.contains("chip") ? t.textContent : null;
+    var d = t.dataset, ticketFocus = t.classList.contains("ticket") ? d.trip : null, chip = t.classList.contains("chip") ? d.filter || d.sort : null;
     if (d.open) return open(d.open, true);
     if (d.trip) { if (!("show" in d) || state.trip !== +d.trip) chooseTrip(+d.trip); }
     else if (d.airport) choosePlace(d.airport);
@@ -585,7 +586,7 @@
     else if (d.wish) chooseWish(d.wish);
 
     // Lists are redrawn, so give the keyboard its place back; then bring the globe into view if it is off screen.
-    var again = ticketFocus !== null ? document.querySelector('.ticket[data-trip="' + ticketFocus + '"]') : chip && all(".chip").find(function (b) { return b.textContent === chip; });
+    var again = ticketFocus !== null ? document.querySelector('.ticket[data-trip="' + ticketFocus + '"]') : chip && all(".chip").find(function (b) { return (b.dataset.filter || b.dataset.sort) === chip; });
     if (again) again.focus({ preventScroll: true });
     if ("show" in d || d.stay || ticketFocus !== null && state.trip !== null) reveal();
   });

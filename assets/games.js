@@ -6,7 +6,7 @@ window.Games = (() => {
   const esc = text => String(text).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const slug = name => name.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]/g, "");
   const sum = (list, get) => list.reduce((total, x) => total + get(x), 0);
-  const vn = (n, digits = 0) => n.toLocaleString("vi-VN", { minimumFractionDigits: digits, maximumFractionDigits: digits });
+  const vn = (n, digits = 0) => n.toLocaleString(I18N.locale, { minimumFractionDigits: digits, maximumFractionDigits: digits });
   const any = list => list[Math.floor(Math.random() * list.length)];
   const names = list => list.length ? list.map(x => x.short).join(", ") : "Không có ai";
 
@@ -70,6 +70,7 @@ window.Games = (() => {
     game.tiesOf = x => game.ties.filter(t => t[0] === x.name || t[1] === x.name).map(t => ({ to: game.find(t[0] === x.name ? t[1] : t[0]), how: t[2] }));
   });
   const everyone = Object.values(GAMES).flatMap(g => g.list);
+  I18N.keep([...everyone.flatMap(x => [x.name, x.short, x.group]), ...GAME_FAVORITES.flatMap(x => [x[0], x[1], x[7]])]);
 
   /* ---------- Pieces ---------- */
 
@@ -111,10 +112,10 @@ window.Games = (() => {
   function heat(caption, rows, cols, inside, pick, short = x => x) {
     const cells = rows.map(r => cols.map(c => inside(r, c)));
     const top = Math.max(1, ...cells.flat().map(l => l.length));
-    return `<div class="gv-scroll"><table class="gv-heat"><caption>${caption}</caption><thead><tr><td></td>${cols.map(c => `<th scope="col" title="${esc(c)}">${esc(short(c))}</th>`).join("")}</tr></thead><tbody>${rows.map((r, i) =>
+    return `<div class="gv-scroll"><table class="gv-heat"><caption>${caption}</caption><thead><tr><td></td>${cols.map(c => `<th scope="col" title="${esc(short(c))}">${esc(short(c))}</th>`).join("")}</tr></thead><tbody>${rows.map((r, i) =>
       `<tr><th scope="row">${esc(r)}</th>${cols.map((c, j) => {
         const list = cells[i][j], n = list.length;
-        return `<td>${n ? `<button type="button" ${pick(r, c)} data-tip="${esc(r + " × " + c + ": " + names(list))}" style="--v:${n / top};--d:${(i + j) * 25}ms"${n / top > 0.45 ? ' class="full"' : ""}>${n}</button>` : "<span>·</span>"}</td>`;
+        return `<td>${n ? `<button type="button" ${pick(r, c)} data-tip="${esc(r + " × " + short(c) + ": " + names(list))}" style="--v:${n / top};--d:${(i + j) * 25}ms"${n / top > 0.45 ? ' class="full"' : ""}>${n}</button>` : "<span>·</span>"}</td>`;
       }).join("")}</tr>`).join("")}</tbody></table></div>`;
   }
 
@@ -594,13 +595,13 @@ window.Games = (() => {
         ${panel("Kiểu tính cách", "", list("type", TASTE.type))}
         ${panel("Màu tóc", "", list("hair", TASTE.hair, HAIR))}
         ${panel("Nét tính cách", "", `<div class="gv-cloud">${TASTE.traits.map(([name, n]) => `<button type="button" data-fav="q:${esc(name)}" style="--v:${n / TASTE.traits[0][1]}">${esc(name)}<sup>${n}</sup></button>`).join("")}</div>`)}
-        ${panel("Thể loại", "", list("medium", TASTE.medium))}
+        ${panel("Loại hình", "", list("medium", TASTE.medium))}
         ${panel("Tính cách × màu tóc", "", heat("Số nhân vật theo tính cách và màu tóc", TASTE.type.map(x => x[0]), TASTE.hair.map(x => x[0]), (r, c) => share("type", r).filter(x => x.hair === c), (r, c) => `data-fav="type:${r}|hair:${c}"`, c => HAIR_VN[c]), "wide")}
         ${panel("Đúng gu nhất", `${best.length} người vừa là ${TASTE.type[0][0].toLowerCase()} vừa có tóc ${HAIR_VN[TASTE.hair[0][0]].toLowerCase()}.`, `<div class="gv-chips">${best.map(x => `<button type="button" class="gv-chip" data-fav="q:${esc(x.name)}">${esc(x.name)}</button>`).join("")}</div>`, "wide")}
       </div>
       <section id="gvGallery"><h2 class="gv-title">Tất cả nhân vật</h2>
         <div class="gv-filters"><div class="gv-selects"><label class="wide"><span>Tìm tên, series, nét tính cách</span><input type="search" data-fav-search placeholder="Kazusa…"></label>
-          ${[["medium", "Thể loại", TASTE.medium], ["type", "Tính cách", TASTE.type], ["hair", "Màu tóc", TASTE.hair]].map(([key, label, rows]) => `<label><span>${label}</span><select data-fav-select="${key}"><option value="">Tất cả</option>${rows.map(([v]) => `<option value="${esc(v)}">${key === "hair" ? HAIR_VN[v] : esc(v)}</option>`).join("")}</select></label>`).join("")}</div></div>
+          ${[["medium", "Loại hình", TASTE.medium], ["type", "Tính cách", TASTE.type], ["hair", "Màu tóc", TASTE.hair]].map(([key, label, rows]) => `<label><span>${label}</span><select data-fav-select="${key}"><option value="">Tất cả</option>${rows.map(([v]) => `<option value="${esc(v)}">${key === "hair" ? HAIR_VN[v] : esc(v)}</option>`).join("")}</select></label>`).join("")}</div></div>
         <p class="gv-count" id="gvFavCount" role="status"></p><div class="gv-cards" id="gvFavCards"></div></section>`;
     fillFavorites();
     liven($("gameFavoritesView"));
