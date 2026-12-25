@@ -104,7 +104,7 @@
 
   function finish() {
     var l = level();
-    $(".qz-card").innerHTML = '<div class="qz-end"><p class="qz-score"><b>' + right + "</b>/" + QUESTIONS.length + '</p><div><h2 tabindex="-1">' + l[1] + "</h2><p>" + l[2] + '</p><div class="qz-actions">' + button("again", "", L("Chơi lại", "Play again"), "play") + button("copy", "", L("Chép kết quả để gửi bạn bè", "Copy the result for a friend"), "chip") + '</div><p class="qz-copied" aria-live="polite"></p></div></div>';
+    $(".qz-card").innerHTML = '<div class="qz-end"><p class="qz-score"><b>' + right + "</b>/" + QUESTIONS.length + '</p><div><h2 tabindex="-1">' + l[1] + "</h2><p>" + l[2] + '</p><div class="qz-actions">' + (right === QUESTIONS.length ? '<a class="play" href="room.html">' + L("Vào phòng mình", "Come into my room") + "</a>" : "") + button("again", "", L("Chơi lại", "Play again"), "play") + button("copy", "", L("Chép kết quả để gửi bạn bè", "Copy the result for a friend"), "chip") + '</div><p class="qz-copied" aria-live="polite"></p></div></div>';
     $(".qz-card h2").focus({ preventScroll: true });
   }
 

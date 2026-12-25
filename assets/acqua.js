@@ -4,7 +4,7 @@
 
   // Name, the year we met, and the friend's own view in acqua.html if there is one
   var FRIENDS = [
-    ["Ngân Phạm", 2011], ["Mai Phạm", 2011], ["Tuấn Minh", 2014], ["Dzung", 2014], ["Brian Vu", 2017, "brian"], ["Rosie", 2017],
+    ["Ngân Phạm", 2011], ["Mai Phạm", 2011], ["Tào", 2011], ["Tuấn Minh", 2014], ["Dzung", 2014], ["Brian Vu", 2017, "brian"], ["Rosie", 2017],
     ["BSIcewolf", 2023, "bsicewolf"], ["Mip", 2024], ["Hải", 2024], ["Phương Thảo", 2025], ["Đức Lý", 2025]
   ];
 

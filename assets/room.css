@@ -1,0 +1,83 @@
+/* Room page. Shared pieces (.travel, .wrap, .play) come from destinations.css; the drawing is made in room.js. */
+
+.rm-head { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 32px; padding-top: 20px; padding-bottom: 16px; }
+.rm-head h1 { font-size: clamp(38px, 4.6vw, 56px); }
+.rm-head p { flex: 1 1 340px; margin: 0; color: var(--cream); line-height: 1.5; }
+
+/* As large as the window allows, always the whole room */
+.rm-stage { position: relative; width: min(100%, (100vh - 70px) * 1.6); margin: 0 auto; scroll-margin-top: 60px; }
+.rm-room { display: block; width: 100%; height: auto; font-family: var(--font-body); user-select: none; }
+
+.rm-thing, .rm-other { cursor: pointer; }
+.rm-thing:focus, .rm-other:focus { outline: 0; }
+.rm-paper { transition: transform 0.25s ease; }
+.rm-turn { transform-box: fill-box; transform-origin: 50% 100%; }
+.rm-thing:hover .rm-paper, .rm-thing:focus-visible .rm-paper { transform: translateY(-6px); }
+.rm-thing:hover .rm-turn, .rm-thing:focus-visible .rm-turn { animation: rm-turn 0.9s ease-in-out; }
+@keyframes rm-turn { 50% { transform: scaleX(-1); } }
+.rm-thing.on > :not(.rm-tag), .rm-thing:focus-visible > :not(.rm-tag), .rm-other:hover, .rm-other:focus-visible { filter: drop-shadow(0 0 3px #fff) drop-shadow(0 0 5px #ffd23f); }
+.rm-tag { visibility: hidden; pointer-events: none; }
+.rm-thing:hover .rm-tag, .rm-thing:focus-visible .rm-tag, .rm-thing.on .rm-tag { visibility: visible; }
+
+.rm-fan { transform-origin: 1512px 440px; }
+.on .rm-fan { animation: rm-fan 0.5s linear infinite; }
+@keyframes rm-fan { to { transform: rotate(360deg); } }
+
+/* Lights off: night outside, and the pointer is a torch */
+.rm-sky-a { stop-color: #6fb8e6; } .rm-sky-b { stop-color: #dff1fa; }
+.dark .rm-sky-a { stop-color: #070b22; } .dark .rm-sky-b { stop-color: #1f2a56; }
+.rm-stars, .rm-dark { visibility: hidden; pointer-events: none; }
+.dark .rm-stars, .dark .rm-dark { visibility: visible; }
+.dark .rm-city { fill: #0c1230; }
+.dark .rm-switch { transform: translateY(10px); }
+
+.rm-card { position: absolute; z-index: 5; top: 50%; right: 20px; width: 340px; max-height: calc(100% - 24px); overflow-y: auto; border-radius: 10px; background: var(--paper); color: var(--ink); box-shadow: 0 18px 44px rgb(0 0 0 / 0.5); transform: translateY(-50%); }
+.rm-card.left { right: auto; left: 20px; }
+.rm-pic { padding: 16px 20px 10px; background: #ecd9bb; }
+.rm-show { display: block; width: 100%; height: 270px; touch-action: pan-y; cursor: grab; }
+.rm-show:active { cursor: grabbing; }
+.rm-show.flat, .rm-show.rm-fanned { cursor: default; }
+.rm-fanned { height: 210px; }
+.rm-fanned g[style] { transform: rotate(var(--r)); transform-origin: 0 40px; animation: rm-fanned 0.7s ease-out; }
+@keyframes rm-fanned { from { transform: none; } }
+.rm-range { display: flex; align-items: center; gap: 12px; font-size: 16px; }
+.rm-range input { flex: 1; min-width: 0; height: 32px; accent-color: #8a0d1c; }
+.rm-words { padding: 16px 22px 18px; }
+.rm-card h2 { margin: 0 28px 2px 0; color: var(--ink); font: 700 24px/1.3 var(--font-body); }
+.rm-pic + .rm-words h2 { margin-right: 0; }
+.rm-words p { margin: 0 0 10px; font-size: 17px; line-height: 1.55; }
+.rm-words .rm-from { color: #7d3a30; font-size: 16px; }
+.rm-story { padding: 10px 14px; border-radius: 6px; background: #f6e2b8; }
+.rm-words a { color: #8a0d1c; font-weight: 600; text-underline-offset: 3px; }
+.rm-card :focus-visible { outline-color: #8a0d1c; }
+.rm-step { display: flex; align-items: center; justify-content: space-between; font-size: 16px; font-variant-numeric: tabular-nums; }
+.travel .rm-step button, .travel .rm-close { width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: #f0dcc4; font-size: 26px; line-height: 1; }
+.travel .rm-step button:hover, .travel .rm-close:hover { background: #e6cba8; }
+.travel .rm-close { position: absolute; top: 8px; right: 8px; background: var(--paper); }
+
+.rm-lists h2 small { font: 600 18px var(--font-body); color: var(--gold); }
+.rm-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 4px 20px; }
+.travel .rm-row { display: flex; flex-direction: column; min-height: 58px; padding: 8px 12px; border: 0; border-radius: 6px; background: none; text-align: left; line-height: 1.4; }
+.travel .rm-row:hover { background: var(--surface); }
+.rm-row strong { font-weight: 600; }
+.rm-row small { color: var(--cream); font-size: 16px; }
+
+@media (max-width: 860px) {
+  /* The room is wider than the screen and slides sideways; the card sits at the bottom of the screen */
+  .rm-stage { width: 100%; }
+  .rm-pan { overflow-x: auto; }
+  .rm-room { width: auto; height: min(600px, 74vh); max-width: none; }
+  .rm-card, .rm-card.left { z-index: 40; position: fixed; top: auto; right: 0; bottom: 0; left: 0; display: flex; width: auto; max-height: 56vh; border-radius: 14px 14px 0 0; transform: none; }
+  .rm-card[hidden] { display: none; }
+  .rm-pic { flex: 0 0 38%; padding: 14px 10px; }
+  .rm-show, .rm-fanned { height: 170px; }
+  .rm-range { flex-direction: column; gap: 0; }
+  .rm-range input { width: 100%; }
+  .rm-words { flex: 1; min-width: 0; padding: 14px 16px; }
+  .rm-card h2, .rm-pic + .rm-words h2 { margin-right: 44px; font-size: 21px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rm-turn, .rm-fan, .rm-fanned g[style] { animation: none !important; }
+  .rm-paper { transition: none; }
+}

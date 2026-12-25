@@ -22,8 +22,8 @@ I18N.add([
   ["Sở thích", "Interests"],
   ["Điểm đến", "Destinations"],
   ["Quê hương", "Hometown"],
-  ["Thói quen", "Habit"],
   ["Đố vui", "Quiz"],
+  ["Phòng", "Room"],
   ["Đường dẫn", "Breadcrumb"],
   ["Lên đầu", "Back to top"],
 

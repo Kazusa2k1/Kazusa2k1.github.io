@@ -43,13 +43,19 @@ Two tabs, Friends and Family (`data-view` sections in `acqua.html`). Friends ope
 
 `assets/quiz.js` asks ten questions whose answers are on the other pages. When a fact on the site changes (job, latest trip, favorites, friends), check the question about it.
 
+Ten out of ten opens the door to `room.html`.
+
+## Room
+
+`room.html` is a drawing of the owner's real room, made in `assets/room.js` (styles in `room.css`). Everything in it is one entry in `FIGURES`, `POSTERS` or `BOOKS`: name, title, place in the 1600 × 1000 picture, a note in both languages, and `art`, which draws the front and the back. Fill in `year` and `story` (the owner's own memory, never made up) and they show on the card. A new item also needs its id in one of the `put([...])` lists in `room()`, which decide what stands in front of what. The orange suitcase is kept for the visual novels bought in Japan; the owner will send the list. People in the wall photos stay faceless, and the real photo of the room is not published.
+
 ## Interests scenes
 
 The interactive scene at the top of each Interests view (the room, the TV, the bookshelf, the turntable…) is one entry in `scenes` in `assets/interests-live.js`, styled in `interests-live.css`. It uses the data already on the page and moves only while on screen, never with reduced motion. Buttons with `data-lv` are clicked by the language check already.
 
 ## Menu order
 
-Interests, Destinations, Acquaintances, Education, Work, Quiz. A new page goes at the right end, just before the VI/EN switch, unless the owner says otherwise. Every page has its own copy of the menu, so change all of them.
+Interests, Destinations, Acquaintances, Education, Work, Quiz, Room. A new page goes at the right end, just before the VI/EN switch, unless the owner says otherwise. Every page has its own copy of the menu, so change all of them.
 
 ## Privacy
 
