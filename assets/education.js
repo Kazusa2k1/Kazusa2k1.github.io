@@ -25,7 +25,7 @@
     { x: 4800, sky: "desert", ride: "horse", cover: "#8c3b1f", name: "The Orme School", short: "The Orme School", level: L("Cấp 3", "High school"),
       years: "2017–2019", grade: "10–12", place: L("Mayer, Arizona, Mỹ", "Mayer, Arizona, USA"),
       text: L("Trường nội trú nằm giữa một trang trại ở Arizona, khởi đầu là lớp học một phòng cho con chủ trại và con người làm. Ở đây cưỡi ngựa cũng là một môn học. Trường đã đóng cửa năm 2025.", "A boarding school on an Arizona ranch that began as a one-room school for the children of the owners and the ranch hands. Horsemanship was a subject here. The school closed in 2025."),
-      facts: [[L("Thành lập", "Founded"), 1929], [L("Đóng cửa", "Closed"), 2025]], tap: L("Cho ngựa nhảy", "Make the horse jump") },
+      facts: [[L("Thành lập", "Founded"), 1929], [L("Đóng cửa", "Closed"), 2025]], tap: L("Cho ngựa nhảy", "Make the horse jump"), photo: "orme-1 orme-2 | orme-3 orme-4 orme-5" },
     { x: 6600, sky: "autumn", ride: "bus", cover: "#7a1f2b", name: "Miami University", short: "Miami University", level: L("Đại học, kỳ mùa thu", "University, fall term"),
       years: "2019", grade: "", place: L("Oxford, Ohio, Mỹ", "Oxford, Ohio, USA"),
       text: L("Từ Arizona mình chuyển sang Ohio học kỳ mùa thu, rồi về Việt Nam cuối năm 2019. Trường tên Miami nhưng không ở Florida: tên lấy từ bộ tộc bản địa Miami từng sống ở vùng này.", "From Arizona I moved to Ohio for the fall term, then flew home to Vietnam at the end of 2019. It is called Miami but it is not in Florida: the name comes from the Miami Tribe, who once lived in the area."),

@@ -30,22 +30,67 @@
 <main class="travel acqua">
   <header class="wrap acqua-head">
     <h1>My relationships</h1>
+    <!-- Each tab opens the data-view section of the same name -->
+    <nav class="tabs" aria-label="Acquaintances">
+      <div class="tab-row">
+        <button class="tab" data-open="friends" type="button">Friends</button>
+        <button class="tab" data-open="family" type="button">Family</button>
+      </div>
+    </nav>
   </header>
 
   <div class="wrap view">
-    <section>
-      <h2>Family</h2>
-      <div class="framed" data-photos="family" data-width="900"></div>
+    <section data-view="friends" aria-label="Friends">
+      <!-- One article per friend. A .board is rows of two columns; the red string joins its notes in order. -->
+      <article class="friend">
+        <header>
+          <h2 translate="no">Brian Vu</h2>
+          <p lang="vi">Tên thật: Vũ Nhật Thăng. Bạn thân từ năm 2017.</p>
+          <p lang="en">Real name: Vũ Nhật Thăng. Close friends since 2017.</p>
+        </header>
+        <div class="board" data-photo-group>
+          <div class="prints" data-photos="brian-orme" data-width="520"></div>
+          <div class="notes">
+          <div class="note">
+            <div lang="vi"><h3>2017, trường Orme</h3><p>Brian là một trong những người bạn đầu tiên của mình ở Mỹ. Tụi mình gặp nhau năm 2017 ở Orme, một trường nội trú giữa trang trại ở Arizona, và thân nhau rất nhanh.</p></div>
+            <div lang="en"><h3>2017, the Orme School</h3><p>Brian is one of the first friends I ever made in the US. We met in 2017 at Orme, a boarding school on a ranch in Arizona, and became close quickly.</p></div>
+          </div>
+          <div class="note blue">
+            <div lang="vi"><h3>Bạn cùng phòng</h3><p>Cả năm sau đó tụi mình ở chung phòng, coi nhau như anh em. Brian cũng là người đưa mình đến với <a href="interests/anime.html">anime</a>.</p></div>
+            <div lang="en"><h3>Roommates</h3><p>We spent the next year as roommates and brothers. Brian is also the one who got me into <a href="interests/anime.html">anime</a>.</p></div>
+          </div>
+          </div>
+          <div class="notes">
+          <div class="note pink">
+            <div lang="vi"><h3>Brian về Texas</h3><p>Vì vài quyết định không hay của nhà trường, Brian phải rời Orme và cùng gia đình chuyển về Texas. Tụi mình vẫn nhắn tin, gọi điện đều đặn, và có kỳ nghỉ mình lại sang thăm.</p></div>
+            <div lang="en"><h3>Off to Texas</h3><p>After some poor decisions by the school, Brian was let go and moved to Texas with his family. We still texted and called regularly, and I visited him during breaks.</p></div>
+          </div>
+          <div class="note">
+            <div lang="vi"><h3>Mình về Việt Nam</h3><p>Mỗi đứa ở một nửa vòng Trái Đất, tụi mình ít nói chuyện hơn trước, nhưng vẫn là bạn thân.</p></div>
+            <div lang="en"><h3>Back to Vietnam</h3><p>With half the world between us we talked less than before, but we stayed close friends.</p></div>
+          </div>
+          </div>
+          <div class="prints" data-photos="brian-cafe" data-width="520"></div>
+          <div class="prints" data-photos="brian-1" data-width="520"></div>
+          <div class="notes">
+          <div class="note blue">
+            <div lang="vi"><h3>Hè 2026, gặp lại</h3><p>Hè này Brian cùng bạn gái sang thăm mình. Chín năm sau ngày quen nhau ở Arizona, tụi mình lại ngồi chung một bàn ăn. Mình thật sự rất vui vì hai người đã đến, và mình tin là cậu ấy vẫn đang sống tốt.</p></div>
+            <div lang="en"><h3>Summer 2026, together again</h3><p>Brian and his girlfriend came to visit this summer. Nine years after we met in Arizona, we were sharing a table again. I’m really glad they came, and I’m sure he’s still doing well.</p></div>
+          </div>
+            <div class="prints" data-photos="brian-2" data-width="520"></div>
+          </div>
+        </div>
+      </article>
     </section>
-    <section>
-      <h2>Friends</h2>
-      <div class="board prints" data-photos="brian-1 brian-2" data-width="1000"></div>
+    <section data-view="family" aria-label="Family" hidden>
+      <div class="framed" data-photos="family" data-width="900"></div>
     </section>
   </div>
 </main>
 
 <button class="to-top" type="button" hidden>Top</button>
 <script src="assets/photos.js"></script>
+<script src="assets/acqua.js"></script>
 <script src="assets/site.js"></script>
 </body>
 </html>

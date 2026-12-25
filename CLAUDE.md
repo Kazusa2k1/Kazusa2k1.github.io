@@ -35,6 +35,10 @@ Text that only appears after a click is found only if the page's entry in `STEPS
 
 The owner's photos are listed once, in `assets/photos.js` (size, caption and description in both languages), with files in `assets/photos/`: `ID.webp` (up to 2048 px wide) and `ID-s.webp` (960 px). Save them without metadata. A page loads `photos.css` and `photos.js`, then uses `<div data-photos="id id | id">` or `Photos.rows(...)`. Photos are never cropped; a click opens the full-screen viewer.
 
+## Acquaintances
+
+Two tabs, Friends and Family (`data-view` sections in `acqua.html`). Each friend is an `<article class="friend">`: a header, then a `.board` of two columns holding `.prints` photos and `.notes` with `.note` papers (add `blue` or `pink`). `assets/acqua.js` draws the red string between them in page order. `data-photo-group` on the board lets the photo viewer go through all of that friend's photos.
+
 ## Interests scenes
 
 The interactive scene at the top of each Interests view (the room, the TV, the bookshelf, the turntable…) is one entry in `scenes` in `assets/interests-live.js`, styled in `interests-live.css`. It uses the data already on the page and moves only while on screen, never with reduced motion. Buttons with `data-lv` are clicked by the language check already.

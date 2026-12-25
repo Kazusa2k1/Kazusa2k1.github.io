@@ -20,8 +20,10 @@
 /* ---------- Acquaintances ---------- */
 
 .acqua-head { padding-top: 32px; }
-.acqua-head h1 { font-size: clamp(42px, 6vw, 68px); line-height: 1.15; }
+.acqua-head h1 { margin-bottom: 20px; font-size: clamp(42px, 6vw, 68px); line-height: 1.15; }
 .acqua .view { padding-top: 40px; }
+.acqua .view > * + * { margin-top: 0 !important; }
+.friend + .friend { margin-top: 88px; }
 
 /* The family photo hangs on the wall in a wooden frame */
 .framed { max-width: 1000px; margin: 0 auto; }
@@ -31,7 +33,26 @@
 
 /* Friends: prints on a cork board */
 .board { padding: 48px 40px 44px; border: 14px solid #6b3f1f; border-radius: 8px; background: radial-gradient(circle at 3px 4px, rgb(90 50 20 / 0.35) 1.5px, transparent 2px) 0 0 / 17px 19px, radial-gradient(circle at 9px 12px, rgb(255 235 200 / 0.3) 1.5px, transparent 2px) 0 0 / 23px 21px, #c39460; box-shadow: inset 0 4px 18px rgb(0 0 0 / 0.45), 0 18px 36px rgb(0 0 0 / 0.35); }
-.board .photo-row { gap: 40px; }
+.board { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 64px 56px; align-items: center; }
+.board .notes { display: grid; gap: 48px; }
+.board .photo-row figure { flex: 1; }
+.board .notes .prints figure { --tilt: 1.2deg; }
+.string { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.string path { fill: none; stroke: #b3122b; stroke-width: 3; filter: drop-shadow(0 3px 2px rgb(0 0 0 / 0.4)); }
+
+.friend header { margin-bottom: 28px; }
+.travel .friend h2 { margin-bottom: 4px; font-family: "Kaushan Script", cursive; font-size: clamp(38px, 5vw, 56px); }
+.friend header p { margin: 0; color: var(--cream); }
+
+/* A paper note held by a round pin */
+.note { position: relative; padding: 32px 26px 22px; border-radius: 2px; background: var(--note, #fff3b8); color: #3a1a14; box-shadow: 0 10px 22px rgb(0 0 0 / 0.35); transform: rotate(var(--tilt, 0.8deg)); }
+.note:nth-child(2n) { --tilt: -1deg; }
+.note.blue { --note: #d8ecf5; }
+.note.pink { --note: #fbdcd6; }
+.note::before { content: ""; position: absolute; top: -9px; left: calc(50% - 11px); width: 22px; height: 22px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #ff9a8c, #d0212f 45%, #8a0d1c); box-shadow: 2px 5px 5px rgb(0 0 0 / 0.4); }
+.note h3 { margin: 0 0 6px; font: 700 28px/1.3 "Charm", cursive; }
+.note p { margin: 0; font-size: 17px; line-height: 1.6; }
+.note a { color: #8a0d1c; font-weight: 600; text-underline-offset: 3px; }
 
 /* ---------- Education, Work, Destinations ---------- */
 
@@ -66,7 +87,9 @@
 
 @media (max-width: 700px) {
   /* One photo per row, so each stays large */
-  .photo-row, .board .photo-row { flex-direction: column; gap: 28px; }
+  .photo-row { flex-direction: column; gap: 28px; }
+  .board { grid-template-columns: minmax(0, 1fr); gap: 44px; }
+  .board .notes { gap: 36px; }
   .photo-row figure { flex: none; width: 100%; }
   .wk-photos .photo-row { gap: 16px; }
   .wk-photos { padding: 0 12px 18px; }
