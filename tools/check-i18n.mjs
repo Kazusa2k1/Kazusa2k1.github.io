@@ -21,6 +21,8 @@ const STEPS = {
   "work.html": [`await click("[data-wk]")`, `await click("[data-photo]")`],
   "education.html": [`await click("[data-edu]")`, `await click('[data-edu="stop"][data-value="2"]'); await click("[data-photo]")`],
   "interests.html": [
+    // The scenes of interests-live.js: every button, some of them twice because the first click brings new text
+    `for (const scene of document.querySelectorAll("[data-scene]")) for (let round = 0; round < 3; round++) for (const b of [...scene.querySelectorAll("[data-lv]:not(select):not(input)")]) if (b.isConnected && b.dataset.lv !== "open") { b.dispatchEvent(new MouseEvent("click", { bubbles: true })); await tick(); }`,
     ...["characters", "analytics", "lab", "vn-analytics", "novels", "anime", "manga", "light-novels", "music", "sports", "games", "game-favorites"].map(v => `setView("${v}")`),
     ...["genshin", "hsr", "fgo"].flatMap(g => [
       `setView("${g}"); await click("#${g}View .gv-tabs button")`,

@@ -1,0 +1,359 @@
+/* The scenes at the top of each Interests view (interests-live.js), and motion for the charts and cards below them. */
+
+.lv { --gold: var(--nav-accent); position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px 44px; align-items: center; margin: 4px 0 28px; padding: 30px 34px; overflow: hidden; border: 1px solid var(--line-strong); border-radius: var(--radius-xl); background: #2b0808; color: var(--text); font-size: 16px; line-height: 1.5; }
+.lv *, .lv *::before, .lv *::after { box-sizing: border-box; }
+.lv h2 { margin: 0 0 8px; font-size: clamp(25px, 2.7vw, 34px); line-height: 1.15; letter-spacing: -0.025em; text-wrap: balance; }
+.lv p { margin: 0 0 14px; color: var(--muted); }
+.lv button { font: inherit; color: inherit; cursor: pointer; }
+.lv button:disabled { cursor: default; }
+.lv :focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+.lv i, .lv u { font-style: normal; text-decoration: none; }
+.lv .lv-main { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 8px 22px; border: 0; border-radius: 9px; background: var(--gold); color: #2a0a0a; font-weight: 700; text-decoration: none; }
+.lv .lv-main:hover { filter: brightness(1.1); }
+.lv .lv-soft { min-height: 46px; padding: 8px 18px; border: 1px solid var(--line-strong); border-radius: 9px; background: rgb(255 255 255 / 0.06); }
+.lv .lv-soft:hover { background: rgb(255 255 255 / 0.13); }
+.lv-row { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 10px; }
+.lv .lv-main + .lv-reply { margin-top: 16px; }
+.lv [hidden] { display: none; }
+.lv .lv-reply { min-height: 3em; color: var(--text); font-size: 17px; }
+.lv-next { min-height: 46px; }
+.lv-score { display: flex; gap: 24px; }
+.lv-score b { color: var(--gold); font-size: 25px; font-variant-numeric: tabular-nums; }
+.lv-info { display: grid; justify-items: start; gap: 4px; }
+.lv-info strong { font-size: 22px; line-height: 1.25; }
+.lv-info span { color: var(--muted); }
+.lv-big { color: var(--gold); font-size: 42px; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.lv-big small { font-size: 17px; color: var(--muted); }
+.lv-info .lv-main { margin-top: 6px; }
+.lv-info .lv-row { margin-top: 6px; }
+.lv-blur { position: absolute; inset: -8%; width: 116%; height: 116%; object-fit: cover; filter: blur(18px) brightness(0.6); }
+.lv .lv-knob { display: grid; place-items: center; width: 50px; height: 50px; padding: 0; border: 3px solid #8c7a5e; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff3d8, #c9b48e); color: #2a1a10; font-size: 16px; line-height: 1; }
+.lv .lv-knob:active { transform: rotate(30deg); }
+.lv-vs { align-self: center; color: var(--gold); font-size: 26px; font-weight: 800; }
+.lv-face { position: relative; display: grid; place-items: center; overflow: hidden; background: linear-gradient(160deg, var(--c), #2a0808); }
+.lv-face b { font-size: 42px; opacity: 0.6; }
+.lv-face img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+
+/* ---------- Overview: the room ---------- */
+
+.lv-overview-scene { display: block; padding: 0; }
+.lv .lv-lead { margin: 0; padding: 14px 22px; background: #1c0808; color: var(--text); }
+.lv-pan { overflow-x: auto; scrollbar-width: thin; scrollbar-color: var(--gold) transparent; }
+.lv-room { display: block; width: 100%; min-width: 820px; height: auto; }
+.lv-tag { fill: #fff; font: 700 21px Inter, "Segoe UI", sans-serif; text-anchor: middle; paint-order: stroke; stroke: #1c0808; stroke-width: 6px; stroke-linejoin: round; }
+.lv-thing { cursor: pointer; }
+.lv-thing > * { transition: transform 0.25s ease; transform-box: fill-box; transform-origin: 50% 100%; }
+.lv-thing:hover > *:not(.lv-spin):not(.lv-ball), .lv-thing:focus-visible > *:not(.lv-spin):not(.lv-ball) { transform: translateY(-4px); }
+.lv-thing:hover .lv-tag, .lv-thing:focus-visible .lv-tag { fill: var(--gold); }
+.lv .lv-thing:focus-visible, .lv .lv-lamp:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.lv-poster:nth-of-type(1):hover, .lv-thing:hover .lv-poster:nth-of-type(1) { transform: rotate(-2deg) !important; }
+.lv-thing:hover .lv-poster:nth-of-type(2) { transform: rotate(2deg) !important; }
+.lv-room .lv-spin { transform-box: fill-box; transform-origin: center; animation: lv-spin 5s linear infinite; }
+.lv-thing:hover .lv-ball { animation: lv-bounce 0.55s ease-in-out infinite alternate; }
+.lv-ghost { animation: lv-float 1.6s ease-in-out infinite alternate; }
+.lv-typing { stroke-dasharray: 190; animation: lv-type 4s steps(24) infinite; }
+.lv-sky { fill: #e58a5c; transition: fill 0.6s; }
+.lv-night, .lv-day { transition: opacity 0.6s; }
+.lv-night { opacity: 0; }
+.lv-lamp { cursor: pointer; }
+.lv-cone { opacity: 0.13; pointer-events: none; transition: opacity 0.3s; }
+.lv-bulb { fill: #fff6cf; }
+.lv-room .lv-wall, .lv-thing > *, .lv-window { transition: filter 0.5s ease, transform 0.25s ease; }
+.dark .lv-wall, .dark .lv-thing > *:not(.lv-glow):not(.lv-tag) { filter: brightness(0.36) saturate(0.8); }
+.dark .lv-glow { filter: brightness(1.15) drop-shadow(0 0 22px rgb(140 190 255 / 0.75)); }
+.dark .lv-cone { opacity: 0; }
+.dark .lv-bulb { fill: #57463a; }
+.dark .lv-sky { fill: #111a3c; }
+.dark .lv-night { opacity: 1; }
+.dark .lv-day { opacity: 0; }
+
+/* ---------- Characters: duel ---------- */
+
+.lv-duel, .lv-cards { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 16px; }
+.lv .lv-fighter { position: relative; display: flex; flex-direction: column; padding: 0 0 14px; overflow: hidden; border: 2px solid var(--line-strong); border-radius: 16px; background: #470e0e; text-align: center; line-height: 1.35; transition: transform 0.25s ease, opacity 0.3s, border-color 0.3s; }
+.lv-fighter .lv-face { aspect-ratio: 4 / 5; margin-bottom: 12px; }
+.lv-fighter strong { padding: 0 8px; font-size: 18px; }
+.lv-fighter small { padding: 0 8px; color: var(--muted); font-size: 14px; }
+.lv-fighter em { position: absolute; top: 12px; right: 12px; display: grid; place-items: center; width: 58px; height: 58px; border-radius: 50%; background: #1c0808; color: var(--gold); font-size: 23px; font-style: normal; font-weight: 800; }
+.lv-fighter:not(:disabled):hover { transform: translateY(-6px) rotate(-1deg); border-color: var(--gold); }
+.lv-fighter:not(:disabled):last-child:hover { transform: translateY(-6px) rotate(1deg); }
+.lv-fighter.won { border-color: var(--gold); animation: lv-win 0.5s ease; }
+.lv-fighter.won em { background: var(--gold); color: #2a0a0a; animation: lv-pop 0.45s ease; }
+.lv-fighter.lost { opacity: 0.55; }
+
+/* ---------- Analytics: stat battle ---------- */
+
+.lv-analytics-scene { background: radial-gradient(circle at 75% 50%, #6a1f3e, #2b0808 65%); }
+.lv-flip { position: relative; perspective: 1100px; }
+.lv-card { display: flex; flex-direction: column; height: 100%; padding: 12px; border: 3px solid var(--c); border-radius: 16px; background: #1f0a12; }
+.lv-card .lv-face { height: 150px; border-radius: 9px; }
+.lv-card strong { margin: 8px 4px 4px; font-size: 18px; line-height: 1.3; }
+.lv-card ul { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; font-size: 15px; }
+.lv-card li, .lv-card li button { display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 34px; border-radius: 7px; }
+.lv-card li { padding: 0 10px; background: rgb(255 255 255 / 0.06); }
+.lv-card li:has(button) { padding: 0; }
+.lv-card li button { padding: 0 10px; border: 0; background: none; }
+.lv-card li button:not(:disabled):hover { background: var(--gold); color: #2a0a0a; }
+.lv-card li b { font-variant-numeric: tabular-nums; }
+.lv-card li.won { background: var(--gold); color: #2a0a0a; }
+.lv-card li.lost { background: #7c2430; }
+.lv-front, .lv-back { backface-visibility: hidden; transition: transform 0.6s cubic-bezier(0.3, 0.9, 0.4, 1.15); }
+.lv-front { transform: rotateY(-180deg); }
+.lv-back { position: absolute; inset: 0; border: 3px solid var(--gold); border-radius: 16px; background: repeating-conic-gradient(#5c1420 0 25%, #46101a 0 50%) 0 0 / 34px 34px; }
+.lv-flip.open .lv-front { transform: none; }
+.lv-flip.open .lv-back { transform: rotateY(180deg); }
+
+/* ---------- Lab: mixing ---------- */
+
+.lv-lab-scene { background: radial-gradient(circle at 72% 60%, #27474c, #160c14 70%); }
+.lv-lab { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 210px) minmax(0, 1fr); gap: 14px; align-items: end; min-height: 330px; }
+.lv-tube-box { display: grid; justify-items: center; gap: 14px; }
+.lv-tube { display: flex; align-items: flex-end; width: 50px; height: 190px; overflow: hidden; border: 4px solid rgb(255 255 255 / 0.6); border-top-width: 9px; border-radius: 4px 4px 26px 26px; background: rgb(255 255 255 / 0.07); }
+.lv-tube i { width: 100%; height: 78%; background: var(--a); }
+.lv-tube-box:last-child .lv-tube i { background: var(--b); }
+.lv-tube-box select { width: 100%; min-height: 44px; padding: 6px 8px; border: 1px solid var(--line-strong); border-radius: 9px; background: #21131b; color: #fff; font: inherit; font-size: 15px; }
+.lv-flask { position: relative; height: 270px; }
+.lv-flask::before { content: ""; position: absolute; inset: 0; background: rgb(255 255 255 / 0.2); clip-path: polygon(38% 0, 62% 0, 62% 34%, 100% 92%, 94% 100%, 6% 100%, 0 92%, 38% 34%); }
+.lv-liquid { position: absolute; inset: 0; clip-path: polygon(41% 2%, 59% 2%, 59% 35%, 96% 92%, 92% 97%, 8% 97%, 4% 92%, 41% 35%); }
+.lv-liquid::before { content: ""; position: absolute; inset: calc(100% - var(--fill) * 0.8) 0 0; background: linear-gradient(100deg, var(--a), var(--b)); transition: inset 0.8s ease; }
+.lv-liquid u { position: absolute; bottom: 4%; left: calc(14% + var(--i) * 8.500%); width: calc(8px + var(--i) * 1px); aspect-ratio: 1; border-radius: 50%; background: rgb(255 255 255 / 0.65); animation: lv-bubble calc(1.7s + var(--i) * 0.23s) calc(var(--i) * -0.4s) ease-in infinite; }
+.lv-flask b { position: absolute; inset: auto 0 22px; color: #fff; font-size: 40px; text-align: center; text-shadow: 0 2px 10px #000; }
+.mixing .lv-tube-box:first-child .lv-tube { animation: lv-pour 0.9s ease; }
+.mixing .lv-tube-box:last-child .lv-tube { animation: lv-pour 0.9s ease reverse; }
+.mixing .lv-flask { animation: lv-shake 0.14s 0.35s 5 alternate; }
+
+/* ---------- Anime: TV ---------- */
+
+.lv-anime-scene { grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); background: linear-gradient(#3b1420 78%, #5b341d 78%); }
+.lv-tv { display: grid; grid-template-columns: minmax(0, 1fr) 72px; gap: 16px; padding: 20px; border-radius: 26px; background: linear-gradient(#8a5530, #5d3518); box-shadow: inset 0 3px 0 rgb(255 255 255 / 0.2), 0 18px 30px rgb(0 0 0 / 0.45); }
+.lv-screen { position: relative; overflow: hidden; aspect-ratio: 4 / 3; border: 8px solid #171216; border-radius: 26px; background: #000; }
+.lv-show { position: absolute; inset: 0; transition: transform 0.25s ease, opacity 0.25s; }
+.lv-show img:last-child { position: relative; display: block; height: 100%; margin: 0 auto; object-fit: contain; }
+.lv-screen::after { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(transparent 0 2px, rgb(0 0 0 / 0.2) 2px 4px), radial-gradient(ellipse at center, transparent 60%, rgb(0 0 0 / 0.5)); pointer-events: none; }
+.lv-noise { position: absolute; inset: 0; opacity: 0; background: repeating-radial-gradient(circle at 17% 32%, #fff 0 0.7px, #111 1.3px 2.2px, #999 2.7px 3.1px); }
+.zap .lv-noise { animation: lv-static 0.42s steps(6); }
+.lv-channel { position: absolute; top: 14px; right: 20px; color: #7dff8a; font: 700 26px ui-monospace, Consolas, monospace; text-shadow: 0 0 8px #0a7a1a, 0 1px 2px #000; }
+.lv-tv.off .lv-show { opacity: 0; transform: scaleY(0.01); }
+.lv-tv.off .lv-channel { display: none; }
+.lv-panel { display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 12px 0; border-radius: 12px; background: #3f2210; }
+.lv-grille { flex: 1; width: 44px; min-height: 30px; background: repeating-linear-gradient(#1f1008 0 4px, transparent 4px 9px); }
+.lv-anime-scene .lv-info { min-height: 245px; align-content: start; }
+
+/* ---------- Manga: shelves ---------- */
+
+.lv-manga-scene { grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); background: #57301a; }
+.lv-shelves > div { display: flex; align-items: flex-end; gap: 3px; height: 262px; padding: 14px 10px 0; border-bottom: 14px solid #8a5330; background: linear-gradient(#2c170b, #3d2110); }
+.lv-shelves > div:first-child { border-top: 10px solid #8a5330; }
+.lv .lv-spine { display: flex; flex: 1 1 0; flex-direction: column; align-items: center; justify-content: space-between; min-width: 0; height: var(--h); padding: 12px 0 8px; border: 0; border-radius: 4px 4px 0 0; background: linear-gradient(90deg, rgb(0 0 0 / 0.3), transparent 22% 78%, rgb(0 0 0 / 0.25)), var(--c); color: #fff; transition: transform 0.25s ease; }
+.lv .lv-spine.pale { color: #2a1208; }
+.lv-spine span { overflow: hidden; max-height: calc(100% - 28px); font-size: 15px; font-weight: 700; line-height: 1.2; text-overflow: ellipsis; white-space: nowrap; writing-mode: vertical-rl; }
+.lv-spine small { font-size: 14px; font-weight: 700; }
+.lv-spine:hover { transform: translateY(-10px); }
+.lv-spine[aria-pressed="true"] { transform: translateY(-16px) rotate(-3deg); box-shadow: 0 0 0 3px var(--gold); }
+.lv-manga-scene p, .lv-manga-scene .lv-info span, .lv-manga-scene .lv-big small { color: #f5e6d0; }
+.lv-pulled { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 14px 24px; align-items: center; }
+.lv-pulled h2 { grid-column: 1 / -1; }
+.lv-pulled .lv-info strong { font-size: 19px; }
+.lv-book3d { height: 256px; perspective: 900px; }
+.lv-book3d > div { position: relative; height: 100%; transform-style: preserve-3d; transform: rotateY(-24deg); animation: lv-pull 0.7s cubic-bezier(0.2, 0.8, 0.3, 1.1); transition: transform 0.4s ease; }
+.lv-book3d > div:hover { transform: rotateY(-4deg); }
+.lv-book3d img { width: 100%; height: 100%; object-fit: cover; border-radius: 2px 5px 5px 2px; box-shadow: 14px 14px 26px rgb(0 0 0 / 0.5); }
+.lv-book3d i { position: absolute; inset: 0 auto 0 0; width: 30px; background: var(--c); transform-origin: 0 50%; transform: rotateY(90deg); }
+
+/* ---------- Light novels: open book ---------- */
+
+.lv-light-novels-scene { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); background: radial-gradient(circle at 30% 0, #7a4a2a, #241018 75%); }
+.lv-open { position: relative; display: grid; grid-template-columns: 1fr 1fr; height: 400px; perspective: 1800px; border-radius: 8px; background: #6b1f24; box-shadow: 0 0 0 10px #6b1f24, 0 26px 40px rgb(0 0 0 / 0.5); }
+.lv-page { position: relative; overflow: hidden; background: #fbf3e0; color: #3a1a14; }
+.lv-page.left { padding: 26px; background-image: linear-gradient(90deg, transparent 82%, rgb(80 40 20 / 0.28)); }
+.lv-page.right { padding: 34px 28px; background-image: linear-gradient(270deg, transparent 82%, rgb(80 40 20 / 0.28)); font-family: Georgia, "Times New Roman", serif; }
+.lv-page img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.lv-page h3 { margin: 0 0 14px; font-size: 25px; line-height: 1.25; }
+.lv-page p { margin: 0 0 10px; color: #5e3a30; font-size: 16px; }
+.lv-page .lv-ink { color: #8c2323; font-size: 44px; font-weight: 700; line-height: 1.2; }
+.lv-ink small { font-size: 17px; }
+.lv-page > i { position: absolute; right: 24px; bottom: 16px; font-size: 14px; }
+.lv-leaf { position: absolute; inset: 0 0 0 50%; transform-style: preserve-3d; transform-origin: 0 50%; }
+.lv-leaf[hidden] { display: none; }
+.lv-leaf > * { position: absolute; inset: 0; backface-visibility: hidden; }
+.lv-leaf > .left { transform: rotateY(180deg); }
+.lv-leaf.forward { animation: lv-turn 0.78s ease-in-out both; }
+.lv-leaf.backward { animation: lv-turn 0.78s ease-in-out reverse both; }
+
+/* ---------- Visual novels ---------- */
+
+.lv-novels-scene { display: block; padding: 0; }
+.lv-vn { position: relative; height: 480px; overflow: hidden; }
+.lv-vn > .lv-blur { animation: lv-drift 16s ease-in-out infinite alternate; }
+.lv-sprite { position: absolute; top: 22px; left: 50%; height: 316px; border: 5px solid #fff; border-radius: 4px; box-shadow: 0 16px 40px rgb(0 0 0 / 0.6); transform: translateX(-50%); animation: lv-in 0.7s ease; }
+.lv .lv-say { position: absolute; inset: auto 24px 20px; min-height: 116px; padding: 26px 50px 18px 28px; border: 2px solid rgb(240 195 109 / 0.75); border-radius: 12px; background: rgb(22 6 10 / 0.9); font-size: 19px; line-height: 1.55; text-align: left; }
+.lv-say b { position: absolute; top: -18px; left: 22px; padding: 2px 20px; border-radius: 7px; background: var(--gold); color: #2a0a0a; font-size: 17px; }
+.lv-say i { position: absolute; right: 20px; bottom: 12px; color: var(--gold); animation: lv-bounce 0.6s ease-in-out infinite alternate; }
+.lv-choices { position: absolute; z-index: 1; inset: 60px 0 auto; display: grid; gap: 12px; justify-content: center; }
+.lv-choices button { width: min(440px, 84vw); min-height: 52px; padding: 8px 20px; border: 2px solid var(--gold); border-radius: 9px; background: rgb(22 6 10 / 0.92); animation: lv-in 0.35s ease backwards; }
+.lv-choices button:nth-child(2) { animation-delay: 0.1s; }
+.lv-choices button:nth-child(3) { animation-delay: 0.2s; }
+.lv-choices button:hover { background: var(--gold); color: #2a0a0a; }
+
+/* ---------- Visual novel analytics: free time ---------- */
+
+.lv-hours { display: grid; gap: 6px; }
+.lv-hours output { color: var(--gold); font-size: 46px; font-weight: 800; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.lv-hours input { width: 100%; height: 44px; margin: 0; accent-color: var(--gold); cursor: pointer; }
+.lv-fit { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 12px 8px; }
+.lv .lv-fit button { position: relative; padding: 0; border: 0; border-radius: 6px; background: none; filter: grayscale(1) brightness(0.42); transform: translateY(6px) scale(0.92); transition: transform 0.4s cubic-bezier(0.3, 1.5, 0.5, 1), filter 0.4s; }
+.lv .lv-fit button.in { filter: none; transform: none; }
+.lv-fit img { display: block; width: 100%; aspect-ratio: 2 / 3; object-fit: cover; border-radius: 6px; }
+.lv-fit b { position: absolute; right: 4px; bottom: 4px; padding: 0 6px; border-radius: 5px; background: rgb(20 5 5 / 0.88); font-size: 14px; }
+
+/* ---------- Music: turntable ---------- */
+
+.lv-music-scene { background: linear-gradient(120deg, #4b1d3f, #1d0a16 70%); }
+.lv-deck { position: relative; height: 350px; border-radius: 18px; background: linear-gradient(#a8683f, #74421f); box-shadow: inset 0 3px 0 rgb(255 255 255 / 0.25), 0 18px 30px rgb(0 0 0 / 0.45); }
+.lv-platter { position: absolute; top: 25px; left: 28px; width: 300px; height: 300px; border-radius: 50%; background: #d8cdbd; box-shadow: 0 6px 14px rgb(0 0 0 / 0.5); }
+.lv-vinyl { position: absolute; inset: 7px; display: grid; place-items: center; border-radius: 50%; background: conic-gradient(transparent 0 8%, rgb(255 255 255 / 0.16) 12%, transparent 17% 58%, rgb(255 255 255 / 0.16) 62%, transparent 67%), repeating-radial-gradient(#0d0a0d 0 2px, #241f25 3px 4px); animation: lv-spin 3.2s linear infinite paused; }
+.lv-vinyl img { width: 40%; aspect-ratio: 1; object-fit: cover; border: 4px solid #0d0a0d; border-radius: 50%; }
+.lv-deck.on .lv-vinyl { animation-play-state: running; }
+.lv-deck.drop .lv-platter { animation: lv-pop 0.5s ease; }
+.lv-arm { position: absolute; top: 34px; right: 52px; width: 12px; height: 230px; border-radius: 6px; background: linear-gradient(90deg, #f7f2ea, #a9a093); transform-origin: 50% 12px; transform: rotate(6deg); transition: transform 0.7s ease; }
+.lv-arm::before { content: ""; position: absolute; top: -14px; left: -16px; width: 44px; height: 44px; border-radius: 50%; background: #4b2b17; }
+.lv-arm::after { content: ""; position: absolute; bottom: -8px; left: -6px; width: 24px; height: 38px; border-radius: 4px; background: #1c0f16; }
+.lv-deck.on .lv-arm { transform: rotate(31deg); }
+.lv-deck .lv-knob { position: absolute; right: 24px; bottom: 20px; }
+.lv-eq { position: absolute; right: 90px; bottom: 22px; display: flex; align-items: flex-end; gap: 3px; height: 40px; }
+.lv-eq i { width: 5px; height: 100%; border-radius: 2px; background: var(--gold); transform: scaleY(0.12); transform-origin: bottom; }
+.lv-deck.on .lv-eq i { animation: lv-eq calc(0.45s + (var(--i) * 7px) / 100px * 1s) calc(var(--i) * var(--i) * -0.37s) ease-in-out infinite alternate; }
+.lv-crate { grid-column: 1 / -1; display: flex; gap: 0; padding: 14px 6px 10px; overflow-x: auto; scrollbar-width: thin; scrollbar-color: var(--gold) transparent; }
+.lv .lv-crate button { flex: 0 0 92px; margin-right: -26px; padding: 0; border: 0; border-radius: 5px; background: none; box-shadow: -5px 0 10px rgb(0 0 0 / 0.5); transition: transform 0.2s ease, margin 0.2s ease; }
+.lv-crate img { display: block; width: 92px; height: 92px; border-radius: 5px; object-fit: cover; }
+.lv .lv-crate button:hover, .lv .lv-crate button:focus-visible { margin-right: 6px; transform: translateY(-9px); }
+.lv .lv-crate button[aria-pressed="true"] { margin-right: 6px; box-shadow: 0 0 0 3px var(--gold); }
+
+/* ---------- Sports ---------- */
+
+.lv-sports-scene { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 0; align-items: stretch; padding: 0; }
+.lv-pitch { padding: 26px 30px 30px; background: linear-gradient(transparent 62%, rgb(0 0 0 / 0.25)), repeating-linear-gradient(90deg, #2c7a3f 0 70px, #338a48 70px 140px); }
+.lv-pitch p { color: #fff !important; }
+.lv-pitch .lv-reply { min-height: 3em; margin-bottom: 4px; }
+.lv-dots { display: flex; gap: 8px; }
+.lv-dots i { width: 20px; height: 20px; border: 2px solid #fff; border-radius: 50%; }
+.lv-dots .goal { background: #fff; }
+.lv-dots .miss { border-color: #1c0808; background: #b3202c; }
+.lv-goal { --bx: 0; --by: 0; --kx: 0; --ky: 1; position: relative; width: min(100%, 520px); height: 300px; margin: 0 auto; }
+.lv-net { display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: 1fr 1fr; height: 210px; border: 8px solid #fff; border-bottom: 0; background: repeating-linear-gradient(45deg, rgb(255 255 255 / 0.3) 0 1px, transparent 1px 14px), repeating-linear-gradient(-45deg, rgb(255 255 255 / 0.3) 0 1px, transparent 1px 14px), rgb(0 0 0 / 0.28); }
+.lv .lv-net button { border: 0; background: none; }
+.lv .lv-net button:hover { background: rgb(240 195 109 / 0.45); }
+.lv-keeper { position: absolute; top: 96px; left: calc(50% - 46px); width: 92px; height: 115px; pointer-events: none; transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.3, 1); }
+.kick .lv-keeper { transform: translate(calc(var(--kx) * 160px), calc((1 - var(--ky)) * -66px)) rotate(calc(var(--kx) * 52deg)); }
+.lv-shot { position: absolute; bottom: 4px; left: calc(50% - 21px); width: 42px; height: 42px; border-radius: 50%; background: radial-gradient(circle at 50% 50%, #1c1420 0 17%, transparent 18%), conic-gradient(#fff 0 8%, #1c1420 8% 13%, #fff 13% 30%, #1c1420 30% 35%, #fff 35% 50%, #1c1420 50% 55%, #fff 55% 72%, #1c1420 72% 77%, #fff 77%); box-shadow: 0 6px 8px rgb(0 0 0 / 0.4); pointer-events: none; }
+.kick .lv-shot { transform: translate(calc(var(--bx) * 165px), calc(-108px - (1 - var(--by)) * 96px)) rotate(700deg) scale(0.66); transition: transform 0.55s cubic-bezier(0.2, 0.6, 0.4, 1); }
+.scored .lv-net { animation: lv-shake 0.09s 5 alternate; }
+.lv-grid1 { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; padding: 28px; background: #1b1b20; text-align: center; }
+.lv-time { min-height: 3.1em; margin: 0 !important; color: #fff !important; font-size: 18px; font-variant-numeric: tabular-nums; }
+.lv-lights { display: flex; gap: 8px; padding: 14px; border-radius: 12px; background: #000; }
+.lv-lights i { width: clamp(34px, 4vw, 50px); aspect-ratio: 1; border-radius: 50%; background: #3a1216; }
+.lv-lights .on { background: #ff2233; box-shadow: 0 0 22px #ff2233; }
+.lv .lv-pedal { width: 100%; min-height: 72px; font-size: 20px; touch-action: manipulation; }
+
+/* ---------- Capsule machine ---------- */
+
+.lv-game-favorites-scene { background: linear-gradient(120deg, #35506e, #1a1428 75%); }
+.lv-machine { --c: #f0c36d; width: min(100%, 330px); margin: 0 auto; }
+.lv-dome { position: relative; height: 230px; overflow: hidden; border: 7px solid #f0e2cc; border-bottom: 0; border-radius: 150px 150px 0 0; background: rgb(255 255 255 / 0.14); }
+.lv-dome i, .lv-drop { position: absolute; width: 32px; height: 32px; border-radius: 50%; background: linear-gradient(rgb(255 255 255 / 0.75) 0 47%, rgb(0 0 0 / 0.3) 47% 52%, transparent 52%), var(--c); }
+.lv-base { position: relative; height: 150px; border-radius: 6px 6px 18px 18px; background: linear-gradient(#d4343f, #97202a); }
+.lv .lv-crank { position: absolute; top: 28px; left: 34px; width: 92px; height: 92px; padding: 0; border: 7px solid #f0e2cc; border-radius: 50%; background: #c9b48e; }
+.lv-crank i { display: block; width: 66px; height: 18px; margin: 0 auto; border-radius: 9px; background: #4a2413; }
+.lv-slot { position: absolute; top: 40px; right: 30px; width: 116px; height: 80px; overflow: hidden; border: 6px solid #f0e2cc; border-radius: 10px 10px 4px 4px; background: #2a0a0e; }
+.lv-drop { top: -46px; left: 34px; width: 42px; height: 42px; }
+.go .lv-crank i { animation: lv-spin 0.7s ease-in-out; }
+.go .lv-dome i { animation: lv-jiggle 0.16s calc(var(--i) * 0.03s) 5 alternate; }
+.go .lv-drop { animation: lv-drop 0.6s 0.65s cubic-bezier(0.4, 0, 0.7, 1) both; }
+.lv-prize { min-height: 176px; margin-top: 18px; }
+.lv-prize > * { animation: lv-in 0.4s ease; }
+
+/* ---------- Motion ---------- */
+
+@keyframes lv-spin { to { transform: rotate(360deg); } }
+@keyframes lv-bounce { to { transform: translateY(-9px); } }
+@keyframes lv-float { from { transform: translateX(-18px); } to { transform: translateX(18px); } }
+@keyframes lv-type { from { stroke-dashoffset: 190; } 60%, to { stroke-dashoffset: 0; } }
+@keyframes lv-win { 40% { transform: scale(1.05); } }
+@keyframes lv-pop { from { transform: scale(0.6); } 60% { transform: scale(1.06); } }
+@keyframes lv-pour { 45% { transform: rotate(26deg) translateY(-16px); } }
+@keyframes lv-shake { to { transform: translateX(5px); } }
+@keyframes lv-bubble { from { opacity: 0; transform: none; } 25% { opacity: 1; } to { opacity: 0; transform: translateY(-190px); } }
+@keyframes lv-static { from, 80% { opacity: 1; } 25% { background-position: 40px 90px; } 50% { background-position: -70px 20px; } to { opacity: 0; } }
+@keyframes lv-pull { from { opacity: 0; transform: translateX(-120px) rotateY(-88deg); } }
+@keyframes lv-turn { from { transform: rotateY(0); } to { transform: rotateY(-180deg); } }
+@keyframes lv-drift { from { transform: scale(1); } to { transform: scale(1.12) translateX(-2%); } }
+@keyframes lv-in { from { opacity: 0; translate: 0 14px; } }
+@keyframes lv-eq { to { transform: scaleY(0.95); } }
+@keyframes lv-jiggle { to { transform: translateY(-9px); } }
+@keyframes lv-drop { 70% { transform: translateY(80px); } 85% { transform: translateY(66px); } to { transform: translateY(76px); } }
+@keyframes lv-grow { from { transform: scaleX(0); } }
+
+.lv.resting *, .lv.resting *::before { animation-play-state: paused !important; }
+
+/* Below the scenes, cards lean towards the pointer. Bars and cards appear with interests-live.js. */
+.main-content > section:not([hidden]):not(.gv) > .lv { animation: lv-in 0.5s ease; }
+@media (prefers-reduced-motion: no-preference) {
+  @media (hover: hover) {
+    .character-card:hover, .vn-book:hover, .music-song-card:hover, .sports-card:hover { transform: perspective(800px) translateY(-5px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lv *, .lv *::before, .lv *::after, .lv { animation: none !important; transition: none !important; }
+}
+
+/* ---------- Smaller screens ---------- */
+
+@media (max-width: 960px) {
+  .lv, .lv-anime-scene, .lv-manga-scene, .lv-light-novels-scene, .lv-sports-scene { grid-template-columns: minmax(0, 1fr); }
+  .lv-fit { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+  .lv-anime-scene .lv-info { min-height: 0; }
+}
+@media (max-width: 620px) {
+  .lv { gap: 20px; padding: 22px 16px; border-radius: 18px; }
+  .lv-overview-scene, .lv-novels-scene, .lv-sports-scene { padding: 0; }
+  .lv-sports-scene { gap: 0; }
+  .lv-duel, .lv-cards { gap: 8px; }
+  .lv-vs { font-size: 18px; }
+  .lv-fighter em { width: 46px; height: 46px; font-size: 19px; }
+  .lv-card { padding: 7px; }
+  .lv-card .lv-face { height: 110px; }
+  .lv-card ul { font-size: 14px; }
+  .lv-card li, .lv-card li button { padding-inline: 6px; }
+  .lv-card li:has(button) { padding: 0; }
+  .lv-card li button { min-height: 40px; }
+  .lv-front li { min-height: 40px; }
+  .lv-lab { grid-template-columns: minmax(0, 1fr) minmax(0, 110px) minmax(0, 1fr); gap: 8px; }
+  .lv-flask { height: 190px; }
+  .lv-flask b { bottom: 14px; font-size: 27px; }
+  .lv-tv { grid-template-columns: minmax(0, 1fr); padding: 12px; }
+  .lv-panel { flex-direction: row; justify-content: center; padding: 8px 12px; }
+  .lv-grille { align-self: stretch; }
+  .lv-shelves > div { gap: 2px; height: 236px; padding-inline: 4px; }
+  .lv-spine span { font-size: 14px; }
+  .lv-pulled { grid-template-columns: 124px minmax(0, 1fr); }
+  .lv-book3d { height: 188px; }
+  .lv-open { height: 300px; box-shadow: 0 0 0 6px #6b1f24; }
+  .lv-page.left { padding: 12px; }
+  .lv-page.right { padding: 16px 12px; }
+  .lv-page h3 { margin-bottom: 8px; font-size: 18px; }
+  .lv-page p { margin-bottom: 6px; font-size: 14px; }
+  .lv-page .lv-ink { font-size: 32px; }
+  .lv-vn { height: 500px; }
+  .lv .lv-say { inset-inline: 12px; min-height: 172px; padding: 24px 24px 24px 18px; font-size: 17px; }
+  .lv-sprite { height: 270px; }
+  .lv-fit { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .lv-deck { height: 290px; }
+  .lv-platter { top: 18px; left: 14px; width: 210px; height: 210px; }
+  .lv-arm { right: 40px; height: 170px; }
+  .lv-pitch { padding: 22px 14px; }
+  .lv-goal { height: 260px; }
+  .lv-net { height: 176px; }
+  .lv-keeper { top: 74px; left: calc(50% - 40px); width: 80px; height: 100px; }
+  .kick .lv-keeper { transform: translate(calc(var(--kx) * 104px), calc((1 - var(--ky)) * -52px)) rotate(calc(var(--kx) * 52deg)); }
+  .kick .lv-shot { transform: translate(calc(var(--bx) * 108px), calc(-92px - (1 - var(--by)) * 80px)) rotate(700deg) scale(0.66); }
+}
