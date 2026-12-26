@@ -276,15 +276,15 @@
     { id: "conan", pics: 2, each: 60000, name: L("Thám tử lừng danh Conan", "Detective Conan"), from: "Aoyama Gosho", type: MANGA, n: 52, sw: 3.6, h: 100, c: ["#22283f", "#22283f", "#b8562f", "#b8562f", "#2f6fb0", "#2f6fb0", "#a8303a", "#a8303a", "#e0b04a", "#e0b04a", "#3f7a5c", "#3f7a5c"], ink: "#fff", t: ["CONAN"], go: ["interests/anime.html", L("bài viết về anime", "my anime story")], note: L("Đủ truyện màu của các phim điện ảnh, mỗi phim hai tập. Conan là bộ anime đầu tiên mình xem.", "The color comics of all the films, two volumes for each. Conan was the first anime I ever watched.") },
     { id: "arifureta", each: 100000, guess: true, name: "Arifureta", from: "Shirakome Ryo", type: NOVELS, w: 100, n: 5, c: ["#e9b23a", "#c8303a", "#2f7fd0", "#5f9c3f", "#7a4fa8"], ink: "#fff", t: ["ARIFURETA"], note: L("Từ kẻ yếu nhất lớp tới người mạnh nhất dị giới.", "From the weakest in class to the strongest in another world.") },
     { id: "fortune-arterial", name: "Fortune Arterial", from: "August", type: BOX, box: true, buy: "jp", yen: 1500, w: 76, h: 104, note: L("Visual novel của August, ra năm 2008.", "A visual novel by August, from 2008.") },
-    { id: "riddle-joker", buy: "jp", yen: 3300, name: "Riddle Joker", from: "Yuzusoft", type: ARTBOOK, w: 100, h: 130, note: L("Artbook của visual novel ra năm 2018.", "The art book of a visual novel from 2018.") },
+    { id: "riddle-joker", series: "Riddle Joker", buy: "jp", yen: 3300, name: "Riddle Joker", from: "Yuzusoft", type: ARTBOOK, w: 100, h: 130, note: L("Artbook của visual novel ra năm 2018.", "The art book of a visual novel from 2018.") },
     { id: "frieren", shop: "fahasa", price: 600000, name: L("Sách tô màu Frieren", "Frieren coloring book"), from: "Frieren: Beyond Journey’s End", type: L("sách tô màu", "coloring book"), w: 84, h: 118, go: ["interests.html#manga/mal-manga-126287", SITE.manga], note: L("Bản tiếng Nhật, đủ nét vẽ để tự tô màu hành trình của Frieren.", "The Japanese edition, full of line art for coloring in Frieren’s journey.") },
     { id: "unordinary", each: 349000, name: "unOrdinary", from: "uru-chan", type: COMIC, w: 70, h: 106, note: L("Webtoon về một trường học nơi ai cũng có siêu năng lực, có vẻ chỉ trừ John.", "A webtoon about a school where everyone has powers, except, it seems, John.") },
     { id: "alya-book", shop: "fahasa", price: 1000000, name: L("Artbook Alya của Momoco", "Momoco’s Alya art book"), from: "Alya Sometimes Hides Her Feelings in Russian", type: ARTBOOK, w: 88, h: 124, note: L("Tranh của Momoco, họa sĩ minh họa light novel về Alya.", "Pictures by Momoco, who illustrates the light novels about Alya.") },
     { id: "lycoris", shop: "fahasa", price: 1300000, name: "Lycoris Recoil Heroine Archive", from: LYCO, type: ARTBOOK, w: 98, h: 124, note: L("Chisato và Takina trên bìa. Figure của cả hai ở tủ bên cạnh.", "Chisato and Takina are on the cover. Figures of both are in the case next to it.") },
     { id: "link-click", buy: "my", ringgit: 180, name: "The Art of Link Click: Moments", from: "Link Click", type: ARTBOOK, w: 95, h: 128, note: L("Hoạt hình Trung Quốc về hai người bạn bước vào trong những tấm ảnh.", "A Chinese animated series about two friends who step into photographs.") },
-    { id: "kurumi-book", each: 100000, guess: true, buy: "my", name: L("Hồ sơ thám tử Tokisaki Kurumi", "Detective Tokisaki Kurumi’s casebook"), from: "Date A Live", type: NOVEL, w: 75, h: 108, go: DAL, note: L("Ngoại truyện cho Kurumi làm thám tử, bản tiếng Trung.", "A spin-off where Kurumi plays detective, in Chinese.") },
+    { id: "kurumi-book", series: "Date A Live", each: 100000, guess: true, buy: "my", name: L("Hồ sơ thám tử Tokisaki Kurumi", "Detective Tokisaki Kurumi’s casebook"), from: "Date A Live", type: NOVEL, w: 75, h: 108, go: DAL, note: L("Ngoại truyện cho Kurumi làm thám tử, bản tiếng Trung.", "A spin-off where Kurumi plays detective, in Chinese.") },
     { id: "honkai", each: 30000, guess: true, name: L("Honkai Impact 3rd, 绀海篇", "Honkai Impact 3rd, 绀海篇"), from: "Honkai Impact 3rd", type: COMIC, w: 84, h: 112, note: L("Một ngoại truyện của game, bản tiếng Trung.", "A side story from the game, in Chinese.") },
-    { id: "oregairu", buy: "my", ringgit: 200, name: L("Artbook Oregairu của Ponkan⑧", "Ponkan⑧’s Oregairu art book"), from: "My Teen Romantic Comedy SNAFU", type: ARTBOOK, w: 69, h: 112, go: ["interests.html#light-novels/mal-manga-40171", SITE.ln], note: L("Tranh minh họa của Ponkan⑧, bản tiếng Trung, Yukino ở bìa.", "Ponkan⑧’s illustrations in Chinese, with Yukino on the cover.") },
+    { id: "oregairu", series: "Oregairu", buy: "my", ringgit: 200, name: L("Artbook Oregairu của Ponkan⑧", "Ponkan⑧’s Oregairu art book"), from: "My Teen Romantic Comedy SNAFU", type: ARTBOOK, w: 69, h: 112, go: ["interests.html#light-novels/mal-manga-40171", SITE.ln], note: L("Tranh minh họa của Ponkan⑧, bản tiếng Trung, Yukino ở bìa.", "Ponkan⑧’s illustrations in Chinese, with Yukino on the cover.") },
     { id: "alchemy-stars", shop: "fahasa", price: 1000000, name: "Alchemy Stars", from: "Alchemy Stars", type: ARTBOOK, w: 79, h: 112, note: L("Artbook của game chiến thuật trên điện thoại.", "The art book of a tactical mobile game.") },
     { id: "stepsister", pics: 2, each: 105000, name: L("Chung một mái nhà", "Days with My Stepsister"), from: "Mikawa Ghost", type: NOVELS, w: 92, n: 9, japanese: [814, "義妹生活 17", "義妹生活 16"], also: "my", c: ["#efe6dc", "#e6ecf0", "#2f8f9c", "#7a4fa8", "#3f5fb0", "#c2456a", "#c2402f", "#d9702a", "#5f9c3f"], t: ["CHUNG MỘT MÁI NHÀ"], go: SAKI, note: L("Hai người xa lạ thành anh em khi bố mẹ tái hôn. Bảy tập đầu là bản tiếng Việt, tập 16 và 17 là bản tiếng Nhật mua ở Malaysia.", "Two strangers become brother and sister when their parents remarry. The first seven are in Vietnamese; volumes 16 and 17 are in Japanese, from Malaysia.") },
     { id: "fate-stay-night", each: 30000, guess: true, name: "Fate/stay night", from: "Type-Moon", type: MANGA, n: 20, sw: 8.5, h: 102, c: ["#22222a", "#2b2f3a", "#1f3f6b", "#22222a", "#6b5a1f", "#22222a", "#4a2f7a", "#8a2f3a", "#22222a", "#1f5f6b"], t: ["Fate/stay night"], go: ["interests.html#anime/mal-28701", SITE.anime], note: L("Bảy Master, bảy Servant và một cuộc chiến giành Chén Thánh.", "Seven Masters, seven Servants and one war for the Holy Grail.") },
@@ -299,17 +299,53 @@
     { id: "cop-craft-1", each: 118000, name: L("Cop Craft, tập 1", "Cop Craft, vol. 1"), from: "Gatoh Shoji, Murata Range", type: NOVEL, w: 79, h: 108, note: L("Cảnh sát Matoba bắt cặp với Tilarna, nữ hiệp sĩ đến từ một thế giới khác.", "Detective Matoba is paired with Tilarna, a knight from another world.") },
     { id: "cop-craft-2", each: 116000, name: L("Cop Craft, tập 2", "Cop Craft, vol. 2"), from: "Gatoh Shoji, Murata Range", type: NOVEL, w: 78, h: 108, note: L("Vẫn hai người ấy, thêm một con mèo đen trên bìa.", "The same two partners, now with a black cat on the cover.") },
     { id: "angel-beats", buy: "us", price: 600000, name: L("Artbook Angel Beats!", "Angel Beats! art book"), from: "Angel Beats!", type: ARTBOOK, w: 90, h: 128, note: L("Kanade xòe đôi cánh trên bìa. Anime của Key, với kịch bản của Maeda Jun.", "Kanade spreads her wings on the cover. An anime by Key, written by Jun Maeda.") },
-    { id: "death-note", name: L("Quyển sổ Death Note", "The Death Note"), from: "Death Note", type: L("sổ tay", "notebook"), w: 79, h: 108, note: L("Quyển sổ y như trong anime. Ai bị ghi tên vào đây sẽ chết.", "The notebook, just as it looks in the anime. The human whose name is written in it shall die.") }
+    { id: "death-note", shop: "amazon", usd: 10, name: L("Quyển sổ Death Note", "The Death Note"), from: "Death Note", type: L("sổ tay", "notebook"), w: 79, h: 108, note: L("Quyển sổ y như trong anime. Ai bị ghi tên vào đây sẽ chết.", "The notebook, just as it looks in the anime. The human whose name is written in it shall die.") },
+    { id: "aot", each: 48000, name: "Attack on Titan", from: "Isayama Hajime", type: MANGA, n: 15, sw: 8, h: 102, c: ["#4a2f26", "#6b3a2a", "#3a3f47", "#7a5a3a"], ink: "#f3e6cf", t: ["ATTACK ON TITAN"], note: L("Tập 1 đến 15, bản tiếng Việt. Loài người trốn sau ba lớp tường thành, cho tới ngày bức tường ngoài cùng bị phá.", "Volumes 1 to 15 in Vietnamese. Humanity hides behind three walls, until the day the outer one is broken.") },
+    { id: "astra-5", each: 9.99, inUsd: true, name: L("Astra Lost in Space, tập cuối", "Astra Lost in Space, the last volume"), from: "Shinohara Kenta", type: COMIC, w: 70, h: 108, note: L("Tập 5, bản tiếng Anh. Nhóm học sinh lạc giữa vũ trụ đi nốt chặng cuối để về nhà.", "Volume 5, in English. The students lost in space make the last leg of the journey home.") },
+    { id: "cote-9-5", each: 814, inYen: true, name: L("Classroom of the Elite, năm hai, tập 9.5", "Classroom of the Elite: Year 2, vol. 9.5"), from: "Kinugasa Shougo", type: NOVEL, w: 76, h: 108, go: who("arisu-sakayanagi"), note: L("Tập có Sakayanagi Arisu một mình trên bìa, bản tiếng Nhật.", "The one with Arisu Sakayanagi alone on the cover, in Japanese.") },
+    { id: "haruhi-1", each: 565, inYen: true, name: L("Suzumiya Haruhi, tập 1", "Haruhi Suzumiya, vol. 1"), from: "Tanigawa Nagaru", type: NOVEL, w: 76, h: 108, note: L("Nỗi u sầu của Suzumiya Haruhi, bản tiếng Nhật. Cô chỉ muốn gặp người ngoài hành tinh, người đến từ tương lai và người có siêu năng lực.", "The Melancholy of Haruhi Suzumiya, in Japanese. All she wants is to meet aliens, time travelers and people with psychic powers.") },
+    { id: "just-because", each: 90000, name: "Just Because!", from: "Kamoshida Hajime", type: NOVEL, w: 78, h: 108, note: L("Những tháng cuối cấp 3 của một nhóm bạn. Cùng tác giả với Hội chứng tuổi thanh xuân.", "A group of friends in their last months of high school, by the author of Rascal Does Not Dream.") },
+    { id: "kaguya-1", each: 40000, name: L("Kaguya-sama, tập 1", "Kaguya-sama: Love Is War, vol. 1"), from: "Akasaka Aka", type: COMIC, w: 78, h: 108, go: ["interests.html#manga/mal-manga-90125", SITE.manga], note: L("Hai người thích nhau, nhưng ai tỏ tình trước là thua.", "Two people in love, and whoever confesses first loses.") },
+    { id: "kaguya-4", each: 40000, name: L("Kaguya-sama, tập 4", "Kaguya-sama: Love Is War, vol. 4"), from: "Akasaka Aka", type: COMIC, w: 78, h: 108, go: ["interests.html#manga/mal-manga-90125", SITE.manga], note: L("Bìa xanh, có Shirogane Kei, em gái của hội trưởng.", "The blue cover, with Kei Shirogane, the president’s little sister.") },
+    { id: "kaguya-7", each: 40000, name: L("Kaguya-sama, tập 7", "Kaguya-sama: Love Is War, vol. 7"), from: "Akasaka Aka", type: COMIC, w: 78, h: 108, go: ["interests.html#manga/mal-manga-90125", SITE.manga], note: L("Bìa cam, có Iino Miko của ban kỷ luật.", "The orange cover, with Miko Iino of the disciplinary committee.") },
+    { id: "kaguya-28", each: 40000, name: L("Kaguya-sama, tập 28", "Kaguya-sama: Love Is War, vol. 28"), from: "Akasaka Aka", type: COMIC, w: 78, h: 108, go: ["interests.html#manga/mal-manga-90125", SITE.manga], note: L("Tập cuối, các cô gái cùng lên bìa.", "The last volume, with the girls together on the cover.") },
+    { id: "kara-1", each: 660, inYen: true, name: L("Kara no Kyoukai, tập 1", "Kara no Kyoukai, vol. 1"), from: "Nasu Kinoko, Tenkuu Sphere", type: COMIC, w: 76, h: 108, go: ["interests.html#anime/mal-5205", SITE.anime], note: L("Bản manga tiếng Nhật. Figure Ryougi Shiki đứng ở tủ figure.", "The manga, in Japanese. The Shiki Ryougi figure stands in the figure case.") },
+    { id: "konosuba-2", each: 16, inUsd: true, name: L("Konosuba, tập 2", "Konosuba, vol. 2"), from: "Akatsuki Natsume", type: NOVEL, w: 72, h: 108, note: L("Tập có Megumin trên bìa, bản tiếng Anh. Mỗi ngày cô chỉ dùng được đúng một phép nổ.", "The one with Megumin on the cover, in English. She can cast exactly one explosion a day.") },
+    { id: "lycoris-manga", each: 55000, name: "Lycoris Recoil", from: "Spider Lily, Bizen Yasunori", type: MANGA, n: 7, sw: 11, h: 104, c: ["#c8303a", "#22283f"], ink: "#fff", t: ["LYCORIS RECOIL"], note: L("Bản manga tiếng Việt, tập 1 đến 7. Artbook và figure của Chisato với Takina ở hai kệ bên cạnh.", "The manga in Vietnamese, volumes 1 to 7. Chisato and Takina’s art book and figures are on the other shelves.") },
+    { id: "madoka-1", each: 13, inUsd: true, name: L("Madoka Magica, tập 1", "Madoka Magica, vol. 1"), from: "Magica Quartet, Hanokage", type: COMIC, w: 72, h: 108, go: ["interests.html#anime/mal-9756", SITE.anime], note: L("Bản manga tiếng Anh. Có một điều ước, và cái giá phải trả để thành ma pháp thiếu nữ.", "The manga, in English. One wish, and the price of becoming a magical girl.") },
+    { id: "magic-kaito", each: 35000, name: "Magic Kaito", from: "Aoyama Gosho", type: MANGA, n: 5, sw: 12, h: 102, c: ["#f4f6fa", "#dfe8f4"], ink: "#1f5fa8", t: ["MAGIC KAITO"], note: L("Tập 1 đến 5, bản tiếng Việt. Siêu đạo chích Kid trong Conan bước ra từ bộ này.", "Volumes 1 to 5 in Vietnamese. This is where Kaito Kid of Detective Conan comes from.") },
+    { id: "mahouka", pics: 2, whole: 588000, name: L("Kẻ dị biệt tại trường học phép thuật", "The Irregular at Magic High School"), from: "Satou Tsutomu", type: NOVELS, n: 5, sw: 15, h: 106, c: ["#e6f1f3", "#d3e6ea"], ink: "#1f5f6b", t: ["KẺ DỊ BIỆT"], go: ["interests.html#light-novels/mal-manga-34127", SITE.ln], note: L("Mahouka, tập 1 đến 5 bản tiếng Việt. Hai anh em Tatsuya và Miyuki vào trường phép thuật, em ở lớp trên, anh ở lớp dưới.", "Mahouka, volumes 1 to 5 in Vietnamese. Tatsuya and Miyuki enter magic high school, she in the top course and he in the lower one.") },
+    { id: "nisekoi-25", each: 9.99, inUsd: true, name: L("Nisekoi, tập 25", "Nisekoi, vol. 25"), from: "Komi Naoshi", type: COMIC, w: 70, h: 108, note: L("Tập cuối, bản tiếng Anh. Chitoge hay Onodera, câu trả lời nằm ở đây.", "The last volume, in English. Chitoge or Onodera: the answer is in here.") },
+    { id: "ngnl-1", each: 14, inUsd: true, name: L("No Game No Life, tập 1", "No Game No Life, vol. 1"), from: "Kamiya Yuu", type: NOVEL, w: 72, h: 108, note: L("Bản tiếng Anh. Hai anh em chưa thua ván nào tới một thế giới mà mọi chuyện đều quyết định bằng trò chơi.", "In English. A brother and sister who never lose land in a world where games decide everything.") },
+    { id: "noragami", each: 22000, guess: true, name: L("Vị thần lang thang", "Noragami"), from: "Adachitoka", type: MANGA, n: 27, sw: 6.2, h: 98, c: ["#1f2230", "#2a2438", "#1f2230", "#33243a"], ink: "#d8c9ee", t: ["NORAGAMI"], note: L("Noragami, trọn bộ 27 tập bản tiếng Việt. Yato là vị thần không có lấy một ngôi đền, nhận mọi việc với giá năm yên.", "All 27 volumes in Vietnamese. Yato, a god without a single shrine, takes any job for five yen.") },
+    { id: "oregairu-ln", pics: 2, japanese: [935, "俺ガイル 14"], each: 110000, guess: true, name: "Oregairu", from: "Watari Wataru", type: NOVELS, n: 17, sw: 9.5, h: 104, c: ["#fbfbfb", "#f0f1f3"], ink: "#c2303a", t: ["OREGAIRU"], go: ["interests.html#light-novels/mal-manga-40171", SITE.ln], note: L("Chuyện tình thanh xuân bi hài của tôi quả nhiên là sai lầm, trọn bộ. Riêng tập 14 là bản tiếng Nhật, Yukino ở bìa.", "My Youth Romantic Comedy Is Wrong, As I Expected, the full series in Vietnamese, except volume 14, which is in Japanese with Yukino on the cover.") },
+    { id: "oshi-4", each: 693, inYen: true, name: L("Oshi no Ko, tập 4", "Oshi no Ko, vol. 4"), from: "Akasaka Aka, Yokoyari Mengo", type: COMIC, w: 76, h: 108, go: who("kana-arima"), note: L("Bìa trắng, có Arima Kana. Bản tiếng Nhật.", "The white cover, with Kana Arima. In Japanese.") },
+    { id: "oshi-11", each: 715, inYen: true, name: L("Oshi no Ko, tập 11", "Oshi no Ko, vol. 11"), from: "Akasaka Aka, Yokoyari Mengo", type: COMIC, w: 76, h: 108, go: who("kana-arima"), note: L("Bìa đen, lại là Arima Kana. Bản tiếng Nhật.", "The black cover, with Kana Arima again. In Japanese.") },
+    { id: "re-zero", pics: 2, each: 95000, name: "Re:Zero", from: "Nagatsuki Tappei", type: NOVELS, n: 10, sw: 12, h: 106, c: ["#f3f0f6", "#e4def0"], ink: "#5b3f8c", t: ["Re:ZERO"], go: ["interests.html#light-novels/mal-manga-74697", SITE.ln], note: L("Tập 1 đến 10, bản tiếng Việt. Mỗi lần chết, Subaru lại quay về một thời điểm trước đó.", "Volumes 1 to 10 in Vietnamese. Every time Subaru dies, he goes back to an earlier moment.") },
+    { id: "sao", pics: 2, whole: 2430000, name: "Sword Art Online", from: "Kawahara Reki", type: NOVELS, n: 22, sw: 9, h: 104, c: ["#22222a", "#2f5f9c"], ink: "#dbe8f6", t: ["SWORD ART ONLINE"], go: ["interests.html#light-novels/mal-manga-21479", SITE.ln], note: L("Tập 1 đến 21 và tập 27, bản tiếng Việt. Trò chơi thực tế ảo mà thua là chết thật.", "Volumes 1 to 21 and volume 27 in Vietnamese. A virtual reality game where losing means dying for real.") },
+    { id: "tokyo-ghoul-re-2", each: 594, inYen: true, name: L("Tokyo Ghoul:re, tập 2", "Tokyo Ghoul:re, vol. 2"), from: "Ishida Sui", type: COMIC, w: 76, h: 108, go: ["interests.html#manga/mal-manga-81117", SITE.manga], note: L("Bản tiếng Nhật. Phần tiếp theo của Tokyo Ghoul, với Sasaki Haise và nhóm Quinx.", "In Japanese. The sequel to Tokyo Ghoul, with Haise Sasaki and the Quinx Squad.") },
+    { id: "white-album-1", each: 770, inYen: true, name: L("White Album 2, tập 1", "White Album 2, vol. 1"), from: "Tsukishima Masaya", type: NOVEL, w: 76, h: 108, go: ["interests.html#anime/mal-18245", SITE.anime], note: L("Light novel tiếng Nhật, Ogiso Setsuna ở bìa.", "The light novel, in Japanese, with Setsuna Ogiso on the cover.") },
+    { id: "white-album-2", each: 770, inYen: true, name: L("White Album 2, tập 2", "White Album 2, vol. 2"), from: "Tsukishima Masaya", type: NOVEL, w: 76, h: 108, go: who("kazusa-touma"), note: L("Light novel tiếng Nhật, Touma Kazusa ở bìa.", "The light novel, in Japanese, with Kazusa Touma on the cover.") },
+    { id: "april-11", each: 10.99, inUsd: true, guess: true, name: L("Your Lie in April, tập cuối", "Your Lie in April, the last volume"), from: "Arakawa Naoshi", type: COMIC, w: 72, h: 108, note: L("Tập 11, bản tiếng Anh. Lời nói dối trong tháng tư được nói ra ở đây.", "Volume 11, in English, where the lie told in April comes out.") },
+    { id: "guilty-crown", price: 500000, when: "2022-08", name: L("Artbook Guilty Crown", "Guilty Crown art book"), from: "Guilty Crown", type: ARTBOOK, w: 75, h: 108, note: L("Cuốn Complete Book của anime, có Yuzuriha Inori trên bìa.", "The Complete Book of the anime, with Inori Yuzuriha on the cover.") },
+    { id: "shikimori", each: 1980, inYen: true, name: L("Artbook Shikimori", "Shikimori art book"), from: "Shikimori’s Not Just a Cutie", type: ARTBOOK, w: 77, h: 108, note: L("Fanbook chính thức của anime, bản tiếng Nhật.", "The official fan book of the anime, in Japanese.") }
   ];
 
   FIGURES.forEach(function (f) { f.kind = "figure"; });
   POSTERS.forEach(function (f) { f.kind = "poster"; });
   BOOKS.forEach(function (f) { f.kind = "book"; });
 
-  // The three shelves, from left to right, and what stands on each board from top to bottom. x and w: the outside of the shelf.
-  // Things on a board share its width. pack: they stand side by side from the left, and the rest of the board stays free. tall: the height of a cover. step: from one board to the next, if not STEP.
-  var LEFT = 0, WIDTH = 3600, TOP = 268, STEP = 155;
+  // The four shelves, from left to right, and what stands on each board from top to bottom. x and w: the outside of the shelf.
+  // Things on a board share its width. pack: they stand side by side from the left, and the rest of the board stays free. tall: the height of a cover. step: from one board to the next, if not STEP. top: the inside top of a shelf, if not TOP.
+  var LEFT = -740, WIDTH = 4340, TOP = 268, STEP = 155;
   var SHELVES = [
+    { id: "tall", name: L("Manga &amp; light novel, tủ cao", "Manga &amp; light novels, tall case"), x: -700, w: 700, pack: true, tall: 104, top: 132, step: 136, wall: [], rows: [
+      ["aot", "astra-5", "cote-9-5", "haruhi-1", "just-because", "kaguya-1"],
+      ["kaguya-4", "kaguya-7", "kaguya-28", "kara-1", "konosuba-2", "lycoris-manga"],
+      ["madoka-1", "magic-kaito", "mahouka", "nisekoi-25", "ngnl-1"],
+      ["noragami", "oregairu-ln", "oshi-4", "oshi-11"],
+      ["re-zero", "sao"],
+      ["tokyo-ghoul-re-2", "white-album-1", "white-album-2", "april-11"]] },
     { id: "books", name: L("Manga &amp; light novel", "Manga &amp; light novels"), x: 50, w: 1080, pack: true, tall: 104, step: 136, wall: ["saki", "holo-field", "othinus"], rows: [
       ["utsuro", "sukasuka", "aobuta", "date-a-live", "kurumi-book", "grimgar"],
       ["spice-and-wolf", "stepsister", "ikusa", "arifureta", "fate-zero", "unordinary", "new-world"],
@@ -317,8 +353,8 @@
       ["fate-stay-night", "seraph", "juliet", "bloom-2", "bloom-5", "adachi", "rent-12", "honkai"],
       ["erased", "fma-18", "csm-10", "bokuben-11", "domestic-22", "charlotte-6", "cop-craft-1", "cop-craft-2"]] },
     { id: "artbooks", name: L("Artbook &amp; visual novel", "Art books &amp; visual novels"), x: 1510, w: 760, tall: 136, wall: ["itsumi", "tohka", "meltryllis", "vodyanitsa"], rows: [
-      ["lycoris", "alya-book", "oregairu", "link-click", "frieren"],
-      ["riddle-joker", "aokana", "alchemy-stars", "azur-lane", "haibara"],
+      ["lycoris", "alya-book", "oregairu", "guilty-crown", "link-click", "frieren"],
+      ["riddle-joker", "aokana", "shikimori", "alchemy-stars", "azur-lane", "haibara"],
       ["koichoco", "meteor", "akatsuki", "grisaia-rakuen"],
       ["mahoyo", "phantom-trigger", "fortune-arterial", "angel-beats", "death-note"]] },
     { id: "figures", name: L("Figure", "Figures"), x: 2550, w: 1000, wall: ["columbina", "raiden", "furina", "skirk"], rows: [
@@ -327,7 +363,7 @@
       ["ai-pink", "ai-red", "kana-apron", "kana-beret", "kana-white", "kana-cat", "kana-idol", "elaina", "elaina-sit", "elaina-white", "sumi"],
       ["mio", "kurumi-black", "kurumi-red", "takina", "takina-beach", "chisato", "mahiru-bear", "mahiru-tee", "chinatsu", "kato", "alya", "makima"]] }
   ];
-  function floor(s, row) { return TOP + (s.step || STEP) * (row + 1) - 12; }
+  function floor(s, row) { return (s.top || TOP) + (s.step || STEP) * (row + 1) - 12; }
   // A set shows one cover beside its spines: this is how much room it takes
   function front(b) { return b.n ? 66 : 0; }
   function lineUp(ids, x, w, pack, y) {
@@ -347,25 +383,29 @@
   });
   var ITEMS = [].concat.apply([], SHELVES.map(function (s) { return s.items; }).concat(SHELVES.map(function (s) { return s.posters; })));
   // Where a thing came from. buy: a trip; shop, price in dong (or yen or ringgit) and when: "2026-05", or "2018" when the month is forgotten; or gift. Each part may be missing.
-  // Books: each is the cover price of one volume (yen with inYen), guess: true when no shop lists it and it is only the usual price. japanese: [yen for one, titles] of the Japanese volumes in a set.
+  // Books: each is the cover price of one volume (inYen: yen, inUsd: dollars), or whole: the cover price of a set whose volumes differ. guess: true when no shop lists it and it is only the usual price. japanese: [yen for one, titles] of the Japanese volumes in a set.
   var TRIP = { my: [L("Malaysia", "Malaysia"), "2026-07", L("Mua ở Malaysia, chuyến Kuala Lumpur tháng 7/2026", "Bought in Malaysia, on the Kuala Lumpur trip of July 2026")], jp: [L("Nhật Bản", "Japan"), "2025-09", L("Mua ở Nhật, chuyến Tokyo tháng 9/2025", "Bought in Japan, on the Tokyo trip of September 2025")], us: [L("Mỹ", "United States"), "2018", L("Mua ở Mỹ năm 2018", "Bought in the United States in 2018")] };
-  var SHOPS = { shopee: "Shopee", m: "M Figure", joker: "Joker Face", fahasa: "Fahasa" };
-  // Dong for one ringgit and one yen in the month of each trip (July 2026, September 2025)
-  var RATE = { ringgit: 6440, yen: 179 };
+  var SHOPS = { shopee: "Shopee", m: "M Figure", joker: "Joker Face", fahasa: "Fahasa", amazon: "Amazon" };
+  // Dong for one ringgit and one yen in the month of each trip (July 2026, September 2025), and for one dollar in 2026
+  var RATE = { ringgit: 6440, yen: 179, usd: 26300 };
   function number(n) { return n.toLocaleString(I18N.locale); }
   function dong(n) { return number(n) + L("đ", " VND"); }
   function value(i) {
     var far = i.japanese ? i.japanese.length - 1 : 0;
-    if (i.each) return Math.round((i.each * (i.inYen ? RATE.yen : 1) * ((i.n || 1) - far) + (far ? i.japanese[0] * far * RATE.yen : 0)) / 1000) * 1000;
-    return i.price || Math.round(((i.ringgit || 0) * RATE.ringgit + (i.yen || 0) * RATE.yen) / 1000) * 1000;
+    if (i.whole) return i.whole;
+    if (i.each) return Math.round((i.each * (i.inYen ? RATE.yen : i.inUsd ? RATE.usd : 1) * ((i.n || 1) - far) + (far ? i.japanese[0] * far * RATE.yen : 0)) / 1000) * 1000;
+    return i.price || Math.round(((i.ringgit || 0) * RATE.ringgit + (i.yen || 0) * RATE.yen + (i.usd || 0) * RATE.usd) / 1000) * 1000;
   }
-  function rough(i) { return !!(i.guess || i.inYen || i.japanese || i.yen || i.ringgit); }
-  function cost(i) { return i.each ? (rough(i) ? "≈ " : "") + dong(value(i)) : i.price ? dong(i.price) : value(i) ? (i.yen ? number(i.yen) + L(" yên", " yen") : i.ringgit + " ringgit") + " (≈ " + dong(value(i)) + ")" : ""; }
+  function rough(i) { return !!(i.guess || i.inYen || i.inUsd || i.japanese || i.yen || i.usd || i.ringgit); }
+  // A book counted at its cover price
+  function listed(i) { return i.each || i.whole; }
+  function cost(i) { return listed(i) ? (rough(i) ? "≈ " : "") + dong(value(i)) : i.price ? dong(i.price) : value(i) ? (i.yen ? number(i.yen) + L(" yên", " yen") : i.usd ? "$" + number(i.usd) : i.ringgit + " ringgit") + " (≈ " + dong(value(i)) + ")" : ""; }
   function month(when, long) { var d = when.split("-"); if (!d[1]) return long ? L("năm " + d[0], d[0]) : d[0]; return L((long ? "tháng " : "") + +d[1] + "/" + d[0], new Date(+d[0], d[1] - 1, 1).toLocaleDateString("en-US", { month: long ? "long" : "short", year: "numeric" })); }
   function bought(i) {
     if (i.gift) return i.gift + ", " + month(i.when, true) + ".";
+    if (i.whole) return L("Giá bìa cả bộ ", "Cover price of the set: ") + cost(i) + ".";
     if (i.each) {
-      var one = i.inYen ? number(i.each) + L(" yên", " yen") : dong(i.each), all = i.n ? L(" một tập, tất cả ", " a volume, in all ") + cost(i) : i.inYen ? " (" + cost(i) + ")" : "";
+      var one = i.inYen ? number(i.each) + L(" yên", " yen") : i.inUsd ? "$" + number(i.each) : dong(i.each), all = i.n ? L(" một tập, tất cả ", " a volume, in all ") + cost(i) : i.inYen || i.inUsd ? " (" + cost(i) + ")" : "";
       return (i.buy ? TRIP[i.buy][2] + ". " : "") + (i.guess ? L("Giá ước chừng ", "Estimated price: ") : L("Giá bìa ", "Cover price: ")) + one + all + ".";
     }
     if (!i.buy && !i.shop) return i.price ? L("Mua " + month(i.when, true) + ", giá ", "Bought in " + month(i.when, true) + " for ") + cost(i) + "." : "";
@@ -402,10 +442,10 @@
   function row(b) {
     var size = Math.min(b.sw * 0.72, (b.h - 12) / wide(b.t[0]));
     return times(b.n, function (i) {
-      var x = (i - b.n / 2) * b.sw, h = b.h - i * 5 % 3 * 2;
+      var x = (i - b.n / 2) * b.sw, h = b.h - i * 5 % 3 * 2, foreign = b.japanese && b.japanese[b.n - i];
       // Too thin for a title: only a label
       if (b.sw < 5) return rect(x, -h, b.sw - 0.5, h, b.c[i % b.c.length]) + rect(x + 0.5, -h + 10, b.sw - 1.500, 34, "#f6f3ec") + rect(x + 0.5, -20, b.sw - 1.500, 6, "#d0212f") + rect(x, -h, b.sw - 0.5, h, "url(#rm-spine)");
-      return rect(x, -h, b.sw - 0.8, h, b.c[i % b.c.length], ' rx="1"') + rect(x, -h, b.sw - 0.8, h, "url(#rm-spine)", ' rx="1"') + at(x + b.sw / 2 - size * 0.36, -h / 2, text(0, 0, size.toFixed(1), b.inks ? b.inks[i % 2] : b.ink || "#fff", b.t[0]), "rotate(90)");
+      return rect(x, -h, b.sw - 0.8, h, b.c[i % b.c.length], ' rx="1"') + rect(x, -h, b.sw - 0.8, h, "url(#rm-spine)", ' rx="1"') + at(x + b.sw / 2 - size * 0.36, -h / 2, text(0, 0, size.toFixed(1), foreign ? "#2f4a7a" : b.inks ? b.inks[i % 2] : b.ink || "#fff", foreign || b.t[0]), "rotate(90)");
     });
   }
 
@@ -421,24 +461,24 @@
   }
   function other(action, name, inside) { return '<g class="rm-other" data-rm="' + action + '" data-value="" role="button" tabindex="0" aria-label="' + name + '">' + inside + "</g>"; }
 
-  /* ---------- The room, 3600 × 1000: bookshelf, window, art book rack, photos, figure case ---------- */
+  /* ---------- The room, 4340 × 1000: two bookcases, window, art book rack, photos, figure case ---------- */
 
 
   // Photos on the wall [id, width, height]: small copies of photos that are already on the other pages. Never cropped
   var WALL = [["orme-2", 65, 86], ["orme-3", 65, 86], ["orme-4", 65, 86], ["orme-5", 65, 86], ["orme-1", 66, 66], ["brian-orme", 66, 67], ["brian-1", 65, 86], ["brian-cafe", 66, 66], ["brian-2", 66, 50]];
   function photo(x, y, p) { return at(x - p[1] / 2, y - p[2] / 2, rect(-2, 0, p[1] + 7, p[2] + 6, "#000", ' opacity="0.2"') + rect(-3, -3, p[1] + 6, p[2] + 6, "#fbfaf6") + '<image href="assets/room/wall/photo-' + p[0] + '.webp" width="' + p[1] + '" height="' + p[2] + '" preserveAspectRatio="none"/>' + rect(p[1] / 2 - 7, -7, 14, 7, "#efe6c4", ' opacity="0.8"')); }
 
-  // Colours of the three shelves: frame, its edge, the back, the front of a board, the words on top
-  var LOOK = { books: ["#7a3f22", "#4a2115", "#4f2717", "#9c5832", "#f0c36d"], artbooks: ["#c98f5a", "#9a6536", "#f3e3c4", "#dba873", "#3a180f"], figures: ["#262a36", "#14161e", "#7488ad", "#aebcd6", "#f3f6fb"] };
+  // Colours of the shelves: frame, its edge, the back, the front of a board, the words on top
+  var LOOK = { tall: ["#5b2c1a", "#341409", "#43200f", "#84482a", "#f0c36d"], books: ["#7a3f22", "#4a2115", "#4f2717", "#9c5832", "#f0c36d"], artbooks: ["#c98f5a", "#9a6536", "#f3e3c4", "#dba873", "#3a180f"], figures: ["#262a36", "#14161e", "#7488ad", "#aebcd6", "#f3f6fb"] };
   function shelf(s) {
-    var c = LOOK[s.id], x = s.x, w = s.w, end = floor(s, s.rows.length - 1) + 12, step = s.step || STEP, glass = s.id === "figures";
-    return oval(x + w / 2, end + 24, w / 2 + 14, 13, "#000", ' opacity="0.28"') + rect(x, TOP - 8, w, end - TOP + 32, c[0]) + rect(x + 14, TOP, w - 28, end - TOP, c[2]) +
-      rect(x - 8, TOP - 40, w + 16, 40, c[0], ' rx="4"') + rect(x - 8, TOP - 6, w + 16, 6, c[1]) + text(x + w / 2, TOP - 14, 22, c[4], s.name) + rect(x + 14, end + 8, w - 28, 16, c[1]) +
+    var c = LOOK[s.id], x = s.x, w = s.w, end = floor(s, s.rows.length - 1) + 12, step = s.step || STEP, top = s.top || TOP, glass = s.id === "figures";
+    return oval(x + w / 2, end + 24, w / 2 + 14, 13, "#000", ' opacity="0.28"') + rect(x, top - 8, w, end - top + 32, c[0]) + rect(x + 14, top, w - 28, end - top, c[2]) +
+      rect(x - 8, top - 40, w + 16, 40, c[0], ' rx="4"') + rect(x - 8, top - 6, w + 16, 6, c[1]) + text(x + w / 2, top - 14, 22, c[4], s.name) + rect(x + 14, end + 8, w - 28, 16, c[1]) +
       s.boards.map(function (list, row) {
         var y = floor(s, row), up = y - step + 24;
         return (glass ? rect(x + 14, up - 12, w - 28, 4, "#fff6d6") + path("M" + (x + 14) + " " + (up - 8) + "H" + (x + w - 14) + "V" + (up + 44) + "H" + (x + 14) + "z", "url(#rm-led)") : rect(x + 14, up - 12, w - 28, step - 24, "url(#rm-shade)")) + rect(x + 14, up - 12, w - 28, step - 24, "url(#rm-side)") +
           rect(x + 14, y - 7, w - 28, 10, c[3]) + list.map(thing).join("") + rect(x + 14, y + 3, w - 28, 9, s.id === "artbooks" ? c[0] : c[1]) + (s.id === "artbooks" ? rect(x + 14, y - 5, w - 28, 8, c[3]) : "") + rect(x + 14, y + 3, w - 28, 9, "url(#rm-lying)");
-      }).join("") + (glass ? '<g pointer-events="none">' + [0.08, 0.56].map(function (p) { return path("M" + (x + w * p + 150) + " " + TOP + "h70L" + (x + w * p + 60) + " " + end + "h-70z", "#fff", ' opacity="0.07"'); }).join("") + rect(x + w / 2 - 2, TOP, 4, end - TOP, c[1], ' opacity="0.35"') + "</g>" : "");
+      }).join("") + (glass ? '<g pointer-events="none">' + [0.08, 0.56].map(function (p) { return path("M" + (x + w * p + 150) + " " + top + "h70L" + (x + w * p + 60) + " " + end + "h-70z", "#fff", ' opacity="0.07"'); }).join("") + rect(x + w / 2 - 2, top, 4, end - top, c[1], ' opacity="0.35"') + "</g>" : "");
   }
 
   function room() {
@@ -472,22 +512,24 @@
   function rows(items, grouped) {
     return '<div class="rm-list">' + items.map(function (i) {
       var which = [grouped ? "" : i.from, i.ver].filter(Boolean).join(", "), left = "<span><strong>" + i.name + "</strong>" + (which ? "<small>" + which + "</small>" : "") + "</span>";
-      return button("open", i.id, left + (origin(i) || i.n || i.each ? '<span class="rm-paid">' + (cost(i) ? "<b>" + cost(i) + "</b>" : "") + "<small>" + [i.n && volumes(i), i.each && (i.guess ? L("giá ước chừng", "estimate") : L("giá bìa", "cover price")), origin(i)].filter(Boolean).join(" · ") + "</small></span>" : ""), "rm-row");
+      return button("open", i.id, left + (origin(i) || i.n || listed(i) ? '<span class="rm-paid">' + (cost(i) ? "<b>" + cost(i) + "</b>" : "") + "<small>" + [i.n && volumes(i), listed(i) && (i.guess ? L("giá ước chừng", "estimate") : L("giá bìa", "cover price")), origin(i)].filter(Boolean).join(" · ") + "</small></span>" : ""), "rm-row");
     }).join("") + "</div>";
   }
   function group(title, items, grouped) { return '<section class="rm-group' + (items.length > 8 ? " long" : "") + '"><h3>' + title + " <small>" + items.length + "</small></h3>" + rows(items, grouped) + "</section>"; }
-  // Figures by title, the biggest group first; titles with one figure share the last group
+  // In alphabetical order, by name or (title) by the title it is from. series: what to sort by instead, for a book that belongs next to another one with a different name
+  function abc(items, title) { function key(i) { return i.series || (title ? i.from : i.name); } return items.slice().sort(function (a, b) { return key(a).localeCompare(key(b), I18N.locale, { numeric: true }) || a.name.localeCompare(b.name, I18N.locale, { numeric: true }); }); }
+  // Figures and posters by title, in alphabetical order; titles with only one share the last group
   function byTitle(items) {
     var titles = {}, single = [];
-    items.forEach(function (i) { (titles[i.from] = titles[i.from] || []).push(i); });
+    abc(items).forEach(function (i) { (titles[i.from] = titles[i.from] || []).push(i); });
     var groups = Object.keys(titles).filter(function (t) { if (titles[t].length > 1) return true; single.push(titles[t][0]); return false; });
-    return groups.sort(function (a, b) { return titles[b].length - titles[a].length; }).map(function (t) { return group(t, titles[t], true); }).join("") + group(L("Các bộ khác", "Other titles"), single);
+    return groups.sort(function (a, b) { return a.localeCompare(b, I18N.locale); }).map(function (t) { return group(t, titles[t], true); }).join("") + group(L("Các bộ khác", "Other titles"), single);
   }
   function on(id) { return SHELVES.find(function (s) { return s.id === id; }).items; }
-  var READ = on("books"), ART = on("artbooks").filter(function (b) { return !b.box; }), BOXES = BOOKS.filter(function (b) { return b.box; });
+  var READ = abc(on("tall").concat(on("books"))), ART = abc(on("artbooks").filter(function (b) { return !b.box; }), true), BOXES = abc(BOOKS.filter(function (b) { return b.box; }));
   function books(title, test) { return group(title, READ.filter(test)); }
-  var LISTS = [[SHELVES[0].name, READ.length, books(L("Manga và truyện tranh", "Manga and comics"), function (b) { return b.type === MANGA || b.type === COMIC; }) + books("Light novel", function (b) { return b.type === NOVELS || b.type === NOVEL; }), " side"],
-    [L("Artbook", "Art books"), ART.length, rows(ART)], [SHELVES[2].name, FIGURES.length, byTitle(FIGURES)], [L("Visual novel", "Visual novels"), BOXES.length, rows(BOXES)], [L("Tranh", "Posters"), POSTERS.length, rows(POSTERS)]];
+  var LISTS = [[L("Manga &amp; light novel", "Manga &amp; light novels"), READ.length, books(L("Manga và truyện tranh", "Manga and comics"), function (b) { return b.type === MANGA || b.type === COMIC; }) + books("Light novel", function (b) { return b.type === NOVELS || b.type === NOVEL; }), " side"],
+    [L("Artbook", "Art books"), ART.length, rows(ART)], [L("Figure", "Figures"), FIGURES.length, byTitle(FIGURES)], [L("Visual novel", "Visual novels"), BOXES.length, rows(BOXES)], [L("Tranh", "Posters"), POSTERS.length, byTitle(POSTERS)]];
 
   /* ---------- The numbers: money, shops, years and the timeline ---------- */
 
@@ -506,7 +548,7 @@
   function stats() {
     var paid = ITEMS.filter(value), dated = ITEMS.filter(monthOf);
     var figures = paid.filter(function (i) { return i.kind === "figure"; }).sort(function (a, b) { return value(b) - value(a); }), unknown = paid.filter(function (i) { return !monthOf(i); }), known = paid.filter(monthOf);
-    var shops = Object.keys(SHOPS).concat("online").map(function (s) { return [s === "online" ? L("Trên mạng, chỗ khác", "Elsewhere online") : SHOPS[s], paid.filter(function (i) { return i.shop === s; })]; }).concat(Object.keys(TRIP).map(function (t) { return [TRIP[t][0], paid.filter(function (i) { return i.buy === t; })]; }), [[L("Sách truyện, giá bìa", "Books, cover price"), paid.filter(function (i) { return i.each && !i.buy; })], [L("Chưa ghi nơi mua", "Shop not noted"), paid.filter(function (i) { return !i.each && !i.buy && !i.shop; })]]).filter(function (s) { return s[1].length; }).sort(function (a, b) { return sum(b[1]) - sum(a[1]); });
+    var shops = Object.keys(SHOPS).concat("online").map(function (s) { return [s === "online" ? L("Trên mạng, chỗ khác", "Elsewhere online") : SHOPS[s], paid.filter(function (i) { return i.shop === s; })]; }).concat(Object.keys(TRIP).map(function (t) { return [TRIP[t][0], paid.filter(function (i) { return i.buy === t; })]; }), [[L("Sách truyện, giá bìa", "Books, cover price"), paid.filter(function (i) { return listed(i) && !i.buy; })], [L("Chưa ghi nơi mua", "Shop not noted"), paid.filter(function (i) { return !listed(i) && !i.buy && !i.shop; })]]).filter(function (s) { return s[1].length; }).sort(function (a, b) { return sum(b[1]) - sum(a[1]); });
     function yearOf(i) { return +monthOf(i).slice(0, 4); }
     var years = [], all_ = known.map(yearOf);
     for (var y = Math.min.apply(null, all_); y <= Math.max.apply(null, all_); y++) years.push([y, known.filter(function (i) { return yearOf(i) === y; })]);
@@ -520,7 +562,7 @@
       return '<li class="rm-stop">' + (first ? '<strong class="rm-year">' + year + "</strong>" : "") + '<div class="rm-buys">' + list.map(function (i) { return button("open", i.id, mini(i) + "<span>" + i.name + "</span>", "rm-buy", ' title="' + i.name + '"'); }).join("") + '</div><p><b>' + month(monthOf(list[0])) + "</b>" + (trip ? " · " + TRIP[trip][0] : "") + "<small>" + [things(list.length), total(list)].filter(Boolean).join(", ") + "</small></p></li>";
     }).join("");
     return '<div class="wrap rm-stats"><h2>' + L("Sổ chi tiêu", "The ledger") + '</h2><div class="records">' +
-      "<div><span>" + L("Tổng giá trị", "Total value") + '</span><strong class="rm-total">' + dong(sum(paid)) + "</strong><small>" + L("Từ ", "From ") + things(paid.length) + L(". Manga và light novel tính theo giá bìa, yên và ringgit theo tỷ giá tháng đi", ". Manga and light novels at their cover price, yen and ringgit at the rate of the month of the trip") + "</small></div>" +
+      "<div><span>" + L("Tổng giá trị", "Total value") + '</span><strong class="rm-total">' + dong(sum(paid)) + "</strong><small>" + L("Từ ", "From ") + things(paid.length) + L(". Manga và light novel tính theo giá bìa, yên và ringgit theo tỷ giá tháng đi, đô la theo tỷ giá năm 2026", ". Manga and light novels at their cover price, yen and ringgit at the rate of the month of the trip, dollars at the rate of 2026") + "</small></div>" +
       "<div><span>" + L("Trung bình một figure", "Average figure") + "</span><strong>" + dong(Math.round(sum(figures) / figures.length / 1000) * 1000) + "</strong><small>" + L("Rẻ nhất ", "Cheapest: ") + dong(value(figures[figures.length - 1])) + "</small></div>" +
       button("open", figures[0].id, "<span>" + L("Figure đắt nhất", "Most expensive figure") + "</span><strong>" + dong(value(figures[0])) + "</strong><small>" + figures[0].name + (figures[0].ver ? ", " + figures[0].ver : "") + "</small>", "") +
       "<div><span>" + L("Cả phòng", "In the room") + "</span><strong>" + things(ITEMS.length) + "</strong><small>" + LISTS.map(function (l) { return l[1] + " " + l[0].charAt(0).toLowerCase() + l[0].slice(1); }).join(", ") + "</small></div></div>" +
@@ -529,7 +571,7 @@
       '<ol class="rm-time" tabindex="0" aria-label="' + L("Dòng thời gian mua", "Timeline") + '">' + stops + "</ol></div>";
   }
 
-  box.innerHTML = '<div class="wrap rm-head"><h1>' + L("Phòng của mình", "My room") + "</h1><p>" + L("Đồ trong phòng thật của mình, xếp lên ba chiếc kệ: manga và light novel, artbook và visual novel, figure. Bấm vào từng món để cầm lên xem.", "The things in my real room, on three shelves: manga and light novels, art books and visual novels, figures. Click anything to pick it up.") + "</p>" + button("light", "", "", "play", ' id="rm-light"') +
+  box.innerHTML = '<div class="wrap rm-head"><h1>' + L("Phòng của mình", "My room") + "</h1><p>" + L("Đồ trong phòng thật của mình, xếp lên bốn chiếc kệ: hai kệ manga và light novel, một kệ artbook và visual novel, một tủ figure. Bấm vào từng món để cầm lên xem.", "The things in my real room, on four shelves: two of manga and light novels, one of art books and visual novels, and a case of figures. Click anything to pick it up.") + "</p>" + button("light", "", "", "play", ' id="rm-light"') +
     '<div class="rm-jump">' + SHELVES.map(function (s, n) { return button("shelf", n, s.name, "chip"); }).join("") + "</div></div>" +
     '<div class="rm-stage"><div class="rm-pan">' + room() + '</div>' + button("look", -1, "‹", "rm-look", ' aria-label="' + L("Nhìn sang trái", "Look left") + '"') + button("look", 1, "›", "rm-look right", ' aria-label="' + L("Nhìn sang phải", "Look right") + '"') + '<aside class="rm-card" aria-live="polite" hidden></aside></div>' + stats() +
     '<div class="wrap rm-lists"><h2>' + L("Danh sách đồ", "Everything in the room") + '</h2><div class="tabs"><div class="tab-row">' + LISTS.map(function (l, i) { return button("tab", i, l[0] + " <small>" + l[1] + "</small>", "tab"); }).join("") + "</div></div>" + LISTS.map(function (l) { return '<div class="rm-panel' + (l[3] || "") + '">' + l[2] + "</div>"; }).join("") + "</div>";
