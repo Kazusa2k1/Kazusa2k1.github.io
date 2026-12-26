@@ -105,7 +105,7 @@
 
   /* ---------- Playing ---------- */
 
-  var at = 0, right = 0, marks = [], round;
+  var at = 0, right = 0, marks = [], drawn = [], round;
 
   function level() { return LEVELS.filter(function (l) { return right >= l[0]; }).pop(); }
 
@@ -126,7 +126,9 @@
   }
 
   function start(focus) {
-    round = shuffled(QUESTIONS.length).slice(0, ROUND).map(function (i) { return QUESTIONS[i]; });
+    // Playing again never brings back a question from the round just played
+    drawn = shuffled(QUESTIONS.length).filter(function (i) { return drawn.indexOf(i) < 0; }).slice(0, ROUND);
+    round = drawn.map(function (i) { return QUESTIONS[i]; });
     at = right = 0;
     marks = [];
     walk();
