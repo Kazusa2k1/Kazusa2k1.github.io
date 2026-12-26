@@ -60,20 +60,33 @@
 .travel .rm-step button:hover, .travel .rm-close:hover { background: #e6cba8; }
 .travel .rm-close { position: absolute; top: 8px; right: 8px; background: var(--paper); }
 
-.rm-card .rm-list { display: block; margin: 0 -12px 12px; }
-.travel .rm-card .rm-row { width: 100%; min-height: 48px; }
-.travel .rm-card .rm-row:hover { background: #f0dcc4; }
-.rm-card .rm-row small { color: #7d3a30; }
-
-.rm-lists h2 small { font: 600 18px var(--font-body); color: var(--gold); }
-.rm-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 4px 20px; }
-.travel .rm-row { display: flex; flex-direction: column; justify-content: flex-start; min-height: 58px; padding: 8px 12px; border: 0; border-radius: 6px; background: none; text-align: left; line-height: 1.4; }
+/* The lists under the room: one tab at a time, in columns */
+.travel .rm-lists { display: block; padding-top: 28px; padding-bottom: 40px; }
+.travel .rm-lists > * { margin: 0; }
+.travel .rm-lists .tabs { margin: 14px 0 22px; }
+.rm-lists .tab small { margin-left: 4px; font-size: 14px; font-weight: 400; }
+.rm-panel { columns: 340px 3; column-gap: 32px; }
+.rm-panel.side { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 0 32px; columns: auto; }
+.rm-panel[hidden] { display: none; }
+.rm-group { margin-bottom: 22px; break-inside: avoid; }
+.rm-group.long { break-inside: auto; }
+.rm-group h3 { margin: 0; padding: 0 0 6px; border-bottom: 1px solid rgb(240 195 109 / 0.45); color: var(--gold); font: 600 17px/1.4 var(--font-body); break-after: avoid; }
+.rm-group h3 small { font-size: 14px; font-weight: 400; }
+.travel .rm-row { display: flex; align-items: baseline; justify-content: space-between; gap: 14px; width: 100%; min-height: 44px; padding: 6px 8px; border: 0; border-radius: 6px; background: none; text-align: left; font-size: 16px; line-height: 1.35; break-inside: avoid; }
 .travel .rm-row:hover { background: var(--surface); }
 .rm-row strong { font-weight: 600; }
-.rm-row small { color: var(--cream); font-size: 16px; }
-.rm-row .rm-paid { color: var(--gold); }
-.rm-card .rm-row .rm-paid { color: #5b1420; font-weight: 600; }
+.rm-row b { font-weight: 600; color: var(--gold); }
+.rm-row small { display: block; color: var(--cream); font-size: 14px; }
+.rm-row .rm-paid { flex: none; max-width: 55%; text-align: right; font-variant-numeric: tabular-nums; }
 
+.rm-card .rm-list { margin: 0 -8px 12px; }
+.travel .rm-card .rm-row:hover { background: #f0dcc4; }
+.rm-card .rm-row b { color: #5b1420; }
+.rm-card .rm-row small { color: #7d3a30; }
+
+@media (max-width: 600px) {
+  .rm-lists .tab-row { display: grid; grid-template-columns: 1fr 1fr; }
+}
 @media (max-width: 860px) {
   /* The card sits at the bottom of the screen */
   .rm-room { height: min(600px, 74vh); }

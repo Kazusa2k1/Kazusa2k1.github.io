@@ -59,6 +59,8 @@
 
   function person(f, back) {
     if (f.crawl) return crawler(f, back);
+    // An acrylic standee: small, and the same picture in reverse from behind
+    if (f.flat) return at(0, 0, path("M-24 0Q-36 -40 -26 -96Q-22 -118 0 -119Q22 -118 26 -96Q36 -40 24 0z", "#e6f6fb", ' fill-opacity="0.6" stroke="#fff" stroke-width="2"') + person(Object.assign({}, f, { flat: false }), false), "scale(" + (back ? -0.62 : 0.62) + " 0.62)");
     var pose = f.pose || ["down", "down"], sleeve = f.sleeve || SKIN, leg = f.leg || SKIN, shoe = f.shoe || DARK, body = f.wear(back), behind = f.behind ? f.behind(back) : "";
     var arms = arm(back ? 1 : -1, pose[0], sleeve) + arm(back ? -1 : 1, pose[1], sleeve);
     var legs = f.sit ? both(function (s) { return line("M" + s * 5 + " -44L" + s * 14 + " -52L" + s * 16 + " -31", leg, 7.5) + oval(s * 17, -28, 6, 4, shoe); }) : both(function (s) { return line("M" + s * 5 + " -42V-6", leg, 7) + oval(s * 6, -3, 5.5, 3.6, shoe); });
@@ -112,11 +114,13 @@
       art: { hair: "#2a2230", tip: "#8a3048", pose: ["front", "front"], sleeve: "#f3f3f7", base: "#e9e6ee", wear: function (back) { return (back ? "" : path("M-12 -75H12L30 -6H-30z", "#7a2440") + dress("#f6f6fa", -14, 15) + bow(-66, "#a8324f")) + coat("#f3f3f7", -4, 34, back); }, on: function (back) { return both(function (s) { return path("M" + s * 15 + " -32L" + s * 34 + " -44L" + s * 28 + " -33L" + s * 36 + " -30L" + s * 19 + " -24z", "#4a4456"); }) + (back ? "" : path("M-16 -20Q0 -15 16 -20L15 -11Q0 -6 -15 -11z", "#f6f6fb") + times(5, function (i) { return circle(-10 + i * 5, -13.500, 1.3, "#b8bcd8"); })); } } },
     { id: "chinatsu", shop: "shopee", price: 500000, name: "Kano Chinatsu", from: "Blue Box", x: 268, y: 636, go: ["interests.html#manga/mal-manga-135545", SITE.manga], note: L("Thú bông đàn chị câu lạc bộ bóng rổ. Trên bàn thật chị nấp sau chồng sách, chỉ ló đôi mắt.", "A plush of the older girl from the basketball club. On the real table she hides behind the books, with only her eyes showing."),
       art: { hair: "#c79a5f", style: "bob", eye: "#b8903a", big: 1.5, sit: true, base: "#e6ecf5", sleeve: "#f6f6fa", shoe: "#f6f6fa", wear: function () { return top("#f6f6fa") + skirt("#4a5a7c", -40, 16) + bow(-66, "#4a7fc0"); } } },
-    { id: "holo", name: "Holo", from: "Spice and Wolf", x: 634, y: 733, go: WOLF, note: L("Sói hiền từ Yoitsu: thông thái, thích trêu người và mê táo.", "The wise wolf of Yoitsu: clever, teasing and very fond of apples."),
+    { id: "holo", shop: "m", price: 1500000, when: "2025-11", name: "Holo", from: "Spice and Wolf", x: 634, y: 733, go: WOLF, note: L("Sói hiền từ Yoitsu: thông thái, thích trêu người và mê táo.", "The wise wolf of Yoitsu: clever, teasing and very fond of apples."),
       art: { hair: "#a8683a", eye: "#c2502c", pose: ["front", "hip"], sleeve: "#3a4256", base: "#b7ada0", behind: function () { return path("M8 -44Q42 -44 38 -18Q36 -6 26 -8Q30 -24 6 -36z", "#a8683a") + path("M38 -18Q36 -6 26 -8Q29 -14 29 -18z", "#fff"); }, wear: function () { return dress("#3a4256", -14, 21) + skirt("#b04a44", -36, 16) + belt("#e6d6bd"); }, on: ears("#a8683a", "#f6e3cf") } },
-    { id: "ereshkigal", name: "Ereshkigal", from: "Fate/Grand Order", x: 692, y: 733, go: ["interests.html#fgo", SITE.fgo], note: L("Nữ thần cai quản cõi âm Lưỡng Hà, làm việc chăm chỉ và hay ngượng.", "The goddess who rules the Mesopotamian underworld, hard-working and easily embarrassed."),
+    { id: "ereshkigal", shop: "m", price: 600000, when: "2026-02", name: "Ereshkigal", from: "Fate/Grand Order", x: 689, y: 733, go: ["interests.html#fgo", SITE.fgo], note: L("Nữ thần cai quản cõi âm Lưỡng Hà, làm việc chăm chỉ và hay ngượng.", "The goddess who rules the Mesopotamian underworld, hard-working and easily embarrassed."),
       art: { hair: "#f0d98a", eye: "#c2402f", pose: ["front", "front"], leg: DARK, base: "#4a2c1a", wear: function () { return dress("#b81f3a", -34, 23) + belt("#8a1228"); }, on: function () { return at(-16, -28, path("M0 0l-7 -5v10zM0 0l7 -5v10z", "#d0212f")); } } },
-    { id: "yang-guifei", name: L("Dương Quý Phi", "Yang Guifei"), from: "Fate/Grand Order", x: 752, y: 733, go: ["interests.html#fgo", SITE.fgo], note: L("Một Foreigner trong FGO, lấy từ một trong tứ đại mỹ nhân Trung Hoa. Bím tóc của nàng dài chạm đế.", "A Foreigner in FGO, based on one of the Four Beauties of ancient China. Her braid reaches down to the stand."),
+    { id: "akiha", buy: "jp", label: "Standee", name: "Tohno Akiha", from: "Tsukihime", x: 724, y: 739, go: who("akiha-tohno"), note: L("Tấm standee nhỏ của tiểu thư nhà Tohno, đứng lọt giữa hai figure FGO.", "A small acrylic standee of the head of the Tohno family, tucked between the two FGO figures."),
+      art: { flat: true, hair: "#22202c", eye: "#4f6fb0", pose: ["cheek", "down"], sleeve: "#f6f6fa", shoe: "#22202c", base: "#cfe6ee", wear: function () { return top("#f6f6fa") + skirt("#2a2630", -10, 17) + bow(-68, "#22202c"); } } },
+    { id: "yang-guifei", shop: "m", price: 550000, when: "2026-03", name: L("Dương Quý Phi", "Yang Guifei"), from: "Fate/Grand Order", x: 757, y: 733, go: ["interests.html#fgo", SITE.fgo], note: L("Một Foreigner trong FGO, lấy từ một trong tứ đại mỹ nhân Trung Hoa. Bím tóc của nàng dài chạm đế.", "A Foreigner in FGO, based on one of the Four Beauties of ancient China. Her braid reaches down to the stand."),
       art: { hair: "#4b3a7c", style: "braid", eye: "#7a5fc0", pose: ["hip", "out"], base: "#1f3fa0", wear: function (back) { return top("#eef3fb") + skirt("#2b4f86", -30, 22) + (back ? "" : path("M-8 -75H-4V-52H-8zM4 -75H8V-52H4z", "#2b4f86")) + circle(-7, -40, 2.5, "#6fc0f0") + circle(8, -38, 2.5, "#6fc0f0"); } } },
     { id: "mahiru-bear", ver: L("tóc trắng, gấu bông", "pale hair, teddy bear"), shop: "shopee", price: 600000, name: "Shiina Mahiru", from: ANGEL, x: 490, y: 636, note: L("Ngồi nghỉ trên gối, bên cạnh là một bé gấu bông.", "Taking a rest on a pillow, with a teddy bear beside her."),
       art: { hair: "#e6dcbc", style: "twin", eye: "#c79a4a", sit: true, pose: ["front", "front"], leg: "#2b3f6e", shoe: "#2b3f6e", base: "#f3f3f7", wear: function () { return dress("#2b3f6e", -38, 20) + bow(-66, "#9fc4ee"); }, behind: function () { return rect(-28, -66, 56, 38, "#fff", ' rx="9"'); }, hold: function () { return at(33, -36, circle(0, 0, 8, "#c58a55") + circle(0, -12, 6.500, "#c58a55") + circle(-5, -17, 2.6, "#a86f3f") + circle(5, -17, 2.6, "#a86f3f") + circle(-2, -13, 1, DARK) + circle(2, -13, 1, DARK) + path("M0 -5l-5 -3v6zM0 -5l5 -3v6z", "#4a78c4")); } } },
@@ -142,9 +146,13 @@
       art: { hair: "#5a3f7a", eye: "#6a5fc0", sit: true, pose: ["cheek", "front"], sleeve: "#c25a9c", leg: "#2a2430", shoe: "#1d1720", base: "#5b5f68", wear: function () { return top("#c25a9c") + skirt("#3f4a78", -40, 17); }, hold: function (back) { return back ? "" : line("M-17 -78L-30 -86", "#d9dde6", 2.5); } } },
     { id: "sumi", shop: "shopee", price: 500000, when: "2026-06", name: "Sakurasawa Sumi", from: "Rent-a-Girlfriend", x: 254, y: 980, go: who("sumi-sakurasawa"), note: L("Cô bạn gái cho thuê rất nhút nhát, xách chiếc túi xanh lá.", "The very shy rental girlfriend, carrying a green bag."),
       art: { hair: "#e8806f", style: "bob", eye: "#4f9c7c", pose: ["front", "down"], sleeve: "#f4f1ec", leg: "#f4f1ec", shoe: "#6b3f2a", wear: function () { return top("#f4f1ec") + skirt("#8f2438", -32, 18); }, hold: function () { return line("M-4 -53q-6 6 -7 14M-4 -53q6 6 5 14", "#3f8a3f", 2) + rect(-13, -40, 16, 14, "#5fb84f", ' rx="2"'); } } },
-    { id: "kato", shop: "shopee", price: 500000, when: "2023-05", name: "Kato Megumi", from: "Saekano", x: 238, y: 872, note: L("Cô bạn cùng lớp ít ai để ý, được chọn làm hình mẫu cho nữ chính của một visual novel. Bản này mặc kimono trắng.", "The classmate nobody notices, picked as the model for the heroine of a visual novel. This one wears a white kimono."),
-      art: { hair: "#33262a", style: "bob", eye: "#8a5a4a", pose: ["down", "out"], sleeve: "#f1eee8", base: "#8c2a2a", wear: function (back) { return path("M-11 -75H11L13 -52L22 -4H-22L-13 -52z", "#f6f3ec") + (back ? rect(-10, -62, 20, 14, "#2f4a86", ' rx="2"') : line("M-6 -75L2 -58M6 -75L-3 -58", "#c9c2b4", 2)) + rect(-13, -58, 26, 9, "#2f4a86") + path("M-28 -62h14v18h-10zM28 -68h-14v20h10z", "#f1eee8"); } } },
-    { id: "yukino", shop: "shopee", price: 400000, when: "2023-02", name: "Yukinoshita Yukino", from: "My Teen Romantic Comedy SNAFU", x: 336, y: 878, go: ["interests.html#light-novels/mal-manga-40171", SITE.ln], note: L("Chủ tịch câu lạc bộ Tình nguyện, trong bộ đồ thủy thủ. Cô cũng ở trên bìa artbook Oregairu.", "The president of the Service Club, in a sailor uniform. She is on the cover of the Oregairu art book too."),
+    { id: "shiki", shop: "shopee", price: 400000, when: "2022-07", name: "Ryougi Shiki", from: "Kara no Kyoukai", x: 222, y: 872, go: ["interests.html#anime/mal-5205", SITE.anime], note: L("Đôi mắt của cô nhìn thấy đường chết của mọi vật. Bản này mặc kimono trắng.", "Her eyes see the lines of death in all things. This one wears a white kimono."),
+      art: { hair: "#1d1a22", style: "bob", eye: "#5f8fe0", pose: ["down", "out"], sleeve: "#f1eee8", base: "#8c2a2a", wear: function (back) { return path("M-11 -75H11L13 -52L22 -4H-22L-13 -52z", "#f6f3ec") + (back ? rect(-10, -62, 20, 14, "#2f4a86", ' rx="2"') : line("M-6 -75L2 -58M6 -75L-3 -58", "#c9c2b4", 2)) + rect(-13, -58, 26, 9, "#2f4a86") + path("M-28 -62h14v18h-10zM28 -68h-14v20h10z", "#f1eee8"); } } },
+    { id: "kato", shop: "shopee", price: 500000, when: "2023-05", name: "Kato Megumi", from: "Saekano", x: 280, y: 868, note: L("Cô bạn cùng lớp ít ai để ý, được chọn làm hình mẫu cho nữ chính của một visual novel.", "The classmate nobody notices, picked as the model for the heroine of a visual novel."),
+      art: { hair: "#4a332c", style: "bob", eye: "#8a5a4a", pose: ["down", "front"], sleeve: "#f0b8c4", shoe: "#fff", base: "#f3e3e8", wear: function (back) { return dress("#fffdf8", -26, 22) + coat("#f0b8c4", -44, 15, back) + (back ? "" : bow(-68, "#33262a")); } } },
+    { id: "yukino-2", ver: L("áo trắng đen", "black and white"), name: "Yukinoshita Yukino", from: "My Teen Romantic Comedy SNAFU", x: 940, y: 908, go: ["interests.html#light-novels/mal-manga-40171", SITE.ln], note: L("Bản Yukino thứ hai, nấp sau lưng Kurumi.", "The second Yukino, half hidden behind Kurumi."),
+      art: { hair: "#1d1d28", eye: "#5f7fb0", pose: ["cheek", "down"], base: "#d9dde6", wear: function (back) { return top("#fbfaf6") + skirt("#22222a", -30, 20) + (back ? "" : line("M-7 -74L0 -56L7 -74", "#22222a", 2.5)) + belt("#22222a"); } } },
+    { id: "yukino", ver: L("đồ thủy thủ", "sailor uniform"), shop: "shopee", price: 400000, when: "2023-02", name: "Yukinoshita Yukino", from: "My Teen Romantic Comedy SNAFU", x: 336, y: 878, go: ["interests.html#light-novels/mal-manga-40171", SITE.ln], note: L("Chủ tịch câu lạc bộ Tình nguyện, trong bộ đồ thủy thủ. Cô cũng ở trên bìa artbook Oregairu.", "The president of the Service Club, in a sailor uniform. She is on the cover of the Oregairu art book too."),
       art: { hair: "#22222e", eye: "#5f7fb0", pose: ["down", "front"], sleeve: "#2b3566", leg: "#1d1a22", base: "#f3dfe6", wear: function (back) { return dress("#2b3566", -34, 20) + path("M-20 -37H20L20.500 -33H-20.500z", "#fff") + (back ? path("M-11 -75H11V-60H-11z", "#3a477f") + line("M-11 -61H11", "#fff", 1.5) : path("M-10 -75L0 -61L10 -75z", "#3a477f") + bow(-60, "#d0304f")); } } },
     { id: "frieren-maid", shop: "shopee", price: 600000, when: "2025-11", name: "Frieren", from: "Frieren: Beyond Journey’s End", x: 512, y: 906, go: ["interests.html#manga/mal-manga-126287", SITE.manga], note: L("Pháp sư elf sống hơn nghìn năm, lần này mặc đồ hầu gái. Sách tô màu của cô để ngay phía sau.", "The elf mage who has lived for over a thousand years, dressed as a maid. Her coloring book is right behind her."),
       art: { hair: "#e3e3ee", style: "twin", eye: "#4f9c8c", pose: ["down", "down"], sleeve: "#22222a", base: "#3a2c2a", wear: function (back) { return dress("#22222a", -12, 30) + path("M-29 -14Q0 -4 29 -14L30 -9Q0 1 -30 -9z", "#fff") + (back ? bow(-54, "#fff") : path("M-7 -72H7L9 -53L18 -20Q0 -14 -18 -20L-9 -53z", "#fff")); }, on: function (back) { return both(function (s) { return path("M" + s * 17 + " -20L" + s * 31 + " -26L" + s * 18 + " -12z", SKIN); }) + (back ? "" : path("M-15 -34Q0 -44 15 -34L14 -30Q0 -39 -14 -30z", "#fff")); } } },
@@ -171,8 +179,8 @@
       art: { hair: "#c3c8e6", eye: "#c23a4a", sleeve: "#eef3fa", wear: function () { return top("#eef3fa") + path("M-10 -75H10L4 -60H-4z", "#2a3060") + skirt("#2f4aa8", -20, 20); }, on: function () { return at(13, -34, path("M-2 2L2 -20L7 0z", "#4fb0e6") + path("M3 2L13 -14L11 3z", "#8fd3f0") + rect(-4, -1, 14, 5, "#2a3060")); } } },
     { id: "itsumi", name: "Seno Itsumi", from: "Ninki Seiyuu no Tsukurikata", x: 1666, y: 40, w: 104, h: 160, back: ["#a8d3ea", "#e6f0f5"], note: L("Nữ chính của một visual novel về nghề diễn viên lồng tiếng.", "The heroine of a visual novel about voice actors."),
       art: { hair: "#2f2a36", eye: "#8a5a3f", sleeve: "#f6f8fb", pose: ["down", "front"], wear: function () { return top("#f6f8fb") + skirt("#4a5f94", -10, 22) + times(4, function (i) { return line("M" + (-6 + i * 4) + " -50L" + (-14 + i * 9) + " -12", "#3a4c7c", 1); }); } } },
-    { id: "tohka", name: "Shishigaya Tohka", from: "Grisaia: Phantom Trigger", x: 1480, y: 128, w: 134, h: 176, back: ["#070a1c", "#1f2f6b"], tower: true, note: L("Tay súng bắn tỉa của SORD và một đồng đội tóc trắng, trước ngọn tháp sáng đèn trong đêm.", "SORD’s sniper and a white-haired teammate, in front of a tower lit up at night."),
-      art: [{ low: 15, hair: "#5a3f94", eye: "#4f9cb0", sleeve: "#eef0f8", wear: function () { return top("#2b3f94") + skirt("#e6eaf5", -26, 20); } }, { low: 15, hair: "#dfe6f3", style: "short", eye: "#e0b52f", sleeve: "#eef0f8", wear: function () { return top("#eef0f8") + skirt("#2b3f94", -26, 18); } }] },
+    { id: "tohka", name: "Shishigaya Tohka", from: "Grisaia: Phantom Trigger", x: 1480, y: 128, w: 134, h: 176, back: ["#070a1c", "#1f2f6b"], tower: true, note: L("Tay súng bắn tỉa của SORD, trước ngọn tháp sáng đèn trong đêm.", "SORD’s sniper, in front of a tower lit up at night."),
+      art: [{ low: 15, hair: "#5a3f94", eye: "#4f9cb0", sleeve: "#eef0f8", wear: function () { return top("#2b3f94") + skirt("#e6eaf5", -26, 20); } }, null] },
     { id: "holo-field", name: "Holo", from: "Spice and Wolf", x: 1640, y: 262, w: 156, h: 108, go: WOLF, back: ["#c9dbe0", "#f0c93f"], note: L("Holo cười giữa cánh đồng lúa mì. Bản figure của nàng ở ngăn giữa kệ gỗ.", "Holo laughing in the wheat fields. Her figure is in the middle of the wooden shelf."), art: null },
     { id: "raiden", name: "Raiden Shogun", from: "Genshin Impact", x: 312, y: 326, w: 106, h: 156, go: GI, back: ["#8fb8dc", "#d9b8e0"], note: L("Lôi Thần của Inazuma, mặc kimono và cài mặt nạ cáo.", "The Electro Archon of Inazuma, in a kimono with a fox mask."),
       art: { hair: "#5a4490", tip: "#8f6fd0", eye: "#8a5fd0", sleeve: "#c9b8ea", pose: ["front", "down"], wear: function () { return dress("#c9b8ea", -4, 24) + belt("#a82f5a"); }, on: function () { return at(15, -34, path("M-8 4L-8 -9L-3 -4H3L8 -9V4Q0 12 -8 4z", "#fff") + line("M-4 1h2M2 1h2", "#c8233f", 1.6)); } } },
@@ -186,7 +194,7 @@
       art: { hair: "#2e2440", tip: "#a8324f", sleeve: "#3a3458", pose: ["cheek", "down"], wear: function () { return dress("#3a3458", -4, 24) + path("M-9 -75H9L6 -56H-6z", "#a8324f") + belt("#e6e2f2"); }, on: function (back) { return both(function (s) { return path("M" + s * 17 + " -26Q" + s * 36 + " -44 " + s * 33 + " -16Q" + s * 24 + " -14 " + s * 18 + " -20z", "#f3f3fa"); }) + (back ? "" : path("M-16 -21Q0 -16 16 -21V-12Q8 -8 0 -12Q-8 -8 -16 -12z", "#f3f3fa") + times(5, function (i) { return circle(-10 + i * 5, -15, 1.2, "#8f9cc8"); })); } } }
   ];
 
-  // Books and boxes: cover colour, short title on the cover, and a figure's art for the picture (or a list of them, side by side).
+  // Books and boxes: cover colour, short title on the cover, and a figure's art for the picture (or a list of them, side by side; null leaves a space).
   // n: a whole series, lying in a stack, or standing in a row if it has sw, the width of one spine. box: a visual novel in its box.
   function art(id) { return FIGURES.concat(POSTERS).find(function (f) { return f.id === id; }).art; }
   function girl(hair, clothes, more) { return Object.assign({ hair: hair, wear: function () { return top(clothes) + skirt(clothes, -28, 20) + bow(-69, "#fff"); }, sleeve: clothes }, more); }
@@ -258,10 +266,10 @@
     var place = i.buy ? TRIP[i.buy][2] : i.shop === "online" ? L("Mua trên mạng", "Bought online") : L("Mua ở ", "Bought from ") + SHOPS[i.shop];
     return place + (i.when ? L(", ", " in ") + month(i.when, true) : "") + (cost(i) ? L(", giá ", " for ") + cost(i) : "") + ".";
   }
-  // The same in short, for the lists: shop · price · month
-  function receipt(i) {
+  // The same in short, for the lists: shop · month, next to the price
+  function origin(i) {
     var when = i.when || (i.buy && TRIP[i.buy][1]), place = i.gift || (i.buy ? TRIP[i.buy][0] : i.shop === "online" ? L("Trên mạng", "Online") : SHOPS[i.shop]);
-    return [place, cost(i), when && month(when)].filter(Boolean).join(" · ");
+    return [place, when && month(when)].filter(Boolean).join(" · ");
   }
   var KINDS = { figure: "Figure", poster: L("Tranh", "Poster") };
 
@@ -270,12 +278,12 @@
   // Someone's portrait inside a frame w × h
   function portrait(f, w, h, tall) {
     var id = "rm-clip" + ++clips, cast = [].concat(f), step = w / cast.length, size = tall ? h / 128 : Math.min(w / 52, h / (cast.length > 1 ? 62 : 56), cast.length > 1 ? step / 34 : 9);
-    return '<clipPath id="' + id + '"><rect width="' + w + '" height="' + h + '"/></clipPath><g clip-path="url(#' + id + ')">' + cast.map(function (one, i) { return at(step * (i + 0.5), tall ? h - 2 : h * 0.46 + (92 + (one.low || 0)) * size, person(one, false), "scale(" + size.toFixed(3) + ")"); }).join("") + "</g>";
+    return '<clipPath id="' + id + '"><rect width="' + w + '" height="' + h + '"/></clipPath><g clip-path="url(#' + id + ')">' + cast.map(function (one, i) { return !one ? "" : at(step * (i + 0.5), tall ? h - 2 : h * 0.46 + (92 + (one.low || 0)) * size, person(one, false), "scale(" + size.toFixed(3) + ")"); }).join("") + "</g>";
   }
   function poster(p) {
     var id = "rm-sky" + ++clips;
     return '<linearGradient id="' + id + '" x2="0" y2="1"><stop stop-color="' + p.back[0] + '"/><stop offset="1" stop-color="' + p.back[1] + '"/></linearGradient>' + rect(-5, -5, p.w + 10, p.h + 10, "#fbfaf6") + rect(0, 0, p.w, p.h, "url(#" + id + ")") +
-      (p.tower ? path("M60 176L64 62H72L76 176z", "#e6e2d0") + rect(56, 50, 24, 12, "#c9c2a8", ' rx="4"') + rect(61, 34, 14, 16, "#f3ecd0") + line("M68 34V12", "#e6e2d0", 3) : "") + portrait(p.art, p.w, p.h, p.h / p.w > 1.8) + (p.snow ? times(16, function (i) { return circle(8 + i * 37 % (p.w - 12), 8 + i * 53 % (p.h - 12), 1.8, "#fff"); }) : "") + rect(p.w / 2 - 12, -10, 24, 9, "#f0e6b8", ' opacity="0.85"');
+      (p.tower ? at(37, 0, path("M60 176L64 62H72L76 176z", "#e6e2d0") + rect(56, 50, 24, 12, "#c9c2a8", ' rx="4"') + rect(61, 34, 14, 16, "#f3ecd0") + line("M68 34V12", "#e6e2d0", 3)) : "") + portrait(p.art, p.w, p.h, p.h / p.w > 1.8) + (p.snow ? times(16, function (i) { return circle(8 + i * 37 % (p.w - 12), 8 + i * 53 % (p.h - 12), 1.8, "#fff"); }) : "") + rect(p.w / 2 - 12, -10, 24, 9, "#f0e6b8", ' opacity="0.85"');
   }
   // How many letters wide a text is; Japanese and Chinese letters are wider
   function wide(t) { return Array.from(t.replace("&amp;", "&")).reduce(function (sum, c) { return sum + (/[\u2e80-\uffef⑧]/.test(c) ? 1.04 : 0.64); }, 0); }
@@ -301,7 +309,7 @@
 
   function thing(item) {
     var inside, x = item.x, y = item.y, tag;
-    if (item.kind === "figure") { inside = stand(item.art) + '<g class="rm-turn">' + person(item.art, false) + "</g>"; tag = -128 - (item.art.big ? 14 : 0) + (item.art.sit ? 26 : 0); }
+    if (item.kind === "figure") { inside = stand(item.art) + '<g class="rm-turn">' + person(item.art, false) + "</g>"; tag = -128 - (item.art.big ? 14 : 0) + (item.art.sit ? 26 : 0) + (item.art.flat ? 46 : 0); }
     else if (item.kind === "poster") { inside = '<g class="rm-paper">' + poster(item) + "</g>"; tag = -16; }
     else if (item.sw) { inside = '<g class="rm-paper">' + row(item) + "</g>"; tag = -item.h - 10; }
     else if (item.n) { inside = '<g class="rm-paper">' + stack(item) + "</g>"; tag = -item.n * 12 - 8; }
@@ -341,28 +349,49 @@
     function board(x, y, w) { return rect(x, y, w, 10, "#4a2a22") + rect(x, y + 10, w, 4, "#33190f"); }
     var bookshelf = rect(1970, 60, 14, 866, "#4a2a22") + [190, 330, 480, 690].map(function (y) { return board(1814, y, 160) + rect(1814, y - 44, 9, 46, "#5b362c"); }).join("") + [280, 450, 620, 790].map(function (y) { return board(1980, y, 164) + rect(2135, y - 44, 9, 46, "#5b362c"); }).join("") + board(1814, 910, 330) + rect(1814, 720, 9, 200, "#4a2a22") + rect(2135, 804, 9, 116, "#4a2a22") + rect(1826, 920, 306, 12, "#33190f");
     return '<svg class="rm-room" viewBox="' + [LEFT, 0, WIDTH, 1000].join(" ") + '" role="group" aria-label="' + L("Phòng của Minh", "Minh’s room") + '"><defs><linearGradient id="rm-sky" x2="0" y2="1"><stop class="rm-sky-a"/><stop class="rm-sky-b" offset="1"/></linearGradient><radialGradient id="rm-torch" gradientUnits="userSpaceOnUse" cx="800" cy="560" r="330"><stop offset="0.25" stop-color="#ffdf9a" stop-opacity="0.1"/><stop offset="1" stop-color="#05040f" stop-opacity="0.86"/></radialGradient></defs>' +
-      wall + wardrobe + door + photos + window_ + bracket + put(["othinus", "furina", "raiden", "saki", "meltryllis", "vodyanitsa", "columbina", "skirk", "itsumi", "tohka", "holo-field", "mio", "takina"]) + shelf + put(["stepsister", "fate-stay-night", "fate-zero", "spice-and-wolf", "holo", "ereshkigal", "yang-guifei", "ai-pink", "kana-apron", "kana-beret", "kana-idol", "columbina-fig", "ai-red", "kana-white", "kana-cat", "elaina", "elaina-sit", "elaina-white"]) +
+      wall + wardrobe + door + photos + window_ + bracket + put(["othinus", "furina", "raiden", "saki", "meltryllis", "vodyanitsa", "columbina", "skirk", "itsumi", "tohka", "holo-field", "mio", "takina"]) + shelf + put(["stepsister", "fate-stay-night", "fate-zero", "spice-and-wolf", "holo", "ereshkigal", "yang-guifei", "akiha", "ai-pink", "kana-apron", "kana-beret", "kana-idol", "columbina-fig", "ai-red", "kana-white", "kana-cat", "elaina", "elaina-sit", "elaina-white"]) +
       bookshelf + put(["utsuro", "azur-lane", "code-geass", "bungo", "aobuta", "sukasuka", "date-a-live", "grimgar", "relife", "haibara", "spy-family", "conan", "arifureta"]) + fan + suitcase + put(["bloom-2", "bloom-5", "adachi", "rent-12", "gimai-16", "gimai-17"]) +
-      put(["koichoco", "meteor", "akatsuki", "grisaia-rakuen", "mahoyo", "aokana", "phantom-trigger", "juliet", "ikusa", "kato", "frieren"]) + table + put(["yukino", "frieren-maid", "chinatsu", "fortune-arterial", "mahiru-tee", "mahiru-bear", "honkai", "oregairu", "alchemy-stars"]) + desk +
-      put(["seele", "keqing", "miyabi", "shenhe", "ganyu", "hu-tao", "makima", "riddle-joker", "alya-book", "lycoris", "link-click", "unordinary"]) + plane + put(["senjougahara", "sumi", "kurumi-book", "alya", "takina-beach", "chisato", "kurumi-black", "kurumi-red"]) +
+      put(["koichoco", "meteor", "akatsuki", "grisaia-rakuen", "mahoyo", "aokana", "phantom-trigger", "juliet", "ikusa", "kato", "shiki", "frieren"]) + table + put(["yukino", "frieren-maid", "chinatsu", "fortune-arterial", "mahiru-tee", "mahiru-bear", "honkai", "oregairu", "alchemy-stars"]) + desk +
+      put(["seele", "keqing", "miyabi", "shenhe", "ganyu", "hu-tao", "makima", "riddle-joker", "alya-book", "lycoris", "link-click", "unordinary"]) + plane + put(["senjougahara", "sumi", "yukino-2", "kurumi-book", "alya", "takina-beach", "chisato", "kurumi-black", "kurumi-red"]) +
       '<rect class="rm-dark" x="' + LEFT + '" width="' + WIDTH + '" height="1000" fill="url(#rm-torch)"/></svg>';
   }
 
   /* ---------- Page ---------- */
 
   function button(action, value, words, cls, more) { return '<button type="button" data-rm="' + action + '" data-value="' + value + '" class="' + cls + '"' + (more || "") + ">" + words + "</button>"; }
-  function rows(items) { return '<div class="rm-list">' + items.map(function (i) { return button("open", i.id, "<strong>" + i.name + "</strong><small>" + i.from + (i.ver ? ", " + i.ver : "") + "</small>" + (receipt(i) ? '<small class="rm-paid">' + receipt(i) + "</small>" : ""), "rm-row"); }).join("") + "</div>"; }
-  function list(title, items) { return "<section><h2>" + title + " <small>" + items.length + "</small></h2>" + rows(items) + "</section>"; }
+  // One line per thing: its name and which one it is on the left, the price and where it was bought on the right
+  function rows(items, grouped) {
+    return '<div class="rm-list">' + items.map(function (i) {
+      var which = [grouped ? "" : i.from, i.ver].filter(Boolean).join(", "), left = "<span><strong>" + i.name + "</strong>" + (which ? "<small>" + which + "</small>" : "") + "</span>";
+      return button("open", i.id, left + (origin(i) ? '<span class="rm-paid">' + (cost(i) ? "<b>" + cost(i) + "</b>" : "") + "<small>" + origin(i) + "</small></span>" : ""), "rm-row");
+    }).join("") + "</div>";
+  }
+  function group(title, items, grouped) { return '<section class="rm-group' + (items.length > 8 ? " long" : "") + '"><h3>' + title + " <small>" + items.length + "</small></h3>" + rows(items, grouped) + "</section>"; }
+  // Figures by title, the biggest group first; titles with one figure share the last group
+  function byTitle(items) {
+    var titles = {}, single = [];
+    items.forEach(function (i) { (titles[i.from] = titles[i.from] || []).push(i); });
+    var groups = Object.keys(titles).filter(function (t) { if (titles[t].length > 1) return true; single.push(titles[t][0]); return false; });
+    return groups.sort(function (a, b) { return titles[b].length - titles[a].length; }).map(function (t) { return group(t, titles[t], true); }).join("") + group(L("Các bộ khác", "Other titles"), single);
+  }
+  function books(title, test) { return group(title, BOOKS.filter(function (b) { return !b.box && test(b.type); })); }
+  function single(type) { return type === COMIC || type === NOVEL; }
+  var LISTS = [["Figure", FIGURES.length, byTitle(FIGURES)], [L("Tranh", "Posters"), POSTERS.length, rows(POSTERS)], ["Visual novel", BOOKS.filter(function (b) { return b.box; }).length, rows(BOOKS.filter(function (b) { return b.box; }))],
+    [L("Sách truyện", "Books"), BOOKS.filter(function (b) { return !b.box; }).length, books(L("Trọn bộ và nhiều tập", "Series"), function (t) { return t === SERIES; }) + books(L("Artbook và sách ảnh", "Art books"), function (t) { return t !== SERIES && !single(t); }) + books(L("Tập lẻ", "Single volumes"), single), " side"]];
 
   box.innerHTML = '<div class="wrap rm-head"><h1>' + L("Phòng của mình", "My room") + "</h1><p>" + L("Vẽ lại từ căn phòng thật, với figure, tranh và truyện mình sưu tầm. Nhìn sang trái, sang phải và bấm vào từng món để cầm lên xem.", "Drawn from my real room, with the figures, posters and books I collect. Look left and right, and click anything to pick it up.") + "</p>" + button("light", "", "", "play", ' id="rm-light"') + "</div>" +
     '<div class="rm-stage"><div class="rm-pan">' + room() + '</div>' + button("look", -1, "‹", "rm-look", ' aria-label="' + L("Nhìn sang trái", "Look left") + '"') + button("look", 1, "›", "rm-look right", ' aria-label="' + L("Nhìn sang phải", "Look right") + '"') + '<aside class="rm-card" aria-live="polite" hidden></aside></div>' +
-    '<div class="wrap view rm-lists">' + list("Figure", FIGURES) + list(L("Tranh trên tường", "Posters"), POSTERS) + list(L("Visual novel bản hộp", "Boxed visual novels"), BOOKS.filter(function (b) { return b.box; })) + list(L("Truyện và artbook", "Books and art books"), BOOKS.filter(function (b) { return !b.box; })) + "</div>";
+    '<div class="wrap rm-lists"><h2>' + L("Danh sách đồ", "Everything in the room") + '</h2><div class="tabs"><div class="tab-row">' + LISTS.map(function (l, i) { return button("tab", i, l[0] + " <small>" + l[1] + "</small>", "tab"); }).join("") + "</div></div>" + LISTS.map(function (l) { return '<div class="rm-panel' + (l[3] || "") + '">' + l[2] + "</div>"; }).join("") + "</div>";
 
   var svg = $(".rm-room"), pan = $(".rm-pan"), card = $(".rm-card"), open = null, from = null, angle = 0, spin = 0;
 
   function light(dark) {
     svg.classList.toggle("dark", dark);
     $("#rm-light").textContent = dark ? L("Bật đèn", "Lights on") : L("Tắt đèn, soi đèn pin", "Lights off, torch on");
+  }
+  function tab(n) {
+    all(".rm-lists .tab").forEach(function (b, i) { b.classList.toggle("active", i === n); b.setAttribute("aria-pressed", i === n); });
+    all(".rm-panel").forEach(function (p, i) { p.hidden = i !== n; });
   }
   function torch(e) {
     if (!svg.classList.contains("dark")) return;
@@ -409,7 +438,7 @@
     var x = item.x + (item.kind === "poster" ? item.w / 2 : 0), y = item.y + (item.kind === "poster" ? item.h / 2 : -55), how = still ? "auto" : "smooth";
     var to = Math.max(0, Math.min(across(x) - pan.clientWidth / 2, pan.scrollWidth - pan.clientWidth)), memory = [item.story, bought(item)].filter(Boolean).join(" ");
     open = id;
-    put_('<div class="rm-pic">' + picture(item) + '</div><div class="rm-words"><h2>' + item.name + '</h2><p class="rm-from">' + (KINDS[item.kind] || item.type.charAt(0).toUpperCase() + item.type.slice(1)) + " · " + item.from + (item.year ? " · " + item.year : "") + "</p><p>" + item.note + "</p>" + (memory ? '<p class="rm-story">' + memory + "</p>" : "") +
+    put_('<div class="rm-pic">' + picture(item) + '</div><div class="rm-words"><h2>' + item.name + '</h2><p class="rm-from">' + (item.label || KINDS[item.kind] || item.type.charAt(0).toUpperCase() + item.type.slice(1)) + " · " + item.from + (item.year ? " · " + item.year : "") + "</p><p>" + item.note + "</p>" + (memory ? '<p class="rm-story">' + memory + "</p>" : "") +
       (item.go ? '<p><a href="' + item.go[0] + '">' + L("Xem ", "See ") + item.go[1] + "</a></p>" : "") + '<div class="rm-step">' + button("step", -1, "‹", "", ' aria-label="' + L("Món trước", "Previous item") + '"') + "<span>" + (i + 1) + "/" + ITEMS.length + "</span>" + button("step", 1, "›", "", ' aria-label="' + L("Món tiếp theo", "Next item") + '"') + "</div></div>", x, to);
     el.classList.add("on");
     aim(x, y);
@@ -428,11 +457,12 @@
 
   function act(b) {
     var action = b.dataset.rm, value = b.dataset.value;
-    if (["step", "close", "look"].indexOf(action) < 0) from = b;
+    if (["step", "close", "look", "tab"].indexOf(action) < 0) from = b;
     if (action === "open") { show(value); if (b.closest(".rm-lists") && !phone.matches) $(".rm-stage").scrollIntoView({ behavior: still ? "auto" : "smooth", block: "start" }); }
     else if (action === "step") { var i = ITEMS.findIndex(function (x) { return x.id === open; }); show(ITEMS[(i + +value + ITEMS.length) % ITEMS.length].id); card.querySelector('[data-rm="step"][data-value="' + value + '"]').focus({ preventScroll: true }); }
     else if (action === "close") close();
     else if (action === "light") light(!svg.classList.contains("dark"));
+    else if (action === "tab") tab(+value);
     else if (action === "fan") b.classList.toggle("on");
     else if (action === "wall") say(L("Ảnh trên tường", "Photos on the wall"), L("Phần lớn là ảnh hồi ở trường Orme, Arizona. Mặt mọi người được vẽ lược đi.", "Most of them are from my time at Orme, in Arizona. The faces are left out on purpose."), ["education.html", L("Xem chuyện đi học", "See my school years")], 500);
     else if (action === "plane") say(L("Máy bay mô hình", "Model airplane"), L("Đậu dưới chân bàn, chờ chuyến tiếp theo.", "Parked under the table until the next trip."), ["destinations.html", L("Xem các chuyến bay của mình", "See my flights")], 400);
@@ -464,6 +494,7 @@
   window.addEventListener("resize", ends);
 
   light(false);
+  tab(0);
   pan.scrollLeft = across(800) - pan.clientWidth / 2;
   ends();
 })();
