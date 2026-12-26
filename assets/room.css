@@ -3,6 +3,7 @@
 .rm-head { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 32px; padding-top: 20px; padding-bottom: 16px; }
 .rm-head h1 { font-size: clamp(38px, 4.6vw, 56px); }
 .rm-head p { flex: 1 1 340px; margin: 0; color: var(--cream); line-height: 1.5; }
+.rm-jump { display: flex; flex: 1 0 100%; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
 
 /* As tall as the window allows. The room is wider than the screen: it slides sideways, with the arrows, a finger or the scrollbar */
 .rm-stage { position: relative; scroll-margin-top: 60px; }
@@ -20,7 +21,7 @@
 .rm-tag { visibility: hidden; pointer-events: none; }
 .rm-thing:hover .rm-tag, .rm-thing:focus-visible .rm-tag, .rm-thing.on .rm-tag { visibility: visible; }
 
-.rm-fan { transform-origin: 1512px 440px; }
+.rm-fan { transform-origin: 0 0; }
 .on .rm-fan { animation: rm-fan 0.5s linear infinite; }
 @keyframes rm-fan { to { transform: rotate(360deg); } }
 
@@ -60,6 +61,33 @@
 .travel .rm-step button:hover, .travel .rm-close:hover { background: #e6cba8; }
 .travel .rm-close { position: absolute; top: 8px; right: 8px; background: var(--paper); }
 
+/* The numbers: tiles, two bar charts and the timeline */
+.rm-stats { padding-top: 36px; }
+.rm-stats .records { grid-template-columns: 1.4fr repeat(3, minmax(0, 1fr)); gap: 16px; }
+.rm-stats .rm-total { color: var(--gold); font-size: clamp(32px, 3.4vw, 44px); line-height: 1.15; }
+.rm-charts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 48px; margin-top: 32px; }
+.rm-stats h3 { margin: 0 0 10px; color: var(--gold); font: 600 18px/1.4 var(--font-body); }
+.rm-bars ul { margin: 0; padding: 0; list-style: none; }
+.rm-bars li { display: grid; grid-template-columns: minmax(0, 11.5em) minmax(0, 1fr) 7.5em; align-items: center; gap: 12px; min-height: 38px; font-size: 16px; line-height: 1.3; }
+.rm-bars small { color: var(--cream); font-size: 14px; white-space: nowrap; }
+.rm-bars i { height: 14px; border-left: 1px solid var(--line); }
+.rm-bars i::before { display: block; width: var(--size); height: 100%; border-radius: 0 4px 4px 0; background: var(--gold); content: ""; }
+.rm-bars b { font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }
+.rm-stats .rm-when { margin-top: 36px; }
+.rm-stats .quiet { margin-bottom: 8px; }
+/* Each month stands on one long line; the strip slides sideways */
+.rm-time { display: flex; margin: 0; padding: 0 0 12px; overflow-x: auto; list-style: none; scrollbar-color: var(--gold) var(--nav); }
+.rm-stop { position: relative; display: flex; flex: none; flex-direction: column; justify-content: flex-end; min-width: 128px; padding-top: 34px; }
+.rm-year { position: absolute; top: 0; left: 8px; color: var(--gold); font-size: 22px; line-height: 1.3; }
+.rm-buys { display: flex; align-items: flex-end; padding: 0 12px 0 0; }
+.travel .rm-buy { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; width: 96px; padding: 6px 4px 8px; border: 0; border-radius: 6px; background: none; font-size: 14px; line-height: 1.25; }
+.travel .rm-buy:hover { background: var(--surface); }
+.rm-buy svg { width: 76px; height: 128px; }
+.rm-buy span { display: -webkit-box; overflow: hidden; width: 100%; height: 2.5em; overflow-wrap: break-word; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+.rm-stop p { position: relative; margin: 0; padding: 12px 16px 0 8px; border-top: 2px solid var(--gold); font-size: 16px; line-height: 1.35; white-space: nowrap; }
+.rm-stop p::before { position: absolute; top: -7px; left: 8px; width: 12px; height: 12px; border: 2px solid var(--bg); border-radius: 50%; background: var(--gold); content: ""; }
+.rm-stop small { display: block; color: var(--cream); font-size: 14px; }
+
 /* The lists under the room: one tab at a time, in columns */
 .travel .rm-lists { display: block; padding-top: 28px; padding-bottom: 40px; }
 .travel .rm-lists > * { margin: 0; }
@@ -88,6 +116,14 @@
   .rm-lists .tab-row { display: grid; grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 860px) {
+  .rm-stats .records { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .rm-stats .records > * { padding: 14px; }
+  .rm-stats .records > :first-child { grid-column: 1 / -1; }
+  .rm-stats .records > :last-child { grid-column: 1 / -1; }
+  .rm-charts { grid-template-columns: minmax(0, 1fr); }
+  .rm-bars li { grid-template-columns: minmax(0, 8.5em) minmax(0, 1fr) 6.6em; gap: 8px; }
+  .rm-bars li { min-height: 48px; }
+  .rm-bars small { display: block; }
   /* The card sits at the bottom of the screen */
   .rm-room { height: min(600px, 74vh); }
   .travel .rm-look { width: 48px; height: 48px; left: 8px; }
