@@ -16,7 +16,7 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), ".."), args = proc
 
 // Every shape of the drawing is blown up like a balloon, painted over the ones before it, and lit from the upper left.
 function renderer() {
-  const K = 4, X0 = -70, Y0 = -146, W = 140 * K, H = 162 * K, N = W * H;
+  const K = 6, X0 = -70, Y0 = -146, W = 140 * K, H = 162 * K, N = W * H;
   const clamp = (v, a = 0, b = 1) => v < a ? a : v > b ? b : v, mix = (a, b, t) => a + (b - a) * t;
   const linear = v => (v /= 255) <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4, screen = v => 255 * (v <= 0.0031308 ? v * 12.92 : 1.055 * v ** (1 / 2.4) - 0.055);
   const hash = n => { const s = Math.sin(n * 127.1) * 43758.5453; return s - Math.floor(s); };
@@ -36,14 +36,29 @@ function renderer() {
     return p;
   }
 
-  return function render(markup, colors) {
+  // Eyes keep their gradients and clipping, so the browser paints them and they come in as one picture
+  async function decal(el) {
+    const m = el.getCTM(), im = new Image();
+    im.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="' + W + '" height="' + H + '"><g transform="matrix(' + [m.a, m.b, m.c, m.d, m.e, m.f].join(" ") + ')">' + el.innerHTML + "</g></svg>");
+    await im.decode(); return im;
+  }
+
+  return async function render(markup, colors) {
     const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
     svg.setAttribute("viewBox", [X0, Y0, 140, 162].join(" ")); svg.setAttribute("width", W); svg.setAttribute("height", H);
     svg.style.cssText = "position:fixed;left:0;top:0;visibility:hidden;width:" + W + "px;height:" + H + "px"; svg.innerHTML = markup; document.body.append(svg);
     const same = (a, b) => Math.abs(a[0] - b[0]) + Math.abs(a[1] - b[1]) + Math.abs(a[2] - b[2]) < 8, hair = colors.hair.map(rgb), skin = colors.skin.map(rgb), crown = colors.crown;
     const base = [0, 1, 2].map(() => new Float32Array(N)), alpha = new Float32Array(N), nx = new Float32Array(N), ny = new Float32Array(N), shade = new Float32Array(N).fill(1), kind = new Uint8Array(N);
 
-    for (const el of svg.querySelectorAll("path, circle, ellipse, rect")) {
+    const decals = new Map(); for (const el of svg.querySelectorAll(".eyes")) decals.set(el, await decal(el));
+    for (const el of svg.querySelectorAll(".eyes, path, circle, ellipse, rect")) {
+      if (decals.has(el)) {
+        pen.setTransform(1, 0, 0, 1, 0, 0); pen.clearRect(0, 0, W, H); pen.drawImage(decals.get(el), 0, 0);
+        const q = pen.getImageData(0, 0, W, H).data;
+        for (let i = 0; i < N; i++) { const a = q[i * 4 + 3] / 255; if (a) { for (let c = 0; c < 3; c++) base[c][i] = mix(base[c][i], linear(q[i * 4 + c]), a); alpha[i] = Math.max(alpha[i], a); } }
+        continue;
+      }
+      if (el.closest(".eyes")) continue;
       const m = el.getCTM(), fill = el.getAttribute("fill"), stroke = el.getAttribute("stroke"), opacity = +(el.getAttribute("opacity") ?? 1), p = outline(el), size = Math.sqrt(Math.abs(m.a * m.d - m.b * m.c)) / K;
       pen.setTransform(1, 0, 0, 1, 0, 0); pen.clearRect(0, 0, W, H); pen.setTransform(m.a, m.b, m.c, m.d, m.e, m.f);
       pen.setLineDash((el.getAttribute("stroke-dasharray") || "").split(/[ ,]+/).filter(Boolean).map(Number));
@@ -62,6 +77,8 @@ function renderer() {
         for (let y = 1; y < gh - 1; y++) for (let x = 1; x < gw - 1; x++) { const sx = l + (x - 1) * G, sy = t + (y - 1) * G; if (sx < W && sy < H && px[(sy * W + sx) * 4 + 3] > 110) inside[y * gw + x] = 1; }
         for (let k = 0; k < 90; k++) for (let y = 1; y < gh - 1; y++) for (let x = 1; x < gw - 1; x++) { const i = y * gw + x; if (inside[i]) u[i] += 1.82 * ((u[i - 1] + u[i + 1] + u[i - gw] + u[i + gw] + 1) / 4 - u[i]); }
         for (let i = 0; i < u.length; i++) u[i] = Math.sqrt(Math.max(u[i], 0));
+        // Smooth away the steps of the grid along slanted edges
+        for (let k = 0; k < 2; k++) { const v = u.slice(); for (let y = 1; y < gh - 1; y++) for (let x = 1; x < gw - 1; x++) { const i = y * gw + x; u[i] = (v[i] * 4 + (v[i - 1] + v[i + 1] + v[i - gw] + v[i + gw]) * 2 + v[i - gw - 1] + v[i - gw + 1] + v[i + gw - 1] + v[i + gw + 1]) / 16; } }
       }
       const height = (x, y) => { const gx = clamp((x - l) / G + 1, 0, gw - 1.001), gy = clamp((y - t) / G + 1, 0, gh - 1.001), ix = gx | 0, iy = gy | 0, fx = gx - ix, fy = gy - iy, i = iy * gw + ix; return mix(mix(u[i], u[i + 1], fx), mix(u[i + gw], u[i + gw + 1], fx), fy); };
       const puff = isHair ? 0.62 : cloth ? 0.55 : 0.85;
@@ -81,7 +98,7 @@ function renderer() {
           let tone = 1;
           if (flat) { if (!alpha[i]) { nx[i] = ny[i] = 0; } }
           else {
-            let gx = -(height(x + 2, y) - height(x - 2, y)) / 4 * G * puff, gy = -(height(x, y + 2) - height(x, y - 2)) / 4 * G * puff;
+            let gx = -(height(x + G, y) - height(x - G, y)) / 2 * puff, gy = -(height(x, y + G) - height(x, y - G)) / 2 * puff;
             if (isHair) {
               const cx = x / K + X0 - crown[0], cy = y / K + Y0 - crown[1] + 9, angle = Math.atan2(cx, Math.abs(cy) + 5) * 19 + 0.5 * Math.sin(cy * 0.16 + cx * 0.1);
               gx += noise(angle) * 0.34 + noise(angle * 2.7 + 9) * 0.2; tone = 1 + noise(angle * 1.7 + 40) * 0.11 + noise(angle * 5 + 3) * 0.05;
