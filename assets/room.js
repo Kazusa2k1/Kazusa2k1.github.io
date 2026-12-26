@@ -326,6 +326,15 @@
     { id: "tokyo-ghoul-re-2", each: 594, inYen: true, name: L("Tokyo Ghoul:re, tập 2", "Tokyo Ghoul:re, vol. 2"), from: "Ishida Sui", type: COMIC, w: 76, h: 108, go: ["interests.html#manga/mal-manga-81117", SITE.manga], note: L("Bản tiếng Nhật. Phần tiếp theo của Tokyo Ghoul, với Sasaki Haise và nhóm Quinx.", "In Japanese. The sequel to Tokyo Ghoul, with Haise Sasaki and the Quinx Squad.") },
     { id: "white-album-1", each: 770, inYen: true, name: L("White Album 2, tập 1", "White Album 2, vol. 1"), from: "Tsukishima Masaya", type: NOVEL, w: 76, h: 108, go: ["interests.html#anime/mal-18245", SITE.anime], note: L("Light novel tiếng Nhật, Ogiso Setsuna ở bìa.", "The light novel, in Japanese, with Setsuna Ogiso on the cover.") },
     { id: "white-album-2", each: 770, inYen: true, name: L("White Album 2, tập 2", "White Album 2, vol. 2"), from: "Tsukishima Masaya", type: NOVEL, w: 76, h: 108, go: who("kazusa-touma"), note: L("Light novel tiếng Nhật, Touma Kazusa ở bìa.", "The light novel, in Japanese, with Kazusa Touma on the cover.") },
+    { id: "blue-box-4", each: 40000, name: L("Blue Box, tập 4", "Blue Box, vol. 4"), from: "Miura Kouji", type: COMIC, w: 70, h: 108, go: ["interests.html#manga/mal-manga-135545", SITE.manga], note: L("Bìa chỉ có Kano Chinatsu, giữa giàn lá xanh. Figure của chị đứng ở tủ figure.", "Only Chinatsu Kano on the cover, among green leaves. Her figure stands in the figure case.") },
+    { id: "blue-box-9", each: 40000, name: L("Blue Box, tập 9", "Blue Box, vol. 9"), from: "Miura Kouji", type: COMIC, w: 69, h: 108, go: ["interests.html#manga/mal-manga-135545", SITE.manga], note: L("Lại là một mình Chinatsu, dưới nền trời xanh.", "Chinatsu alone again, against a blue sky.") },
+    { id: "blue-box-17", each: 40000, name: L("Blue Box, tập 17", "Blue Box, vol. 17"), from: "Miura Kouji", type: COMIC, w: 69, h: 108, go: ["interests.html#manga/mal-manga-135545", SITE.manga], note: L("Gương mặt Chinatsu thật gần, giữa đàn cá vàng.", "Chinatsu’s face up close, among goldfish.") },
+    { id: "shinyaku-9", each: 924, inYen: true, name: L("Shinyaku Toaru Majutsu no Index, tập 9", "A Certain Magical Index: New Testament, vol. 9"), from: "Kamachi Kazuma, Haimura Kiyotaka", type: NOVEL, w: 76, h: 108, go: ["interests.html#light-novels/mal-manga-24875", SITE.ln], note: L("Tập có Othinus một mình trên bìa, bản tiếng Nhật. Cô còn có một tấm tranh trên tường.", "The one with Othinus alone on the cover, in Japanese. She also has a poster on the wall.") },
+    { id: "tomorrow", each: 109000, name: L("Ngày mai, tôi biến mất, cậu sẽ hồi sinh", "Tomorrow, I Will Die. You Will Revive."), from: "Fujimaru, H2SO4", type: NOVELS, n: 3, sw: 15, h: 104, c: ["#f6f1e6", "#ece4d3"], ink: "#3f3a6b", t: ["NGÀY MAI, TÔI BIẾN MẤT"], go: ["interests.html#light-novels/mal-manga-58753", SITE.ln], note: L("Trọn bộ ba tập tiếng Việt. Sakamoto chia nửa quãng đời còn lại để cứu một cô gái, rồi hai người thay phiên nhau sống trong một cơ thể, mỗi người một ngày.", "All three volumes in Vietnamese. Sakamoto gives half of his remaining life to save a girl, and the two then take turns living in one body, a day each.") },
+    { id: "hikaru", pics: 2, whole: 1088000, name: L("Khi Hikaru còn trên thế gian này", "When Hikaru Was on the Earth"), from: "Nomura Mizuki, Takeoka Miho", type: NOVELS, n: 10, sw: 9.5, h: 104, c: ["#e3f1ec", "#d6e6f2", "#efe3f2", "#f6e6ea"], ink: "#2f5f9c", t: ["KHI HIKARU CÒN TRÊN THẾ GIAN NÀY"], go: ["interests.html#light-novels/mal-manga-26201", SITE.ln], note: L("Trọn bộ mười tập tiếng Việt. Koremitsu bị hồn ma của Hikaru bám theo, và giúp cậu ấy giữ những lời hứa còn dang dở với các cô gái.", "All ten volumes in Vietnamese. Hikaru’s ghost follows Koremitsu around, and Koremitsu helps him keep the promises he left behind to the girls he knew.") },
+    { id: "pancreas", each: 125000, name: L("Tớ muốn ăn tụy của cậu", "I Want to Eat Your Pancreas"), from: "Sumino Yoru", type: NOVEL, w: 73, h: 108, go: ["interests.html#light-novels/mal-manga-117077", SITE.ln], note: L("Tiểu thuyết một tập, bản tiếng Việt. Một cậu bạn ít nói tình cờ đọc được cuốn nhật ký về căn bệnh mà Sakura giấu cả lớp.", "A novel in one volume, in Vietnamese. A quiet boy happens to read the diary about the illness Sakura hides from her class.") },
+    { id: "silent-voice-7", each: 10.99, inUsd: true, name: L("A Silent Voice, tập cuối", "A Silent Voice, the last volume"), from: "Ooima Yoshitoki", type: COMIC, w: 72, h: 108, go: ["interests.html#manga/mal-manga-56805", SITE.manga], note: L("Koe no Katachi, tập 7, bản tiếng Anh. Shouya và Shouko đứng cạnh nhau trên bìa.", "Koe no Katachi, volume 7, in English. Shoya and Shoko stand side by side on the cover.") },
+    { id: "love-and-lies-1", each: 12.99, inUsd: true, name: L("Love and Lies, tập 1", "Love and Lies, vol. 1"), from: "Musawo", type: COMIC, w: 76, h: 108, note: L("Koi to Uso, bản tiếng Anh. Ở đất nước này, nhà nước chọn sẵn người bạn sẽ cưới.", "Koi to Uso, in English. In this country, the government chooses the person you will marry.") },
     { id: "april-11", each: 10.99, inUsd: true, guess: true, name: L("Your Lie in April, tập cuối", "Your Lie in April, the last volume"), from: "Arakawa Naoshi", type: COMIC, w: 72, h: 108, note: L("Tập 11, bản tiếng Anh. Lời nói dối trong tháng tư được nói ra ở đây.", "Volume 11, in English, where the lie told in April comes out.") },
     { id: "guilty-crown", price: 500000, when: "2022-08", name: L("Artbook Guilty Crown", "Guilty Crown art book"), from: "Guilty Crown", type: ARTBOOK, w: 75, h: 108, note: L("Cuốn Complete Book của anime, có Yuzuriha Inori trên bìa.", "The Complete Book of the anime, with Inori Yuzuriha on the cover.") },
     { id: "shikimori", each: 1980, inYen: true, name: L("Artbook Shikimori", "Shikimori art book"), from: "Shikimori’s Not Just a Cutie", type: ARTBOOK, w: 77, h: 108, note: L("Fanbook chính thức của anime, bản tiếng Nhật.", "The official fan book of the anime, in Japanese.") }
@@ -342,16 +351,16 @@
     { id: "tall", name: L("Manga &amp; light novel, tủ cao", "Manga &amp; light novels, tall case"), x: -700, w: 700, pack: true, tall: 104, top: 132, step: 136, wall: [], rows: [
       ["aot", "astra-5", "cote-9-5", "haruhi-1", "just-because", "kaguya-1"],
       ["kaguya-4", "kaguya-7", "kaguya-28", "kara-1", "konosuba-2", "lycoris-manga"],
-      ["madoka-1", "magic-kaito", "mahouka", "nisekoi-25", "ngnl-1"],
+      ["madoka-1", "magic-kaito", "mahouka", "nisekoi-25", "ngnl-1", "tomorrow"],
       ["noragami", "oregairu-ln", "oshi-4", "oshi-11"],
-      ["re-zero", "sao"],
-      ["tokyo-ghoul-re-2", "white-album-1", "white-album-2", "april-11"]] },
+      ["re-zero", "sao", "hikaru"],
+      ["tokyo-ghoul-re-2", "white-album-1", "white-album-2", "april-11", "blue-box-4", "blue-box-9", "blue-box-17", "shinyaku-9"]] },
     { id: "books", name: L("Manga &amp; light novel", "Manga &amp; light novels"), x: 50, w: 1080, pack: true, tall: 104, step: 136, wall: ["saki", "holo-field", "othinus"], rows: [
       ["utsuro", "sukasuka", "aobuta", "date-a-live", "kurumi-book", "grimgar"],
       ["spice-and-wolf", "stepsister", "ikusa", "arifureta", "fate-zero", "unordinary", "new-world"],
       ["code-geass", "bungo", "spy-family", "relife", "conan"],
       ["fate-stay-night", "seraph", "juliet", "bloom-2", "bloom-5", "adachi", "rent-12", "honkai"],
-      ["erased", "fma-18", "csm-10", "bokuben-11", "domestic-22", "charlotte-6", "cop-craft-1", "cop-craft-2"]] },
+      ["erased", "fma-18", "csm-10", "bokuben-11", "domestic-22", "charlotte-6", "cop-craft-1", "cop-craft-2", "pancreas", "silent-voice-7", "love-and-lies-1"]] },
     { id: "artbooks", name: L("Artbook &amp; visual novel", "Art books &amp; visual novels"), x: 1510, w: 760, tall: 136, wall: ["itsumi", "tohka", "meltryllis", "vodyanitsa"], rows: [
       ["lycoris", "alya-book", "oregairu", "guilty-crown", "link-click", "frieren"],
       ["riddle-joker", "aokana", "shikimori", "alchemy-stars", "azur-lane", "haibara"],
@@ -509,13 +518,27 @@
   function button(action, value, words, cls, more) { return '<button type="button" data-rm="' + action + '" data-value="' + value + '" class="' + cls + '"' + (more || "") + ">" + words + "</button>"; }
   function volumes(i) { return i.n + L(" tập", " volumes"); }
   // One line per thing: its name and which one it is on the left, the price and where it was bought on the right
-  function rows(items, grouped) {
-    return '<div class="rm-list">' + items.map(function (i) {
-      var which = [grouped ? "" : i.from, i.ver].filter(Boolean).join(", "), left = "<span><strong>" + i.name + "</strong>" + (which ? "<small>" + which + "</small>" : "") + "</span>";
-      return button("open", i.id, left + (origin(i) || i.n || listed(i) ? '<span class="rm-paid">' + (cost(i) ? "<b>" + cost(i) + "</b>" : "") + "<small>" + [i.n && volumes(i), listed(i) && (i.guess ? L("giá ước chừng", "estimate") : L("giá bìa", "cover price")), origin(i)].filter(Boolean).join(" · ") + "</small></span>" : ""), "rm-row");
-    }).join("") + "</div>";
+  function line_(i, grouped) {
+    var which = [grouped ? "" : i.from, i.ver].filter(Boolean).join(", "), left = "<span><strong>" + i.name + "</strong>" + (which ? "<small>" + which + "</small>" : "") + "</span>";
+    return button("open", i.id, left + (origin(i) || i.n || listed(i) ? '<span class="rm-paid">' + (cost(i) ? "<b>" + cost(i) + "</b>" : "") + "<small>" + [i.n && volumes(i), listed(i) && (i.guess ? L("giá ước chừng", "estimate") : L("giá bìa", "cover price")), origin(i)].filter(Boolean).join(" · ") + "</small></span>" : ""), "rm-row");
   }
-  function group(title, items, grouped) { return '<section class="rm-group' + (items.length > 8 ? " long" : "") + '"><h3>' + title + " <small>" + items.length + "</small></h3>" + rows(items, grouped) + "</section>"; }
+  function rows(items, grouped) { return '<div class="rm-list">' + items.map(function (i) { return line_(i, grouped); }).join("") + "</div>"; }
+  // The series a book belongs to: series, or its name without the number of the volume
+  function setOf(i) { return i.series || i.name.split(/, (?=tập |vol\. )/)[0]; }
+  // Books of one series share a line: a button for each, and what they cost together
+  function setLine(name, items) {
+    var by = items.find(function (i) { return i.from !== name; }) || items[0], n = items.reduce(function (sum, i) { return sum + (i.n || 1); }, 0);
+    return '<div class="rm-row rm-set"><span><strong>' + name + "</strong><small>" + by.from + '</small><span class="rm-vols">' + items.map(function (i) {
+      var part = i.name.indexOf(name + ", ") === 0 ? i.name.slice(name.length + 2) : i.name === name && i.n ? volumes(i) : i.name;
+      return button("open", i.id, part.charAt(0).toUpperCase() + part.slice(1), "rm-vol", ' aria-label="' + i.name + '"');
+    }).join("") + '</span></span><span class="rm-paid"><b>' + total(items) + "</b><small>" + volumes({ n: n }) + " · " + (items.some(function (i) { return i.guess; }) ? L("giá ước chừng", "estimate") : L("giá bìa", "cover price")) + "</small></span></div>";
+  }
+  function sets(items) {
+    var all = {};
+    items.forEach(function (i) { var s = setOf(i); (all[s] = all[s] || []).push(i); });
+    return '<div class="rm-list">' + Object.keys(all).map(function (s) { return all[s].length > 1 ? setLine(s, all[s]) : line_(all[s][0]); }).join("") + "</div>";
+  }
+  function group(title, items, grouped, lines) { return '<section class="rm-group' + (items.length > 8 ? " long" : "") + '"><h3>' + title + " <small>" + [items.length, total(items)].filter(Boolean).join(" · ") + "</small></h3>" + (lines || rows)(items, grouped) + "</section>"; }
   // In alphabetical order, by name or (title) by the title it is from. series: what to sort by instead, for a book that belongs next to another one with a different name
   function abc(items, title) { function key(i) { return i.series || (title ? i.from : i.name); } return items.slice().sort(function (a, b) { return key(a).localeCompare(key(b), I18N.locale, { numeric: true }) || a.name.localeCompare(b.name, I18N.locale, { numeric: true }); }); }
   // Figures and posters by title, in alphabetical order; titles with only one share the last group
@@ -527,7 +550,7 @@
   }
   function on(id) { return SHELVES.find(function (s) { return s.id === id; }).items; }
   var READ = abc(on("tall").concat(on("books"))), ART = abc(on("artbooks").filter(function (b) { return !b.box; }), true), BOXES = abc(BOOKS.filter(function (b) { return b.box; }));
-  function books(title, test) { return group(title, READ.filter(test)); }
+  function books(title, test) { return group(title, READ.filter(test), false, sets); }
   var LISTS = [[L("Manga &amp; light novel", "Manga &amp; light novels"), READ.length, books(L("Manga và truyện tranh", "Manga and comics"), function (b) { return b.type === MANGA || b.type === COMIC; }) + books("Light novel", function (b) { return b.type === NOVELS || b.type === NOVEL; }), " side"],
     [L("Artbook", "Art books"), ART.length, rows(ART)], [L("Figure", "Figures"), FIGURES.length, byTitle(FIGURES)], [L("Visual novel", "Visual novels"), BOXES.length, rows(BOXES)], [L("Tranh", "Posters"), POSTERS.length, byTitle(POSTERS)]];
 
