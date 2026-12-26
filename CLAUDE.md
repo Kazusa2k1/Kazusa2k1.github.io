@@ -41,7 +41,7 @@ Two tabs, Friends and Family (`data-view` sections in `acqua.html`). Friends ope
 
 ## Quiz
 
-`assets/quiz.js` asks ten questions, drawn at random each round from the thirty in `QUESTIONS` (playing again never repeats a question from the round before, so keep at least twenty); the answers are on the other pages. Any two questions can meet in a round, so none may give away another’s answer. When a fact on the site changes (job, latest trip, favorites, friends), check the question about it.
+`assets/quiz.js` asks ten questions, drawn at random each round from the thirty in `QUESTIONS` (dealt like a deck of cards: rounds 1 to 3 go through all thirty, then it is shuffled again, and no round repeats a question from the one before; keep the number a multiple of ten); the answers are on the other pages. Any two questions can meet in a round, so none may give away another’s answer. When a fact on the site changes (job, latest trip, favorites, friends), check the question about it.
 
 Ten out of ten opens the door to `room.html`.
 
@@ -59,7 +59,7 @@ The interactive scene at the top of each Interests view (the room, the TV, the b
 
 ## Menu order
 
-Interests, Destinations, Acquaintances, Education, Work, Quiz, Room. A new page goes at the right end, just before the VI/EN switch, unless the owner says otherwise. Every page has its own copy of the menu, so change all of them.
+Interests, Room, Destinations, Acquaintances, Education, Work, Quiz. A new page goes at the right end, just before the VI/EN switch, unless the owner says otherwise. Every page has its own copy of the menu, so change all of them.
 
 ## Privacy
 

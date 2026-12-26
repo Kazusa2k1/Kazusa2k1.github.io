@@ -105,7 +105,7 @@
 
   /* ---------- Playing ---------- */
 
-  var at = 0, right = 0, marks = [], drawn = [], round;
+  var at = 0, right = 0, marks = [], drawn = [], deck = [], round;
 
   function level() { return LEVELS.filter(function (l) { return right >= l[0]; }).pop(); }
 
@@ -126,8 +126,14 @@
   }
 
   function start(focus) {
-    // Playing again never brings back a question from the round just played
-    drawn = shuffled(QUESTIONS.length).filter(function (i) { return drawn.indexOf(i) < 0; }).slice(0, ROUND);
+    // Rounds are dealt from a shuffled deck, so three in a row go through all thirty questions.
+    // A new deck starts with questions that were not in the round just played.
+    if (deck.length < ROUND) {
+      deck = shuffled(QUESTIONS.length);
+      var first = deck.filter(function (i) { return drawn.indexOf(i) < 0; }).slice(0, ROUND);
+      deck = first.concat(deck.filter(function (i) { return first.indexOf(i) < 0; }));
+    }
+    drawn = deck.splice(0, ROUND);
     round = drawn.map(function (i) { return QUESTIONS[i]; });
     at = right = 0;
     marks = [];
