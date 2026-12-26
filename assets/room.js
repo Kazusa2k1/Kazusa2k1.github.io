@@ -343,6 +343,18 @@
   FIGURES.forEach(function (f) { f.kind = "figure"; });
   POSTERS.forEach(function (f) { f.kind = "poster"; });
   BOOKS.forEach(function (f) { f.kind = "book"; });
+  // Months the owner does not remember and asked to have filled in: about when, never before the book came out. A when of its own on the entry wins.
+  var ABOUT = [
+    ["2020-02", "love-and-lies-1"], ["2020-03", "astra-5"], ["2020-04", "nisekoi-25"], ["2020-05", "domestic-22"], ["2020-06", "tomorrow"], ["2020-07", "tokyo-ghoul-re-2"], ["2020-08", "pancreas silent-voice-7"], ["2020-09", "madoka-1"], ["2020-10", "erased"], ["2020-11", "fate-stay-night"], ["2020-12", "fate-zero april-11"],
+    ["2021-01", "utsuro"], ["2021-02", "re-zero"], ["2021-03", "just-because"], ["2021-04", "honkai"], ["2021-05", "white-album-1 white-album-2"], ["2021-06", "date-a-live"], ["2021-07", "arifureta bokuben-11"], ["2021-08", "grimgar"], ["2021-09", "ngnl-1 konosuba-2"], ["2021-10", "sukasuka"], ["2021-11", "shinyaku-9"], ["2021-12", "charlotte-6 code-geass"],
+    ["2022-01", "hikaru"], ["2022-02", "oshi-4"], ["2022-03", "bungo"], ["2022-04", "magic-kaito"], ["2022-05", "conan"], ["2022-06", "haruhi-1"], ["2022-07", "kara-1"], ["2022-08", "cop-craft-1 cop-craft-2"], ["2022-09", "kaguya-1"], ["2022-10", "seraph"], ["2022-11", "new-world"], ["2022-12", "spy-family kaguya-4"],
+    ["2023-01", "fma-18"], ["2023-03", "cote-9-5 kaguya-7"], ["2023-04", "oshi-11"], ["2023-05", "spice-and-wolf"], ["2023-06", "ikusa"], ["2023-07", "oregairu-ln"], ["2023-08", "mahouka"], ["2023-09", "juliet"], ["2023-10", "aobuta"], ["2023-11", "csm-10"], ["2023-12", "unordinary"],
+    // Out in Vietnamese only after 2023
+    ["2024-06", "kaguya-28"], ["2024-10", "aot"], ["2024-12", "sao"], ["2025-02", "relife"], ["2025-04", "noragami blue-box-4"], ["2025-07", "blue-box-9"], ["2026-07", "blue-box-17 stepsister"], ["2026-09", "lycoris-manga"],
+    // Art books
+    ["2025-03", "aokana"], ["2025-05", "lycoris"], ["2025-06", "azur-lane"], ["2025-08", "haibara"], ["2025-09", "shikimori"], ["2025-10", "frieren"], ["2025-11", "death-note"], ["2026-01", "alya-book"], ["2026-02", "alchemy-stars"]
+  ];
+  ABOUT.forEach(function (a) { a[1].split(" ").forEach(function (id) { var b = BOOKS.find(function (b) { return b.id === id; }); if (!b.when) { b.when = a[0]; b.about = true; } }); });
 
   // The four shelves, from left to right, and what stands on each board from top to bottom. x and w: the outside of the shelf.
   // Things on a board share its width. pack: they stand side by side from the left, and the rest of the board stays free. tall: the height of a cover. step: from one board to the next, if not STEP. top: the inside top of a shelf, if not TOP.
@@ -411,15 +423,16 @@
   function cost(i) { return listed(i) ? (rough(i) ? "≈ " : "") + dong(value(i)) : i.price ? dong(i.price) : value(i) ? (i.yen ? number(i.yen) + L(" yên", " yen") : i.usd ? "$" + number(i.usd) : i.ringgit + " ringgit") + " (≈ " + dong(value(i)) + ")" : ""; }
   function month(when, long) { var d = when.split("-"); if (!d[1]) return long ? L("năm " + d[0], d[0]) : d[0]; return L((long ? "tháng " : "") + +d[1] + "/" + d[0], new Date(+d[0], d[1] - 1, 1).toLocaleDateString("en-US", { month: long ? "long" : "short", year: "numeric" })); }
   function bought(i) {
+    var day = i.when && (i.about ? L("khoảng ", "about ") : "") + month(i.when, true), first = day && !i.buy ? L("Mua " + day + ". ", "Bought in " + day + ". ").replace("in about", "around") : "";
     if (i.gift) return i.gift + ", " + month(i.when, true) + ".";
-    if (i.whole) return L("Giá bìa cả bộ ", "Cover price of the set: ") + cost(i) + ".";
+    if (i.whole) return first + L("Giá bìa cả bộ ", "Cover price of the set: ") + cost(i) + ".";
     if (i.each) {
       var one = i.inYen ? number(i.each) + L(" yên", " yen") : i.inUsd ? "$" + number(i.each) : dong(i.each), all = i.n ? L(" một tập, tất cả ", " a volume, in all ") + cost(i) : i.inYen || i.inUsd ? " (" + cost(i) + ")" : "";
-      return (i.buy ? TRIP[i.buy][2] + ". " : "") + (i.guess ? L("Giá ước chừng ", "Estimated price: ") : L("Giá bìa ", "Cover price: ")) + one + all + ".";
+      return (i.buy ? TRIP[i.buy][2] + ". " : first) + (i.guess ? L("Giá ước chừng ", "Estimated price: ") : L("Giá bìa ", "Cover price: ")) + one + all + ".";
     }
     if (!i.buy && !i.shop) return i.price ? L("Mua " + month(i.when, true) + ", giá ", "Bought in " + month(i.when, true) + " for ") + cost(i) + "." : "";
     var place = i.buy ? TRIP[i.buy][2] : i.shop === "online" ? L("Mua trên mạng", "Bought online") : L("Mua ở ", "Bought from ") + SHOPS[i.shop];
-    return place + (i.when ? L(", ", " in ") + month(i.when, true) : "") + (cost(i) ? L(", giá ", " for ") + cost(i) : "") + ".";
+    return place + (i.when ? L(", ", i.about ? " " : " in ") + day.replace("about", "around") : "") + (cost(i) ? L(", giá ", " for ") + cost(i) : "") + ".";
   }
   function monthOf(i) { return i.when || (i.buy && TRIP[i.buy][1]); }
   // The same in short, for the lists: shop · month, next to the price
@@ -528,10 +541,12 @@
   // Books of one series share a line: a button for each, and what they cost together
   function setLine(name, items) {
     var by = items.find(function (i) { return i.from !== name; }) || items[0], n = items.reduce(function (sum, i) { return sum + (i.n || 1); }, 0);
+    // Where and when, if it is the same for all of them
+    var place = items.every(function (i) { return origin(i) === origin(items[0]); }) && origin(items[0]);
     return '<div class="rm-row rm-set"><span><strong>' + name + "</strong><small>" + by.from + '</small><span class="rm-vols">' + items.map(function (i) {
       var part = i.name.indexOf(name + ", ") === 0 ? i.name.slice(name.length + 2) : i.name === name && i.n ? volumes(i) : i.name;
       return button("open", i.id, part.charAt(0).toUpperCase() + part.slice(1), "rm-vol", ' aria-label="' + i.name + '"');
-    }).join("") + '</span></span><span class="rm-paid"><b>' + total(items) + "</b><small>" + volumes({ n: n }) + " · " + (items.some(function (i) { return i.guess; }) ? L("giá ước chừng", "estimate") : L("giá bìa", "cover price")) + "</small></span></div>";
+    }).join("") + '</span></span><span class="rm-paid"><b>' + total(items) + "</b><small>" + volumes({ n: n }) + " · " + (items.some(function (i) { return i.guess; }) ? L("giá ước chừng", "estimate") : L("giá bìa", "cover price")) + (place ? " · " + place : "") + "</small></span></div>";
   }
   function sets(items) {
     var all = {};
@@ -565,8 +580,8 @@
     return '<section class="rm-bars"><h3>' + title + "</h3><ul>" + list.map(function (l) { var d = sum(l[1]); return "<li><span>" + l[0] + " <small>" + things(l[1].length) + '</small></span><i style="--size: ' + (d / most * 100).toFixed(1) + '%"></i><b>' + dong(d) + "</b></li>"; }).join("") + "</ul></section>";
   }
   function mini(i) {
-    var w = i.w * (i.scale || 1), h = i.h * (i.scale || 1);
-    return i.kind === "figure" ? '<svg viewBox="-46 -146 92 156" aria-hidden="true">' + stand(i.art) + model(i) + "</svg>" : '<svg viewBox="' + [-46, h * 0.98 - 146, 92, 156].join(" ") + '" aria-hidden="true">' + at(-Math.min(w, 86) / 2, h - Math.min(1, 86 / w) * h, cover(i, i.w, i.h), "scale(" + (i.scale * Math.min(1, 86 / w)).toFixed(3) + ")") + "</svg>";
+    var W = i.n ? 71 : i.w, H = i.n ? 104 : i.h, scale = i.n ? 1 : i.scale || 1, w = W * scale, h = H * scale; // a set shows its first cover
+    return i.kind === "figure" ? '<svg viewBox="-46 -146 92 156" aria-hidden="true">' + stand(i.art) + model(i) + "</svg>" : '<svg viewBox="' + [-46, h * 0.98 - 146, 92, 156].join(" ") + '" aria-hidden="true">' + at(-Math.min(w, 86) / 2, h - Math.min(1, 86 / w) * h, cover(i, W, H), "scale(" + (scale * Math.min(1, 86 / w)).toFixed(3) + ")") + "</svg>";
   }
   function stats() {
     var paid = ITEMS.filter(value), dated = ITEMS.filter(monthOf);
