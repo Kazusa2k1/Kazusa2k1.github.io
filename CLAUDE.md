@@ -41,7 +41,7 @@ Two tabs, Friends and Family (`data-view` sections in `acqua.html`). Friends ope
 
 ## Quiz
 
-`assets/quiz.js` asks ten questions whose answers are on the other pages. When a fact on the site changes (job, latest trip, favorites, friends), check the question about it.
+`assets/quiz.js` asks ten questions, drawn at random each round from the thirty in `QUESTIONS`; the answers are on the other pages. Any two questions can meet in a round, so none may give away another’s answer. When a fact on the site changes (job, latest trip, favorites, friends), check the question about it.
 
 Ten out of ten opens the door to `room.html`.
 
