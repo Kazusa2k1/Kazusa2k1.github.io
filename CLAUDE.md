@@ -47,7 +47,7 @@ Ten out of ten opens the door to `room.html`.
 
 ## Room
 
-`room.html` is a drawing of the owner's real room, made in `assets/room.js` (styles in `room.css`). Everything in it is one entry in `FIGURES`, `POSTERS` or `BOOKS`: name, title, place in the 1600 × 1000 picture, a note in both languages, and `art`, which draws the front and the back. Fill in `year` and `story` (the owner's own memory, never made up) and they show on the card. A new item also needs its id in one of the `put([...])` lists in `room()`, which decide what stands in front of what. The orange suitcase is kept for the visual novels bought in Japan; the owner will send the list. People in the wall photos stay faceless, and the real photo of the room is not published.
+`room.html` is a drawing of the owner's real room, made in `assets/room.js` (styles in `room.css`). Everything in it is one entry in `FIGURES`, `POSTERS` or `BOOKS`: name, title, place in the picture (2840 × 1000, from x = -640), a note in both languages, and `art`, which draws the front and the back. Fill in `year` and `story` (the owner's own memory, never made up) and they show on the card. A new item also needs its id in one of the `put([...])` lists in `room()`, which decide what stands in front of what. `buy: "my"` marks what came home from Malaysia (all of it is listed when the open suitcase is clicked) and `buy: "jp"` the visual novels from Japan, in front of the wardrobe on the left. `shop`, `price` (in dong, or `ringgit`), `when: "2026-05"` and `gift` are the owner's own records and show on the card and in the lists below; leave out what is not known. People in the wall photos stay faceless, and the real photos of the room are not published.
 
 ## Interests scenes
 

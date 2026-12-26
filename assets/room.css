@@ -4,9 +4,10 @@
 .rm-head h1 { font-size: clamp(38px, 4.6vw, 56px); }
 .rm-head p { flex: 1 1 340px; margin: 0; color: var(--cream); line-height: 1.5; }
 
-/* As large as the window allows, always the whole room */
-.rm-stage { position: relative; width: min(100%, (100vh - 70px) * 1.6); margin: 0 auto; scroll-margin-top: 60px; }
-.rm-room { display: block; width: 100%; height: auto; font-family: var(--font-body); user-select: none; }
+/* As tall as the window allows. The room is wider than the screen: it slides sideways, with the arrows, a finger or the scrollbar */
+.rm-stage { position: relative; scroll-margin-top: 60px; }
+.rm-pan { overflow-x: auto; scrollbar-color: var(--gold) var(--nav); }
+.rm-room { display: block; width: auto; height: clamp(460px, 100vh - 86px, 960px); max-width: none; margin: 0 auto; font-family: var(--font-body); user-select: none; }
 
 .rm-thing, .rm-other { cursor: pointer; }
 .rm-thing:focus, .rm-other:focus { outline: 0; }
@@ -30,6 +31,10 @@
 .dark .rm-stars, .dark .rm-dark { visibility: visible; }
 .dark .rm-city { fill: #0c1230; }
 .dark .rm-switch { transform: translateY(10px); }
+
+.travel .rm-look { position: absolute; z-index: 4; top: 42%; left: 16px; width: 56px; height: 56px; padding: 0 0 6px; border: 2px solid var(--gold); border-radius: 50%; background: var(--nav); color: var(--gold); font-size: 34px; line-height: 1; }
+.travel .rm-look.right { right: 16px; left: auto; }
+.travel .rm-look:hover { background: var(--nav-active); }
 
 .rm-card { position: absolute; z-index: 5; top: 50%; right: 20px; width: 340px; max-height: calc(100% - 24px); overflow-y: auto; border-radius: 10px; background: var(--paper); color: var(--ink); box-shadow: 0 18px 44px rgb(0 0 0 / 0.5); transform: translateY(-50%); }
 .rm-card.left { right: auto; left: 20px; }
@@ -55,18 +60,25 @@
 .travel .rm-step button:hover, .travel .rm-close:hover { background: #e6cba8; }
 .travel .rm-close { position: absolute; top: 8px; right: 8px; background: var(--paper); }
 
+.rm-card .rm-list { display: block; margin: 0 -12px 12px; }
+.travel .rm-card .rm-row { width: 100%; min-height: 48px; }
+.travel .rm-card .rm-row:hover { background: #f0dcc4; }
+.rm-card .rm-row small { color: #7d3a30; }
+
 .rm-lists h2 small { font: 600 18px var(--font-body); color: var(--gold); }
 .rm-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 4px 20px; }
-.travel .rm-row { display: flex; flex-direction: column; min-height: 58px; padding: 8px 12px; border: 0; border-radius: 6px; background: none; text-align: left; line-height: 1.4; }
+.travel .rm-row { display: flex; flex-direction: column; justify-content: flex-start; min-height: 58px; padding: 8px 12px; border: 0; border-radius: 6px; background: none; text-align: left; line-height: 1.4; }
 .travel .rm-row:hover { background: var(--surface); }
 .rm-row strong { font-weight: 600; }
 .rm-row small { color: var(--cream); font-size: 16px; }
+.rm-row .rm-paid { color: var(--gold); }
+.rm-card .rm-row .rm-paid { color: #5b1420; font-weight: 600; }
 
 @media (max-width: 860px) {
-  /* The room is wider than the screen and slides sideways; the card sits at the bottom of the screen */
-  .rm-stage { width: 100%; }
-  .rm-pan { overflow-x: auto; }
-  .rm-room { width: auto; height: min(600px, 74vh); max-width: none; }
+  /* The card sits at the bottom of the screen */
+  .rm-room { height: min(600px, 74vh); }
+  .travel .rm-look { width: 48px; height: 48px; left: 8px; }
+  .travel .rm-look.right { right: 8px; }
   .rm-card, .rm-card.left { z-index: 40; position: fixed; top: auto; right: 0; bottom: 0; left: 0; display: flex; width: auto; max-height: 56vh; border-radius: 14px 14px 0 0; transform: none; }
   .rm-card[hidden] { display: none; }
   .rm-pic { flex: 0 0 38%; padding: 14px 10px; }
