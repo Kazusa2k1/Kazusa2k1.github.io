@@ -289,7 +289,17 @@
     { id: "stepsister", pics: 2, each: 105000, name: L("Chung một mái nhà", "Days with My Stepsister"), from: "Mikawa Ghost", type: NOVELS, w: 92, n: 9, japanese: [814, "義妹生活 17", "義妹生活 16"], also: "my", c: ["#efe6dc", "#e6ecf0", "#2f8f9c", "#7a4fa8", "#3f5fb0", "#c2456a", "#c2402f", "#d9702a", "#5f9c3f"], t: ["CHUNG MỘT MÁI NHÀ"], go: SAKI, note: L("Hai người xa lạ thành anh em khi bố mẹ tái hôn. Bảy tập đầu là bản tiếng Việt, tập 16 và 17 là bản tiếng Nhật mua ở Malaysia.", "Two strangers become brother and sister when their parents remarry. The first seven are in Vietnamese; volumes 16 and 17 are in Japanese, from Malaysia.") },
     { id: "fate-stay-night", each: 30000, guess: true, name: "Fate/stay night", from: "Type-Moon", type: MANGA, n: 20, sw: 8.5, h: 102, c: ["#22222a", "#2b2f3a", "#1f3f6b", "#22222a", "#6b5a1f", "#22222a", "#4a2f7a", "#8a2f3a", "#22222a", "#1f5f6b"], t: ["Fate/stay night"], go: ["interests.html#anime/mal-28701", SITE.anime], note: L("Bảy Master, bảy Servant và một cuộc chiến giành Chén Thánh.", "Seven Masters, seven Servants and one war for the Holy Grail.") },
     { id: "fate-zero", each: 100000, guess: true, name: "Fate/Zero", from: "Type-Moon", type: NOVELS, w: 72, n: 6, c: ["#e6e8ee", "#dfe3ea"], ink: "#33343c", t: ["Fate/Zero"], note: L("Cuộc chiến Chén Thánh lần trước, mười năm trước Fate/stay night.", "The previous Holy Grail War, ten years before Fate/stay night.") },
-    { id: "spice-and-wolf", pics: 2, each: 100000, name: "Spice and Wolf", from: "Hasekura Isuna", type: NOVELS, n: 17, sw: 9, h: 98, c: ["#efe9dc", "#e6dfcf"], ink: "#6b3f2a", t: ["Spice &amp; Wolf"], go: WOLF, note: L("Thương nhân Lawrence và nàng sói Holo trên đường về phương Bắc. Trọn bộ. Holo đứng bên tủ figure.", "The merchant Lawrence and Holo the wolf on the road north. The full series. Holo stands in the figure case.") }
+    { id: "spice-and-wolf", pics: 2, each: 100000, name: "Spice and Wolf", from: "Hasekura Isuna", type: NOVELS, n: 17, sw: 9, h: 98, c: ["#efe9dc", "#e6dfcf"], ink: "#6b3f2a", t: ["Spice &amp; Wolf"], go: WOLF, note: L("Thương nhân Lawrence và nàng sói Holo trên đường về phương Bắc. Trọn bộ. Holo đứng bên tủ figure.", "The merchant Lawrence and Holo the wolf on the road north. The full series. Holo stands in the figure case.") },
+    { id: "erased", pics: 2, each: 58000, name: L("Thị trấn vắng mình tôi", "Erased"), from: "Sanbe Kei", type: MANGA, n: 9, sw: 9.5, h: 102, c: ["#f8f6f2", "#ece8e1"], ink: "#a3262f", t: ["THỊ TRẤN VẮNG MÌNH TÔI"], go: ["interests.html#manga/mal-manga-39325", SITE.manga], note: L("Satoru quay về thời tiểu học để cứu Kayo và những người bạn khỏi một kẻ bắt cóc. Trọn bộ chín tập.", "Satoru goes back to primary school to save Kayo and his friends from a kidnapper. All nine volumes.") },
+    { id: "fma-18", each: 99000, name: L("Fullmetal Alchemist, tập cuối", "Fullmetal Alchemist, the last volume"), from: "Arakawa Hiromu", type: COMIC, w: 76, h: 108, note: L("Tập 18 của bản Fullmetal Edition, Edward ở bìa.", "Volume 18 of the Fullmetal Edition, with Edward on the cover.") },
+    { id: "csm-10", each: 45000, name: L("Chainsaw Man, tập 10", "Chainsaw Man, vol. 10"), from: "Fujimoto Tatsuki", type: COMIC, w: 69, h: 108, go: ["interests.html#manga/mal-manga-116778", SITE.manga], note: L("Tập có Makima trên bìa. Figure của cô đứng ở tủ figure.", "The one with Makima on the cover. Her figure stands in the figure case.") },
+    { id: "bokuben-11", each: 484, inYen: true, guess: true, name: L("Bokuben, tập 11", "We Never Learn, vol. 11"), from: "Tsutsui Taishi", type: COMIC, w: 69, h: 108, note: L("Furuhashi Fumino dưới bầu trời đêm. Cô giỏi văn nhưng lại muốn học về các vì sao.", "Fumino Furuhashi under the night sky. She is brilliant at literature, but what she wants to study is the stars.") },
+    { id: "domestic-22", each: 495, inYen: true, guess: true, name: L("Domestic Girlfriend, tập 22", "Domestic Girlfriend, vol. 22"), from: "Sasuga Kei", type: COMIC, w: 72, h: 108, note: L("Tập có Rui cười trên bìa.", "The one with Rui grinning on the cover.") },
+    { id: "charlotte-6", each: 660, inYen: true, guess: true, name: L("Charlotte, tập cuối", "Charlotte, the last volume"), from: "Maeda Jun, Ikezawa Makoto, Tsurusaki Yu", type: COMIC, w: 71, h: 108, note: L("Tập 6 của bản manga, Yuu và Nao ngồi nắm tay nhau trên bìa. Cùng tác giả kịch bản với Angel Beats!", "Volume 6 of the manga, with Yuu and Nao holding hands on the cover. From the writer of Angel Beats!") },
+    { id: "cop-craft-1", each: 118000, name: L("Cop Craft, tập 1", "Cop Craft, vol. 1"), from: "Gatoh Shoji, Murata Range", type: NOVEL, w: 79, h: 108, note: L("Cảnh sát Matoba bắt cặp với Tilarna, nữ hiệp sĩ đến từ một thế giới khác.", "Detective Matoba is paired with Tilarna, a knight from another world.") },
+    { id: "cop-craft-2", each: 116000, name: L("Cop Craft, tập 2", "Cop Craft, vol. 2"), from: "Gatoh Shoji, Murata Range", type: NOVEL, w: 78, h: 108, note: L("Vẫn hai người ấy, thêm một con mèo đen trên bìa.", "The same two partners, now with a black cat on the cover.") },
+    { id: "angel-beats", buy: "us", price: 600000, name: L("Artbook Angel Beats!", "Angel Beats! art book"), from: "Angel Beats!", type: ARTBOOK, w: 90, h: 128, note: L("Kanade xòe đôi cánh trên bìa. Anime của Key, với kịch bản của Maeda Jun.", "Kanade spreads her wings on the cover. An anime by Key, written by Jun Maeda.") },
+    { id: "death-note", name: L("Quyển sổ Death Note", "The Death Note"), from: "Death Note", type: L("sổ tay", "notebook"), w: 79, h: 108, note: L("Quyển sổ y như trong anime. Ai bị ghi tên vào đây sẽ chết.", "The notebook, just as it looks in the anime. The human whose name is written in it shall die.") }
   ];
 
   FIGURES.forEach(function (f) { f.kind = "figure"; });
@@ -297,26 +307,27 @@
   BOOKS.forEach(function (f) { f.kind = "book"; });
 
   // The three shelves, from left to right, and what stands on each board from top to bottom. x and w: the outside of the shelf.
-  // Things on a board share its width. pack: they stand side by side from the left, and the rest of the board stays free. tall: the height of a cover.
+  // Things on a board share its width. pack: they stand side by side from the left, and the rest of the board stays free. tall: the height of a cover. step: from one board to the next, if not STEP.
   var LEFT = 0, WIDTH = 3600, TOP = 268, STEP = 155;
   var SHELVES = [
-    { id: "books", name: L("Manga &amp; light novel", "Manga &amp; light novels"), x: 50, w: 1080, pack: true, tall: 104, wall: ["saki", "holo-field", "othinus"], rows: [
+    { id: "books", name: L("Manga &amp; light novel", "Manga &amp; light novels"), x: 50, w: 1080, pack: true, tall: 104, step: 136, wall: ["saki", "holo-field", "othinus"], rows: [
       ["utsuro", "sukasuka", "aobuta", "date-a-live", "kurumi-book", "grimgar"],
       ["spice-and-wolf", "stepsister", "ikusa", "arifureta", "fate-zero", "unordinary", "new-world"],
       ["code-geass", "bungo", "spy-family", "relife", "conan"],
-      ["fate-stay-night", "seraph", "juliet", "bloom-2", "bloom-5", "adachi", "rent-12", "honkai"]] },
+      ["fate-stay-night", "seraph", "juliet", "bloom-2", "bloom-5", "adachi", "rent-12", "honkai"],
+      ["erased", "fma-18", "csm-10", "bokuben-11", "domestic-22", "charlotte-6", "cop-craft-1", "cop-craft-2"]] },
     { id: "artbooks", name: L("Artbook &amp; visual novel", "Art books &amp; visual novels"), x: 1510, w: 760, tall: 136, wall: ["itsumi", "tohka", "meltryllis", "vodyanitsa"], rows: [
       ["lycoris", "alya-book", "oregairu", "link-click", "frieren"],
       ["riddle-joker", "aokana", "alchemy-stars", "azur-lane", "haibara"],
       ["koichoco", "meteor", "akatsuki", "grisaia-rakuen"],
-      ["mahoyo", "phantom-trigger", "fortune-arterial"]] },
+      ["mahoyo", "phantom-trigger", "fortune-arterial", "angel-beats", "death-note"]] },
     { id: "figures", name: L("Figure", "Figures"), x: 2550, w: 1000, wall: ["columbina", "raiden", "furina", "skirk"], rows: [
       ["columbina-fig", "keqing", "ganyu", "hu-tao", "castorice", "kafka", "seele", "miyabi", "frieren-maid", "shenhe"],
       ["ereshkigal", "ereshkigal-2", "akiha", "yang-guifei", "saber-alter", "jalter", "skadi", "shiki", "holo", "senjougahara", "yukino"],
       ["ai-pink", "ai-red", "kana-apron", "kana-beret", "kana-white", "kana-cat", "kana-idol", "elaina", "elaina-sit", "elaina-white", "sumi"],
       ["mio", "kurumi-black", "kurumi-red", "takina", "takina-beach", "chisato", "mahiru-bear", "mahiru-tee", "chinatsu", "kato", "alya", "makima"]] }
   ];
-  function floor(row) { return TOP + STEP * (row + 1) - 12; }
+  function floor(s, row) { return TOP + (s.step || STEP) * (row + 1) - 12; }
   // A set shows one cover beside its spines: this is how much room it takes
   function front(b) { return b.n ? 66 : 0; }
   function lineUp(ids, x, w, pack, y) {
@@ -330,14 +341,14 @@
   // Every thing in the order it stands, which is also the order of the arrows on the card
   SHELVES.forEach(function (s) {
     BOOKS.forEach(function (b) { if (!b.n && s.rows.some(function (r) { return r.indexOf(b.id) >= 0; })) b.scale = (b.box ? 118 : b.tall || s.tall) / b.h; });
-    s.boards = s.rows.map(function (ids, row) { return lineUp(ids, s.x + 14, s.w - 28, s.pack, floor(row)); });
+    s.boards = s.rows.map(function (ids, row) { return lineUp(ids, s.x + 14, s.w - 28, s.pack, floor(s, row)); });
     s.posters = lineUp(s.wall, s.x, s.w);
     s.items = [].concat.apply([], s.boards);
   });
   var ITEMS = [].concat.apply([], SHELVES.map(function (s) { return s.items; }).concat(SHELVES.map(function (s) { return s.posters; })));
-  // Where a thing came from. buy: a trip; shop, price in dong (or yen or ringgit) and when: "2026-05"; or gift. Each part may be missing.
+  // Where a thing came from. buy: a trip; shop, price in dong (or yen or ringgit) and when: "2026-05", or "2018" when the month is forgotten; or gift. Each part may be missing.
   // Books: each is the cover price of one volume (yen with inYen), guess: true when no shop lists it and it is only the usual price. japanese: [yen for one, titles] of the Japanese volumes in a set.
-  var TRIP = { my: [L("Malaysia", "Malaysia"), "2026-07", L("Mua ở Malaysia, chuyến Kuala Lumpur tháng 7/2026", "Bought in Malaysia, on the Kuala Lumpur trip of July 2026")], jp: [L("Nhật Bản", "Japan"), "2025-09", L("Mua ở Nhật, chuyến Tokyo tháng 9/2025", "Bought in Japan, on the Tokyo trip of September 2025")] };
+  var TRIP = { my: [L("Malaysia", "Malaysia"), "2026-07", L("Mua ở Malaysia, chuyến Kuala Lumpur tháng 7/2026", "Bought in Malaysia, on the Kuala Lumpur trip of July 2026")], jp: [L("Nhật Bản", "Japan"), "2025-09", L("Mua ở Nhật, chuyến Tokyo tháng 9/2025", "Bought in Japan, on the Tokyo trip of September 2025")], us: [L("Mỹ", "United States"), "2018", L("Mua ở Mỹ năm 2018", "Bought in the United States in 2018")] };
   var SHOPS = { shopee: "Shopee", m: "M Figure", joker: "Joker Face", fahasa: "Fahasa" };
   // Dong for one ringgit and one yen in the month of each trip (July 2026, September 2025)
   var RATE = { ringgit: 6440, yen: 179 };
@@ -350,7 +361,7 @@
   }
   function rough(i) { return !!(i.guess || i.inYen || i.japanese || i.yen || i.ringgit); }
   function cost(i) { return i.each ? (rough(i) ? "≈ " : "") + dong(value(i)) : i.price ? dong(i.price) : value(i) ? (i.yen ? number(i.yen) + L(" yên", " yen") : i.ringgit + " ringgit") + " (≈ " + dong(value(i)) + ")" : ""; }
-  function month(when, long) { var d = when.split("-"); return L((long ? "tháng " : "") + +d[1] + "/" + d[0], new Date(+d[0], d[1] - 1, 1).toLocaleDateString("en-US", { month: long ? "long" : "short", year: "numeric" })); }
+  function month(when, long) { var d = when.split("-"); if (!d[1]) return long ? L("năm " + d[0], d[0]) : d[0]; return L((long ? "tháng " : "") + +d[1] + "/" + d[0], new Date(+d[0], d[1] - 1, 1).toLocaleDateString("en-US", { month: long ? "long" : "short", year: "numeric" })); }
   function bought(i) {
     if (i.gift) return i.gift + ", " + month(i.when, true) + ".";
     if (i.each) {
@@ -420,12 +431,12 @@
   // Colours of the three shelves: frame, its edge, the back, the front of a board, the words on top
   var LOOK = { books: ["#7a3f22", "#4a2115", "#4f2717", "#9c5832", "#f0c36d"], artbooks: ["#c98f5a", "#9a6536", "#f3e3c4", "#dba873", "#3a180f"], figures: ["#262a36", "#14161e", "#7488ad", "#aebcd6", "#f3f6fb"] };
   function shelf(s) {
-    var c = LOOK[s.id], x = s.x, w = s.w, end = floor(s.rows.length - 1) + 12, glass = s.id === "figures";
+    var c = LOOK[s.id], x = s.x, w = s.w, end = floor(s, s.rows.length - 1) + 12, step = s.step || STEP, glass = s.id === "figures";
     return oval(x + w / 2, end + 24, w / 2 + 14, 13, "#000", ' opacity="0.28"') + rect(x, TOP - 8, w, end - TOP + 32, c[0]) + rect(x + 14, TOP, w - 28, end - TOP, c[2]) +
       rect(x - 8, TOP - 40, w + 16, 40, c[0], ' rx="4"') + rect(x - 8, TOP - 6, w + 16, 6, c[1]) + text(x + w / 2, TOP - 14, 22, c[4], s.name) + rect(x + 14, end + 8, w - 28, 16, c[1]) +
       s.boards.map(function (list, row) {
-        var y = floor(row), up = y - STEP + 24;
-        return (glass ? rect(x + 14, up - 12, w - 28, 4, "#fff6d6") + path("M" + (x + 14) + " " + (up - 8) + "H" + (x + w - 14) + "V" + (up + 44) + "H" + (x + 14) + "z", "url(#rm-led)") : rect(x + 14, up - 12, w - 28, STEP - 24, "url(#rm-shade)")) + rect(x + 14, up - 12, w - 28, STEP - 24, "url(#rm-side)") +
+        var y = floor(s, row), up = y - step + 24;
+        return (glass ? rect(x + 14, up - 12, w - 28, 4, "#fff6d6") + path("M" + (x + 14) + " " + (up - 8) + "H" + (x + w - 14) + "V" + (up + 44) + "H" + (x + 14) + "z", "url(#rm-led)") : rect(x + 14, up - 12, w - 28, step - 24, "url(#rm-shade)")) + rect(x + 14, up - 12, w - 28, step - 24, "url(#rm-side)") +
           rect(x + 14, y - 7, w - 28, 10, c[3]) + list.map(thing).join("") + rect(x + 14, y + 3, w - 28, 9, s.id === "artbooks" ? c[0] : c[1]) + (s.id === "artbooks" ? rect(x + 14, y - 5, w - 28, 8, c[3]) : "") + rect(x + 14, y + 3, w - 28, 9, "url(#rm-lying)");
       }).join("") + (glass ? '<g pointer-events="none">' + [0.08, 0.56].map(function (p) { return path("M" + (x + w * p + 150) + " " + TOP + "h70L" + (x + w * p + 60) + " " + end + "h-70z", "#fff", ' opacity="0.07"'); }).join("") + rect(x + w / 2 - 2, TOP, 4, end - TOP, c[1], ' opacity="0.35"') + "</g>" : "");
   }
@@ -506,7 +517,7 @@
     var last = "", stops = Object.keys(months).sort().map(function (m) {
       var year = m.slice(0, 4), first = year !== last, list = months[m], trip = list[0].buy;
       last = year;
-      return '<li class="rm-stop">' + (first ? '<strong class="rm-year">' + year + "</strong>" : "") + '<div class="rm-buys">' + list.map(function (i) { return button("open", i.id, mini(i) + "<span>" + i.name + "</span>", "rm-buy", ' title="' + i.name + '"'); }).join("") + '</div><p><b>' + month(m.slice(0, 7)) + "</b>" + (trip ? " · " + TRIP[trip][0] : "") + "<small>" + [things(list.length), total(list)].filter(Boolean).join(", ") + "</small></p></li>";
+      return '<li class="rm-stop">' + (first ? '<strong class="rm-year">' + year + "</strong>" : "") + '<div class="rm-buys">' + list.map(function (i) { return button("open", i.id, mini(i) + "<span>" + i.name + "</span>", "rm-buy", ' title="' + i.name + '"'); }).join("") + '</div><p><b>' + month(monthOf(list[0])) + "</b>" + (trip ? " · " + TRIP[trip][0] : "") + "<small>" + [things(list.length), total(list)].filter(Boolean).join(", ") + "</small></p></li>";
     }).join("");
     return '<div class="wrap rm-stats"><h2>' + L("Sổ chi tiêu", "The ledger") + '</h2><div class="records">' +
       "<div><span>" + L("Tổng giá trị", "Total value") + '</span><strong class="rm-total">' + dong(sum(paid)) + "</strong><small>" + L("Từ ", "From ") + things(paid.length) + L(". Manga và light novel tính theo giá bìa, yên và ringgit theo tỷ giá tháng đi", ". Manga and light novels at their cover price, yen and ringgit at the rate of the month of the trip") + "</small></div>" +
