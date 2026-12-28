@@ -20,6 +20,13 @@ const STEPS = {
   "acqua.html": [`await click("[data-photo]")`, `await click(".tabs [data-open]")`, `for (let i = 0; i < 3; i++) { await click('[data-iw="roll"]'); await tick(); await tick(); }`],
   "quiz.html": [`for (let i = 0; i < 10; i++) { document.querySelector('[data-qz="answer"]').click(); await tick(); document.querySelector('[data-qz="next"]').click(); await tick(); }`, `await click('[data-qz="copy"]'); await click('[data-qz="again"]')`],
   "room.html": [`for (const x of document.querySelectorAll("[data-rm]")) { x.dispatchEvent(new MouseEvent("click", { bubbles: true })); await tick(); }`],
+  // Made-up numbers in place of GoatCounter, which first refuses the key and then accepts it
+  "stats.html": [
+    `window.sample = false; window.fetch = async url => !sample ? { ok: false, status: 401 } : { ok: true, status: 200, json: async () => /total/.test(url) ? { stats: [{ day: "2026-12-28", daily: 5, hourly: Array(24).fill(1) }] } : /hits/.test(url) ? { hits: [{ path: "/", count: 3, title: "x" }, { path: "/quiz.html", count: 2, title: "x" }] } : { stats: ["", "phone", "VN"].map(id => ({ id, name: id, count: 1 })) } };
+     window.enter = async () => { document.getElementById("st-key").value = "sample"; document.querySelector("#stats form").requestSubmit(); await new Promise(f => setTimeout(f, 700)); }`,
+    `await click('[data-st="skip"]'); await enter(); sample = true; await enter()`,
+    `await new Promise(f => setTimeout(f, 2500)); if (!document.querySelector("#st-systems .bar")) throw new Error("the lists did not load")`,
+    `await click('[data-st="range"]'); await click('[data-st="out"]')`],
   "work.html": [`await click("[data-wk]")`, `await click("[data-photo]")`],
   "education.html": [`await click("[data-edu]")`, `await click('[data-edu="stop"][data-value="2"]'); await click("[data-photo]")`],
   "interests.html": [

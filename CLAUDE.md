@@ -10,6 +10,7 @@ A new page loads this in `<head>`, before `<title>`, and has a `.site-nav` (the 
 <html lang="vi">
 <script src="assets/i18n.js"></script>
 <script src="assets/lang/common.js"></script>
+<script src="assets/guest.js" defer></script>
 ```
 
 Three ways to add text:
@@ -60,6 +61,12 @@ The interactive scene at the top of each Interests view (the room, the TV, the b
 ## Menu order
 
 Interests, Room, Destinations, Acquaintances, Education, Work, Quiz. A new page goes at the right end, just before the VI/EN switch, unless the owner says otherwise. Every page has its own copy of the menu, so change all of them.
+
+Stats comes after Quiz, but only in the owner's browser: `assets/guest.js` adds it, so it is not in the menu of any page.
+
+## Stats
+
+`assets/guest.js`, on every page, counts visits with GoatCounter (site code in `CODE`; only on the real address, never in a browser that is signed in or marked `skipgc`). `stats.html` (`assets/dashboard.js`) reads the numbers with the owner's API key, which is typed there once per browser and kept in `localStorage`. Never put the key in this repository. Paths, titles and referrers in the answers are written by visitors: always pass them through `esc()`. Counting began on `FIRST`; there are no numbers from before. A new page in the menu also gets its name in `PAGES`.
 
 ## Privacy
 
