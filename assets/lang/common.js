@@ -24,7 +24,6 @@ I18N.add([
   ["Quê hương", "Hometown"],
   ["Đố vui", "Quiz"],
   ["Phòng", "Room"],
-  ["Thống kê", "Stats"],
   ["Đường dẫn", "Breadcrumb"],
   ["Lên đầu", "Back to top"],
 

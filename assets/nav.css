@@ -113,6 +113,3 @@ html[lang="vi"] body [lang="en"], html[lang="en"] body [lang="vi"] { display: no
 @media (max-width: 600px) {
   .tabs .tab { padding-inline: 11px; font-size: 15px; }
 }
-
-/* One more item, which only the owner sees (guest.js) */
-@media (min-width: 941px) and (max-width: 1160px) { .site-nav ul:has(#nav-stats) a { padding-inline: 12px; } }
