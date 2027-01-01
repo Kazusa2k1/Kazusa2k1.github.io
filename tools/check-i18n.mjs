@@ -31,6 +31,11 @@ const STEPS = {
       `await click("#${g}View .gv-tabs [data-tab=relations]"); await click("#${g}View [data-node]")`,
       `await click("#${g}View .gv-tabs [data-tab=roster]"); await click("#${g}View [data-char]"); document.getElementById("gvProfile").close()`]),
     `setView("genshin"); await click("#genshinView .gv-tabs [data-tab=map]"); await click("#genshinView [data-region]"); await click("[data-journey]")`,
+    // League of Legends: every button, each ability of one champion, all rounds of the scope, every file, an empty search
+    `setView("lol"); await click('#lolView [data-ll]:not([data-ll="open"])'); await click('#lolView [data-ll="fly"]'); for (let i = 0; i < 12; i++) { document.querySelectorAll('#lolView [data-ll="accuse"]')[i].click(); await tick(); }`,
+    `for (let i = 0; i < 10; i++) { document.querySelectorAll('#lolView [data-ll="shoot"]')[i % 4].click(); await tick(); document.querySelector('#lolView [data-ll="next"]').click(); await tick(); }`,
+    `for (const b of document.querySelectorAll('#lolView [data-grid] [data-ll="open"]')) { b.click(); await tick(); } await click('#lolView [data-ll="skill"]'); await click('#lolView [data-ll="step"]'); document.querySelector("#lolView dialog").close()`,
+    `{ const box = document.querySelector('#lolView [data-lls="q"]'); box.value = "zzz"; box.dispatchEvent(new Event("input", { bubbles: true })); await tick(); await click('#lolView [data-ll="clear"]'); }`,
     `setView("outlast"); await click("#outlastView [data-ol]"); await click('#outlastView [data-ol="lamp"]')`,
     ...["muTable"].map(id => `await click("#${id}")`),
     `for (const c of characters) { openDetail(c.id, false); await tick(); }`, `closeDetail()`,
