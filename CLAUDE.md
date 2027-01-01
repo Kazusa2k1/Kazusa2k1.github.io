@@ -72,7 +72,7 @@ The Light novels view is a lantern festival at night: the top 20 as lanterns, sk
 
 ## Outlast
 
-The Outlast view is one of the Games tabs: an original drawn bedroom at 2 a.m. where seven shadows turn out to be ordinary things under the light, a small hold-your-breath game, and four lines on the series. `assets/outlast.js` holds it all (one entry per shadow in `THINGS`, texts as `I18N.pick`), styles in `outlast.css`; `games.js` calls it and shows its card on the Games view. Use no characters, pictures or interface from the real game, and no opinions or play time the owner has not given. The dark card on the home page is a smaller drawing in `index.html`; the number of games next to it is typed by hand.
+The Outlast view is one of the Games tabs. The guide to the games comes first: one entry per game in `GAMES` (trailer, facts, score), a comparison, a “which one to play” chooser and the story behind the series. Then an original drawn bedroom at 2 a.m. where seven shadows turn out to be ordinary things under the light, and a small hold-your-breath game. Game footage is shown only by embedding videos of Red Barrels’ own YouTube channel (@RedBarrelsGames); do not save screenshots in the repo. `assets/outlast.js` holds it all (one entry per shadow in `THINGS`, texts as `I18N.pick`), styles in `outlast.css`; `games.js` calls it and shows its card on the Games view. Draw no characters, scenes or interface from the real game, and write no opinions or play time the owner has not given. The dark card on the home page is a smaller drawing in `index.html`; the number of games next to it is typed by hand.
 
 ## Visual novels
 

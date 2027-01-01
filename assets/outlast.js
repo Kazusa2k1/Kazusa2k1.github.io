@@ -1,5 +1,6 @@
-// The Outlast view of the Games tab: an original drawing of a bedroom at 2 a.m. after a horror game.
-// In the dark seven things look like monsters; the light shows what they are. Nothing here is taken from the game.
+// The Outlast view of the Games tab: a guide to the four games, with the trailers of the developer's own YouTube
+// channel, then an original drawing of a bedroom at 2 a.m. after a horror game.
+// In the dark seven things look like monsters; the light shows what they are. No picture here is copied from the games.
 // games.js calls Outlast.show(box) and Outlast.banner(). Styles: outlast.css.
 window.Outlast = (() => {
   const L = I18N.pick;
@@ -41,19 +42,66 @@ window.Outlast = (() => {
   // The branch is outside, so the window frame goes in front of it.
   const room = ROOM + THINGS[1].art + FRONT + THINGS.filter(t => t.id !== "branch").map(t => t.art).join("");
 
-  const SERIES = [
-    ["2013", "Outlast", L("Phần đầu tiên, cũng là game đầu tay của studio.", "The first one, and the studio’s first game.")],
-    ["2014", "Outlast: Whistleblower", L("Bản mở rộng của phần đầu.", "The expansion to the first game.")],
-    ["2017", "Outlast 2", L("Câu chuyện mới, nhân vật mới.", "A new story with new characters.")],
-    ["2024", "The Outlast Trials", L("Bản chính thức, chơi một mình hoặc cùng bạn bè.", "The full release, played alone or with friends.")]
+  // video: only uploads of youtube.com/@RedBarrelsGames (the launch trailer of Outlast 2 is age-restricted and cannot be embedded, so its teaser is here). score: Metacritic, PC version.
+  const GAMES = [
+    { id: "one", year: "2013", name: "Outlast", video: "ZkSydla4sxo", score: 80,
+      lead: L("Phần mở đầu, và là game đầu tay của Red Barrels. Khoảng 10 người làm trong 14 tháng.", "The one that started it, and the first game by Red Barrels. About 10 people made it in 14 months."),
+      facts: [[L("Nơi xảy ra", "Where"), L("Một bệnh viện tâm thần hẻo lánh trên núi ở bang Colorado, Mỹ.", "A remote psychiatric hospital in the mountains of Colorado, USA.")],
+        [L("Bạn là", "You are"), L("Một nhà báo điều tra tự do, tới đó vì một lời báo tin giấu tên.", "A freelance investigative journalist who follows an anonymous tip.")],
+        [L("Điểm riêng", "What stands out"), L("Hành lang hẹp, tối đen. Muốn thấy đường phải dùng chế độ nhìn đêm của máy quay, mà pin thì hiếm.", "Narrow, pitch-dark corridors. To see, you need the night vision of your camcorder, and batteries are scarce.")],
+        [L("Chơi trên", "Play it on"), "PC, PS4, Xbox One, Mac, Linux, Switch"], [L("Ra mắt", "Released"), I18N.date("2013-09-04") + " (PC)"]] },
+    { id: "dlc", year: "2014", name: "Outlast: Whistleblower", video: "-aMJB6BDX4w",
+      lead: L("Bản mở rộng, kể chuyện trước và song song với phần đầu. Nên chơi sau phần đầu.", "The expansion, set before and during the first game. Best played after it."),
+      facts: [[L("Nơi xảy ra", "Where"), L("Vẫn bệnh viện đó, nhìn từ phía bên trong.", "The same hospital, seen from the inside.")],
+        [L("Bạn là", "You are"), L("Chính người đã gửi lời báo tin ở phần đầu.", "The person who sent the tip in the first game.")],
+        [L("Điểm riêng", "What stands out"), L("Lối chơi giữ nguyên, nhưng bạn không phải người tìm đến mà là người tìm đường ra.", "It plays the same, but this time you did not come to look around. You are trying to leave.")],
+        [L("Chơi trên", "Play it on"), "PC, PS4, Xbox One, Mac, Linux, Switch"], [L("Ra mắt", "Released"), I18N.date("2014-05-06") + " (PC, PS4)"]] },
+    { id: "two", year: "2017", name: "Outlast 2", video: "YhiP5FBcCXc", score: 75,
+      lead: L("Câu chuyện mới, nhân vật mới. Ra khỏi bốn bức tường nhưng không vì thế mà dễ thở hơn.", "A new story with new characters. It leaves the four walls behind, which does not make it any easier to breathe."),
+      facts: [[L("Nơi xảy ra", "Where"), L("Vùng hoang vắng ở bang Arizona, trong một ngôi làng do một giáo phái cai quản.", "The Arizona wilderness, in a village ruled by a cult.")],
+        [L("Bạn là", "You are"), L("Một người quay phim đi tìm vợ sau khi trực thăng rơi.", "A cameraman looking for his wife after a helicopter crash.")],
+        [L("Điểm riêng", "What stands out"), L("Không gian rộng với ruộng ngô, cỏ cao và ao nước để nấp. Máy quay có thêm micro nghe tiếng bước chân từ xa, và bạn phải tự băng bó vết thương.", "Open spaces with cornfields, tall grass and ponds to hide in. The camera gains a microphone that hears distant footsteps, and you bandage your own wounds.")],
+        [L("Chơi trên", "Play it on"), "PC, PS4, Xbox One, Switch"], [L("Ra mắt", "Released"), I18N.date("2017-04-25")]] },
+    { id: "trials", year: "2024", name: "The Outlast Trials", video: "JLL0uDxqojQ", score: 69,
+      lead: L("Phần tiền truyện và là phần đầu tiên chơi được cùng bạn bè, tối đa bốn người.", "A prequel, and the first one you can play with friends, up to four of you."),
+      facts: [[L("Nơi xảy ra", "Where"), L("Một cơ sở thí nghiệm bí mật năm 1959, giữa thời Chiến tranh Lạnh.", "A secret test facility in 1959, in the middle of the Cold War.")],
+        [L("Bạn là", "You are"), L("Một người bị đưa vào làm vật thí nghiệm, phải vượt qua từng thử thách.", "A person taken in as a test subject, who has to get through one trial after another.")],
+        [L("Điểm riêng", "What stands out"), L("Chia thành từng màn để chơi lại nhiều lần. Có kính nhìn đêm, chai gạch để ném và thiết bị hỗ trợ như chữa thương, khói, làm choáng.", "Built as separate trials to replay. You get night-vision goggles, bottles and bricks to throw, and gadgets that heal, make smoke or stun.")],
+        [L("Chơi trên", "Play it on"), "PC, PS4, PS5, Xbox One, Xbox Series X|S, Switch 2"], [L("Ra mắt", "Released"), I18N.date("2024-03-05") + L(" (chơi sớm trên PC từ 2023)", " (early access on PC from 2023)")]] }
+  ];
+  const YES = L("Có", "Yes"), NO = L("Không", "No");
+  // One row per question; a column for Outlast with its expansion, Outlast 2 and Trials.
+  const RULES = [
+    [L("Đánh trả được không?", "Can you fight back?"), NO, NO, L("Chỉ làm choáng, đánh lạc hướng", "Only stun or distract")],
+    [L("Nhìn trong bóng tối bằng gì?", "How do you see in the dark?"), L("Máy quay", "Camcorder"), L("Máy quay", "Camcorder"), L("Kính nhìn đêm", "Goggles")],
+    [L("Phải tiết kiệm pin?", "Do batteries run out?"), YES, YES, YES],
+    [L("Nghe được kẻ địch từ xa?", "A tool to hear enemies far away?"), NO, L("Có, bằng micro", "Yes, a microphone"), NO],
+    [L("Phải tự chữa vết thương?", "Do you treat your own wounds?"), NO, YES, YES],
+    [L("Chơi cùng bạn bè?", "Can friends join?"), NO, NO, L("Tối đa 4 người", "Up to 4 players")]
+  ];
+  const ASK = [
+    [L("Tối nay bạn chơi với ai?", "Who are you playing with tonight?"), [[L("Một mình, tắt đèn", "Alone, lights off"), ""], [L("Rủ thêm hội bạn", "With a group of friends"), "trials"]]],
+    [L("Bạn sợ chỗ nào hơn?", "Which place scares you more?"), [[L("Hành lang kín, không lối thoát", "A closed corridor with no way out"), "one"], [L("Cánh đồng tối, không biết ai ở trong", "A dark field, and no idea who is in it"), "two"]]],
+    [L("Bạn đã chơi phần đầu chưa?", "Have you played the first game?"), [[L("Chưa", "Not yet"), ""], [L("Rồi", "Yes"), "done"]]]
+  ];
+  const WHY = {
+    one: L("Kín, tối và ngắn gọn. Đây cũng là chỗ bắt đầu dễ hiểu nhất.", "Closed in, dark and to the point. It is also the easiest place to start."),
+    dlc: L("Bạn thích hành lang kín và đã xong phần đầu, vậy thì bản mở rộng là bước tiếp theo.", "You like closed corridors and have finished the first game, so the expansion comes next."),
+    two: L("Rộng, hoang vắng, và câu chuyện tách riêng nên chơi trước cũng được.", "Wide and deserted, with a separate story, so you can start here too."),
+    trials: L("Phần duy nhất chơi chung được. Hét chung đỡ sợ hơn hét một mình.", "The only one you can play together. Screaming in a group is easier than screaming alone.")
+  };
+  const STORY = [
+    ["14", L("tháng để làm phần đầu, với khoảng 10 người từng làm Prince of Persia, Assassin’s Creed và Splinter Cell.", "months to make the first game, by about 10 people who had worked on Prince of Persia, Assassin’s Creed and Splinter Cell.")],
+    ["18", L("tháng đi tìm nhà đầu tư mà không ai nhận, theo lời đồng sáng lập Philippe Morin.", "months spent looking for investors without finding one, according to co-founder Philippe Morin.")],
+    ["3", L("tác phẩm gợi ý cho phần đầu: game Amnesia: The Dark Descent cùng hai phim REC và Quarantine.", "works that inspired the first game: the game Amnesia: The Dark Descent and the films REC and Quarantine.")]
   ];
 
-  let box, found, timer, raf, streak = 0;
+  let box, found, timer, raf, streak = 0, open = "one", picks = [];
   const q = s => box.querySelector(s);
 
   function banner() {
     return `<button type="button" class="ol-banner" data-game="outlast" translate="no"><svg viewBox="0 60 1200 510" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><g class="ol-lit">${room}</g><g class="ol-eyes">${THINGS.map(t => t.eyes).join("")}</g></svg>
-      <span class="ol-banner-text"><strong>Outlast</strong><span>${L("2 giờ sáng, vừa tắt game. Cái gì ở góc phòng kia?", "2 a.m., game just closed. What is that in the corner?")}</span></span></button>`;
+      <span class="ol-banner-text"><strong>Outlast</strong><span>${L("Bốn phần game, trailer, nên chơi phần nào trước, và một căn phòng lúc 2 giờ sáng.", "Four games, their trailers, which one to play first, and a room at 2 a.m.")}</span></span></button>`;
   }
 
   function show(el) {
@@ -62,7 +110,24 @@ window.Outlast = (() => {
     clearTimeout(timer);
     cancelAnimationFrame(raf);
     box.innerHTML = `<div class="ol" translate="no">
-      <header class="gv-head"><div><h1>Outlast</h1><p>${L("2 giờ sáng. Bạn vừa tắt game, và căn phòng bỗng có bảy vị khách. Soi đèn vào từng cái bóng xem đó là gì.", "2 a.m. You have just closed the game, and the room suddenly has seven guests. Shine the light on each shadow to see what it is.")}</p></div>
+      <header class="gv-head"><div><h1>Outlast</h1><p>${L("Loạt game kinh dị sinh tồn góc nhìn thứ nhất của Red Barrels, một studio độc lập ở Canada. Bạn không phải anh hùng, cũng gần như không có gì để đánh trả. Gặp nguy hiểm thì chạy, trốn, và mong là pin còn đủ.", "A first-person survival horror series by Red Barrels, an independent studio in Canada. You are no hero and have almost nothing to fight back with. When there is danger you run, hide, and hope the battery lasts.")}</p></div>
+        <span class="ol-adult">${L("Dành cho người lớn: có cảnh máu me, bạo lực nặng", "For adults: gore and strong violence")}</span></header>
+      <div class="gv-tabs ol-tabs" role="group" aria-label="${L("Chọn phần game", "Choose a game")}">${GAMES.map(g => `<button type="button" data-ol="game" data-id="${g.id}">${g.name}</button>`).join("")}</div>
+      <section class="ol-file" data-file aria-live="polite"></section>
+
+      <section class="ol-part"><h2>${L("Khác nhau ở đâu?", "How do they differ?")}</h2>
+        <div class="gv-scroll" tabindex="0" role="region" aria-label="${L("Bảng so sánh", "Comparison table")}"><table class="ol-rules"><thead><tr><td></td><th scope="col">Outlast + Whistleblower</th><th scope="col">Outlast 2</th><th scope="col">The Outlast Trials</th></tr></thead>
+          <tbody>${RULES.map(r => `<tr><th scope="row">${r[0]}</th>${r.slice(1).map(x => `<td class="${x === NO ? "no" : ""}">${x}</td>`).join("")}</tr>`).join("")}</tbody></table></div></section>
+
+      <section class="panel ol-ask"><div><h2>${L("Nên chơi phần nào?", "Which one should you play?")}</h2>
+          ${ASK.map((a, i) => `<fieldset><legend>${a[0]}</legend>${a[1].map((o, k) => `<button type="button" class="gv-chip" data-ol="pick" data-i="${i}" data-k="${k}" aria-pressed="false">${o[0]}</button>`).join("")}</fieldset>`).join("")}</div>
+        <div class="ol-answer" role="status" data-answer></div></section>
+
+      <section class="ol-part"><h2>${L("Chuyện phía sau", "Behind the series")}</h2>
+        <ul class="ol-story">${STORY.map(x => `<li><b>${x[0]}</b><span>${x[1]}</span></li>`).join("")}</ul>
+        <p>${L("Loạt game còn sắp có phim, với J. T. Petty, người viết kịch bản game, viết luôn kịch bản phim.", "A film is also in the works, written by J. T. Petty, who wrote the games.")}</p></section>
+
+      <header class="gv-head ol-part"><div><h2>${L("2 giờ sáng, vừa tắt game", "2 a.m., just closed the game")}</h2><p>${L("Căn phòng bỗng có bảy vị khách. Soi đèn vào từng cái bóng xem đó là gì.", "The room suddenly has seven guests. Shine the light on each shadow to see what it is.")}</p></div>
         <div class="ol-heart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C5 15 2 12 2 8a5 5 0 0 1 10-1.5A5 5 0 0 1 22 8c0 4-3 7-10 13z"/></svg><b data-bpm></b><span>${L("nhịp tim của bạn (đoán thế)", "your heart rate (our guess)")}</span></div></header>
       <div class="ol-room"><svg viewBox="0 0 ${W} ${H}" aria-hidden="true">
           <defs><radialGradient id="olBeam"><stop offset=".45" stop-color="#fff"/><stop offset="1" stop-color="#000"/></radialGradient>
@@ -82,10 +147,10 @@ window.Outlast = (() => {
         <svg viewBox="0 0 320 300" aria-hidden="true"><path d="M0 0h320v300H0z" fill="#0b0d16"/><path d="M70 20h180v246H70z" fill="#1c1a26"/><path d="M84 34h152v96H84zM84 144h152v108H84z" fill="#252230"/><circle cx="232" cy="150" r="7" fill="#c99245"/><path d="M70 266h180v9H70z" fill="#ffd98a"/><path d="M70 275h180l44 25H26z" fill="#ffd98a" opacity=".16"/>
           <g data-walker transform="translate(-90)"><path d="M0 266h26v9H0zM42 266h26v9H42z" fill="#0b0d16"/></g><path d="M0 260h70v20H0zM250 260h70v20h-70z" fill="#0b0d16"/></svg></section>
 
-      <section class="ol-about"><h2>${L("Còn Outlast là gì?", "So what is Outlast?")}</h2>
-        <p>${L("Loạt game kinh dị sinh tồn góc nhìn thứ nhất của Red Barrels, một studio ở Montréal. Hai phần chính nổi tiếng vì gần như không cho bạn đánh trả: gặp nguy hiểm thì chỉ có chạy hoặc trốn.", "A first-person survival horror series by Red Barrels, a studio in Montréal. The two main games are known for giving you almost no way to fight back: when there is danger, you run or you hide.")}</p>
-        <ol>${SERIES.map(s => `<li><b>${s[0]}</b><strong>${s[1]}</strong><span>${s[2]}</span></li>`).join("")}</ol>
-        <p class="ol-small">${L("Căn phòng và hai trò chơi nhỏ ở trên là tranh tưởng tượng vẽ riêng cho trang này, không phải hình ảnh trong game.", "The room and the two small games above are imaginary and were made for this site. They are not pictures from the game.")}</p></section></div>`;
+      <p class="ol-small">${L("Trailer được phát từ kênh YouTube chính thức của Red Barrels. Căn phòng và trò nín thở là tranh vẽ riêng cho trang này, không có trong game. Thông tin và điểm Metacritic (bản PC) lấy qua", "The trailers play from Red Barrels’ official YouTube channel. The room and the breath game were drawn for this site and are not in the games. Facts and Metacritic scores (PC version) come from")} <a href="https://en.wikipedia.org/wiki/Outlast" target="_blank" rel="noreferrer">Wikipedia</a>.</p></div>`;
+    picks = [];
+    file();
+    answer();
     light(600, 60);
     tell();
     hold();
@@ -100,9 +165,27 @@ window.Outlast = (() => {
       if (!b) return;
       if (b.dataset.ol === "look") { aim(+b.dataset.i); look(+b.dataset.i); }
       else if (b.dataset.ol === "start") listen();
+      else if (b.dataset.ol === "game") { open = b.dataset.id; file(); if (b.closest("[data-answer]")) q(".ol-tabs").scrollIntoView({ block: "center" }); }
+      else if (b.dataset.ol === "pick") { picks[+b.dataset.i] = +b.dataset.k; answer(); }
       else if (found.size === THINGS.length) { found.clear(); light(600, 60); tell(); }
       else { THINGS.forEach((t, i) => found.add(i)); tell(); }
     });
+  }
+
+  function file() {
+    const g = GAMES.find(x => x.id === open);
+    box.querySelectorAll(".ol-tabs button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.id === open)));
+    q("[data-file]").innerHTML = `<div class="ol-video"><iframe src="https://www.youtube-nocookie.com/embed/${g.video}?rel=0" title="${L("Trailer chính thức: ", "Official trailer: ") + g.name}" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+        <a href="https://www.youtube.com/watch?v=${g.video}" target="_blank" rel="noreferrer">${L("Không xem được? Mở trên YouTube", "Not playing? Open it on YouTube")}</a></div>
+      <div class="ol-facts"><div class="ol-name"><div><b>${g.year}</b><h2>${g.name}</h2></div>${g.score ? `<p><strong>${g.score}</strong><span>Metacritic</span></p>` : ""}</div>
+        <p>${g.lead}</p><dl>${g.facts.map(x => `<div><dt>${x[0]}</dt><dd>${x[1]}</dd></div>`).join("")}</dl></div>`;
+  }
+
+  function answer() {
+    box.querySelectorAll('[data-ol="pick"]').forEach(b => b.setAttribute("aria-pressed", String(picks[+b.dataset.i] === +b.dataset.k)));
+    const [who, where, played] = ASK.map((a, i) => picks[i] === undefined ? undefined : a[1][picks[i]][1]), left = [who, where, played].filter(x => x === undefined).length;
+    const id = who === "trials" ? "trials" : left ? "" : where === "one" && played === "done" ? "dlc" : where, g = GAMES.find(x => x.id === id);
+    q("[data-answer]").innerHTML = g ? `<b>${g.name}</b><p>${WHY[id]}</p><button type="button" class="gv-main" data-ol="game" data-id="${id}">${L("Xem phần này", "See this one")}</button>` : `<p>${L(`Trả lời thêm ${left} câu nữa.`, left === 1 ? "1 more question to answer." : `${left} more questions to answer.`)}</p>`;
   }
 
   function light(x, y) { const c = q("[data-beam]"); c.setAttribute("cx", x.toFixed(0)); c.setAttribute("cy", y.toFixed(0)); }
