@@ -64,7 +64,17 @@ The Anime view has the top 20 on a stage, the TV, and every anime the owner fini
 
 ## Manga
 
-The Manga view has the top 20 as a page of black-and-white manga (a panel gets its colors under the pointer), a shelf with every volume read, and every manga and manhwa the owner finished or is still reading and scored 7 or more. It works like Anime: `assets/manga-data.js`, covers in `assets/manga/ID.webp` and `top/ID.webp`, the top 20 in `favorite-reading-data` in `interests.html`, drawn by `assets/manga.js` and `manga.css`, the count on the home page typed by hand. Light novels still have only their top 20.
+The Manga view has the top 20 as a page of black-and-white manga (a panel gets its colors under the pointer), a shelf with every volume read, and every manga and manhwa the owner finished or is still reading and scored 7 or more. It works like Anime: `assets/manga-data.js`, covers in `assets/manga/ID.webp` and `top/ID.webp`, the top 20 in `favorite-reading-data` in `interests.html`, drawn by `assets/manga.js` and `manga.css`, the count on the home page typed by hand.
+
+## Light novels
+
+The Light novels view is a lantern festival at night: the top 20 as lanterns, sky lanterns with a random title, the books still being read as waxing moons, genres as a constellation, finished books as paper strips. It works like Manga: `assets/novels-data.js`, covers in `assets/novels/ID.webp` and `top/ID.webp`, the top 20 in `favorite-reading-data`, drawn by `assets/novels.js` and `novels.css`, the count on the home page typed by hand.
+
+Each list has a look of its own; keep them different.
+
+## When the work is done
+
+Commit and push to `main` right after the checks pass, without asking.
 
 ## Menu order
 

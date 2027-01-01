@@ -174,13 +174,13 @@
   /* ---------- Light novels: an open book ---------- */
 
   scenes["light-novels"] = {
-    view: "lightNovelsView", at: 0, busy: false,
+    view: "lightNovelsView", after: "#lightNovelsTop", at: 0, busy: false,
     left: w => `<img src="${w.cover}" alt="">`,
     right: w => `<p class="lv-rank">${L("Hạng", "No.")} ${w.rank}</p><h3>${esc(w.shortTitle)}</h3><p>${names(w.authors)}</p><p>${w.genres.slice(0, 4).map(g => T(g)).join(", ")}</p><p class="lv-ink">${num(window.favoriteReading.score(w))}<small>/10</small></p><i>${w.rank}</i>`,
     draw(box) {
       const w = db.lightNovels[0];
       box.innerHTML = `<div class="lv-open"><div class="lv-page left">${this.left(w)}</div><div class="lv-page right">${this.right(w)}</div><div class="lv-leaf" hidden><div class="lv-page right"></div><div class="lv-page left"></div></div></div>
-        <div class="lv-text"><h2>${L("Lật từng trang", "Turn the pages")}</h2><p>${L("Hai mươi bộ light novel, mỗi bộ một trang sách.", "Twenty light novels, one spread for each.")}</p><div class="lv-row">${btn("turn", -1, L("Trang trước", "Back"), "lv-soft")}${btn("turn", 1, L("Lật trang", "Turn the page"), "lv-main")}</div>${btn("open", "", L("Mở hồ sơ bộ này", "Open this one"), "lv-soft")}</div>`;
+        <div class="lv-text"><h2>${L("Lật từng trang", "Turn the pages")}</h2><p>${L("Hai mươi bộ trong top 20, mỗi bộ một trang sách.", "The twenty of my top 20, one spread for each.")}</p><div class="lv-row">${btn("turn", -1, L("Trang trước", "Back"), "lv-soft")}${btn("turn", 1, L("Lật trang", "Turn the page"), "lv-main")}</div>${btn("open", "", L("Mở hồ sơ bộ này", "Open this one"), "lv-soft")}</div>`;
     },
     async act(box, action, value) {
       const all = db.lightNovels;

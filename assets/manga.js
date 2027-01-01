@@ -136,5 +136,5 @@
   [...document.querySelectorAll(".mg-row"), $("mgGenres"), $("mgYears"), $("mgLongest")].forEach(x => once.observe(x));
 
   // Called after a ranking score is changed in the drawer
-  window.favoriteReading.onchange = () => { page(); document.querySelectorAll(".mg-row").forEach(x => x.classList.add("seen")); wall(); };
+  window.favoriteReading.onchange.manga = () => { page(); document.querySelectorAll(".mg-row").forEach(x => x.classList.add("seen")); wall(); };
 })();
