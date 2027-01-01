@@ -181,6 +181,7 @@
 }
 
 .shelf.wide { grid-column: span 2; --spread: 78%; }
+.shelf.full { grid-column: 1 / -1; }
 .shelf:hover, .shelf:focus-visible { --spread: 68%; background: var(--surface-alt); }
 .shelf.wide:hover, .shelf.wide:focus-visible { --spread: 92%; }
 
@@ -211,16 +212,6 @@
 /* Games: transparent character art needs a dark card behind it */
 .fan.games { --spread: 74%; }
 .wide .fan.games img { width: 25%; aspect-ratio: 3 / 4; object-position: top; background: #240606; }
-
-/* Outlast: a dark room, lit under the pointer */
-.night { position: relative; min-height: 240px; justify-content: flex-end; background: #0b0d16; }
-.shelf.night:hover, .shelf.night:focus-visible { background: #0b0d16; }
-.night svg { position: absolute; inset: 0 0 76px; width: 100%; height: calc(100% - 76px); }
-.night-room { filter: brightness(0.14) saturate(0.5); transition: filter 0.35s ease; }
-.night-eyes { fill: #ffe9a8; transition: opacity 0.25s ease; }
-.night:hover .night-room, .night:focus-visible .night-room { filter: none; }
-.night:hover .night-eyes, .night:focus-visible .night-eyes { opacity: 0; }
-.night .shelf-name, .night small { position: relative; }
 
 /* ---------- Smaller screens ---------- */
 

@@ -1,10 +1,9 @@
-// destinations.html. The Hanoi view carries both languages itself, in assets/hanoi.js. How this works: assets/i18n.js
+// destinations.html. The Hanoi and Japan views carry both languages themselves, in assets/hanoi.js and assets/japan.js. How this works: assets/i18n.js
 I18N.englishNumbers();
 
-I18N.keep(["Akihabara", "Wishlist", "Okachimachi", "Kanda", "Akihabara, Tokyo", "LIVE JAPAN", "Shosen Book Tower", "COMIC ZIN", "Melonbooks No.1", "Mandarake Complex", "Suruga-ya Anime & Hobby", "BOOKOFF Ekimae", "K-BOOKS, Radio Kaikan 3F", "Animate Akihabara", "Sanseido atré Akihabara 1",
-  "JR East", "Tsukuba Express", "Tokyo Metro", "Yodobashi Akiba", "Maidreamin", "AmiAmi Figure Tower", "GO TOKYO", "Chiyoda, Tokyo", "nippon.com", "Go Akihabara", "Japan Pop Now", "@akiba_guide", "Figure-lab", "LIG", "Good Smile Lab", "GMCA Census briefing", "New Trafford Stadium", "City Population (Madeira)", "IBGE via City Population (Rio)", "StadiumDB (Bernabéu)", "INSEE", "IBGE",
+I18N.keep(["Wishlist",   "GMCA Census briefing", "New Trafford Stadium", "City Population (Madeira)", "IBGE via City Population (Rio)", "StadiumDB (Bernabéu)", "INSEE", "IBGE",
   "HAN", "PHX", "CMH", "SVO", "LED", "SIN", "NRT", "PVG", "KUL", "LAX", "HKG", "ICN", "DFW", "km", "Airbnb", "UNESCO", "UTC+0", "UTC+1", "UTC−3",
-  "Moscow", "St Petersburg", "Singapore", "Hong Kong", "California", "Phoenix, AZ", "Tokyo", "Seoul", "Texas", "Columbus, OH", "Kuala Lumpur", "Mayer, Arizona", "Mayer, AZ", "Los Angeles", "Las Vegas", "Miami University, Ohio", "Miami U, OH", "Oxford, Ohio", "Chicago", "Ohio", "Malaysia", "Brazil",
+  "Moscow", "St Petersburg", "Singapore", "Hong Kong", "California", "Phoenix, AZ", "Tokyo", "Yokohama", "Seoul", "Texas", "Columbus, OH", "Kuala Lumpur", "Mayer, Arizona", "Mayer, AZ", "Los Angeles", "Las Vegas", "Miami University, Ohio", "Miami U, OH", "Oxford, Ohio", "Chicago", "Ohio", "Malaysia", "Brazil",
   "Hải Phòng", "Cát Bà", "Thanh Hóa", "Sầm Sơn", "Nghệ An", "Cửa Lò", "Huế", "Đà Nẵng", "Khánh Hòa", "Nha Trang", "Cam Ranh", "An Giang", "Phú Quốc", "Flamingo Cát Bà", "Furama Resort", "Vinpearl", "The Anam", "JW Marriott Phú Quốc",
   "Manchester", "Madeira", "Funchal", "Funchal, Madeira", "Rio", "Rio de Janeiro", "Paris", "Madrid", "Old Trafford", "New Trafford", "Santiago Bernabéu", "Real Madrid", "Stade de France", "Man United", "Maracanã", "Flamengo", "Fluminense", "Flamengo & Fluminense", "Flamengo, Fluminense", "Parc des Princes", "PSG", "Paris Saint-Germain", "Manchester United",
   "Pico Ruivo", "Museu CR7", "Laurisilva", "Copacabana", "Prado & Retiro", "Louvre", "Greater Manchester", "Unité urbaine"]);
@@ -155,44 +154,5 @@ I18N.add([
   ["450 bàn trong 438 trận, kỷ lục mọi thời đại của Real Madrid", "450 goals in 438 games — Real Madrid’s all-time record"],
   ["Nguồn", "Sources"],
   ["Khoảng cách tính theo đường thẳng từ Hà Nội. Dân số là của nội thành trừ khi có ghi chú.", "Distances are straight-line from Hanoi. Populations are for the city proper unless noted."],
-  ["Điều tra dân số ONS 2021 (Manchester)", "ONS Census 2021 (Manchester)"], ["Dân cư Paris", "Demographics of Paris"], ["INSEE (Paris)", "INSEE (Paris)"],
-
-  // Akihabara
-  ["Electric Town bắt đầu với khoảng 1.000 cửa hàng điện tử chen chúc trong chừng 1 km² cạnh nhà ga. Ngày nay khu này có vài nghìn cư dân, hàng trăm cửa hàng anime, figure và thẻ bài, cùng khoảng 200 quán cà phê hầu gái và quán theo chủ đề.", "Electric Town began as about 1,000 electronics stores packed into roughly 1 km² beside the station. Today the same blocks hold a few thousand residents, hundreds of anime, figure and card shops, and around 200 maid and concept cafés."],
-  ["Địa chỉ chính thức mang tên “Akihabara” là một khu nhỏ thuộc quận Taitō, phía bắc Electric Town. Khu mua sắm nằm ở Sotokanda, quận Chiyoda.", "The official address “Akihabara” is a small block in Taitō ward, north of Electric Town. The shopping district sits in Sotokanda, Chiyoda."],
-  ["Sotokanda 1–6, khu mà đa số gọi là Akihabara", "Sotokanda 1–6, the district most people mean by Akihabara"],
-  ["Cư dân", "Residents"], ["2.581 hộ, khoảng 10.800 người/km² (3/2025)", "2,581 households, about 10,800 per km² (Mar 2025)"],
-  ["Khách qua ga", "Station users"], ["Mỗi ngày, của 3 hãng tàu (năm tài chính 2024)", "Per day across 3 operators (FY2024)"],
-  ["Địa điểm được liệt kê", "Places listed"], ["Cửa hàng, quán ăn và dịch vụ, trong đó 242 là bán lẻ", "Shops, food and services, 242 of them retail"],
-  ["Cửa hàng theo loại", "Shops by category"], ["Các con số được đếm riêng nên có trùng lặp. Không có thống kê chính thức theo loại cửa hàng.", "Independent counts, so categories overlap. No official census by shop type exists."],
-  ["Cửa hàng anime, figure, game cổ và thẻ bài", "Anime, figure, retro-game and card shops"], ["Các cửa hàng chuyên doanh trên khoảng 15 ô phố.", "Specialty shops across roughly 15 blocks."], ["Cẩm nang Japan Pop Now, 2026", "Japan Pop Now guide, 2026"],
-  ["Quán cà phê hầu gái và quán theo chủ đề", "Maid and concept cafés"], ["154 quán đóng cửa trước chuyến tàu cuối, 16 quán mở khuya mỗi đêm, 16 quán chỉ mở khuya cuối tuần.", "154 close before the last train, 16 stay open late every night, 16 late on weekends only."], ["Ước tính từ Google Maps, 2025", "Google Maps estimate, 2025"],
-  ["Cửa hàng figure cũ", "Used-figure shops"], ["Figure đã qua sử dụng, từ chuỗi lớn tới cửa hàng một tầng.", "Second-hand figures, from big chains to single-floor resellers."], ["Cẩm nang Figure-lab, 2024", "Figure-lab guide, 2024"],
-  ["Hiệu sách manga, light novel và doujin", "Bookstores for manga, light novels and doujin"], ["Năm hiệu bán sách mới, ba hiệu sách cũ, hai hiệu bán lẫn hoặc thiên về đồ lưu niệm. Danh sách ở bên dưới.", "Five new, three used, two mixed or goods-led. They are listed below."], ["Xác nhận còn mở, 8/2026", "Verified open, Aug 2026"],
-  ["Chi nhánh Suruga-ya", "Suruga-ya branches"], ["Mỗi chi nhánh một loại: game, thẻ bài, board game, mô hình nhựa, figure.", "Each covers one category: games, cards, board games, plastic models, figures."],
-  ["Từ 18 quán năm 2005 lên hơn 200 vào năm 2021. Số liệu 2025 cho thấy đà tăng đã chững lại.", "From 18 in 2005 to more than 200 by 2021. The 2025 count suggests the number has levelled off."],
-  ["Năm 2005 và 2013 chỉ đếm quán hầu gái. Năm 2011–2021 tính Sotokanda 1, 3 và 4. Năm 2025 là ước tính từ Google Maps. Mỗi lần đếm có phạm vi khác nhau.", "2005 and 2013 count maid-themed cafés only. 2011–2021 cover Sotokanda 1, 3 and 4. 2025 is a Google Maps estimate. Each count uses a different scope."],
-  ["Mua manga và light novel ở đâu", "Where to buy manga and light novels"],
-  ["Hiệu sách mới lớn nhất Akihabara: 9 tầng, light novel ở tầng 8, truyện tranh ở tầng 6–7", "Biggest new bookstore in Akihabara: 9 floors, light novels on 8F, comics on 6–7F"],
-  ["Cửa hàng chính AKIHABARA Gamers", "AKIHABARA Gamers main store"], ["Tầng 1 bán truyện tranh và tiểu thuyết mới, mở đến 22:00 ngày thường, có quà tặng riêng của cửa hàng", "1F new comics and novels, open to 22:00 on weekdays, store-exclusive extras"],
-  ["Ngay trong tòa nhà ga: sách tổng hợp, truyện tranh, sách ngoại văn", "Inside the station building: general books, comics, foreign titles"],
-  ["3 tầng truyện tranh và doujin, mở đến 22:00", "3 floors of comics and doujin, open to 22:00"],
-  ["Chuyên doujin, ở tầng hầm dưới Hey, cửa hàng doujin gần ga nhất", "Doujin specialist in the basement under Hey, the closest doujin shop to the station"],
-  ["Tầng 3 truyện tranh cổ, tầng 4–5 doujin, tầng 6–8 đồ chơi và figure", "3F vintage comics, 4–5F doujin, 6–8F toys and figures"],
-  ["Sách hướng dẫn đã ngừng in, artbook, light novel bản giới hạn", "Out-of-print guidebooks, art books, limited-edition light novels"],
-  ["Truyện tranh cũ số lượng lớn, mở đến 22:00", "Bulk used comics, open to 22:00"],
-  ["Đồ nhân vật và doujin, cả mới lẫn cũ", "Character goods and doujin, new and used"],
-  ["3 tòa nhà trên nền Toranoana cũ. Việc bán sách không được ghi chính thức", "3 buildings on the old Toranoana site. Book sales aren’t listed officially"],
-  ["Mới", "New"], ["Cũ", "Used"], ["Lẫn cả hai", "Mixed"], ["Đồ lưu niệm", "Goods"], ["manga", "manga"], ["light novel", "light novels"], ["doujin", "doujin"], ["figure", "figures"],
-  ["Đã đóng cửa từ năm 2020: cả ba cửa hàng Toranoana (đóng tháng 8/2022 sau khoảng 28 năm), Yurindō Yodobashi Akiba (1/2023), BOOK EXPRESS và Mansei Shobō.", "Closed since 2020: all three Toranoana stores (gone Aug 2022 after about 28 years), Yurindō Yodobashi Akiba (Jan 2023), BOOK EXPRESS and Mansei Shobō."],
-  ["Nhà ga", "The station"], ["Mở ngày 1/11/1890, 5 tuyến. Số khách mỗi ngày, năm tài chính 2024. Tính riêng lượt lên tàu, đây là ga đông thứ 9 của JR East.", "Opened 1 Nov 1890, 5 lines. Daily passengers, FY2024. By boardings alone it is JR East’s 9th-busiest station."],
-  ["Tuyến Yamanote JY03, Keihin-Tōhoku JK28, Chūō-Sōbu JB19", "Yamanote JY03, Keihin-Tōhoku JK28, Chūō-Sōbu JB19"], ["Ga cuối, đi Asakusa và Tsukuba", "Line terminus, to Asakusa and Tsukuba"], ["Tuyến Hibiya, đi Ueno, Ginza, Roppongi", "Hibiya Line, to Ueno, Ginza, Roppongi"],
-  ["Cư dân theo khu", "Residents by block"], ["Màu vàng là lõi Electric Town.", "Gold is the Electric Town core."], ["Khu {0n}", "{0n}-chōme"],
-  ["Cửa hàng lớn nhất", "Biggest store"], ["Hơn 20.000 m² diện tích sàn", "Over 20,000 m² of floor space"],
-  ["Quán hầu gái lớn nhất", "Biggest maid café"], ["Cửa hàng chính @home cafe", "@home cafe main store"], ["Tầng 3–7, 160 chỗ", "Floors 3–7, 160 seats"],
-  ["Nhiều chi nhánh nhất", "Most branches"], ["7 quán chỉ riêng ở Akihabara", "7 cafés in Akihabara alone"],
-  ["Cửa hàng figure lớn mới nhất", "Newest figure flagship"], ["Mở tháng 7/2024", "Opened July 2024"],
-  ["Vị trí và nguồn", "Location and sources"],
-  ["35,698°B, 139,773°Đ, mã bưu chính 101-0021. Quận Chiyoda rộng 11,66 km² với 66.680 cư dân (2020). Khu này giáp Yushima (Bunkyō) và Ueno (Taitō), ở bờ bắc sông Kanda.", "35.698°N, 139.773°E, postcode 101-0021. Chiyoda City covers 11.66 km² with 66,680 residents (2020). The district borders Yushima (Bunkyō) and Ueno (Taitō), on the north bank of the Kanda River."],
-  ["Sotokanda (số liệu quận Chiyoda)", "Sotokanda (Chiyoda City data)"], ["Ga Akihabara", "Akihabara Station"], ["Số quán theo chủ đề", "Concept café count"], ["Lịch sử quán hầu gái", "Maid café history"], ["Các hiệu sách theo Hon-biyori", "Hon-biyori bookstores"]
+  ["Điều tra dân số ONS 2021 (Manchester)", "ONS Census 2021 (Manchester)"], ["Dân cư Paris", "Demographics of Paris"], ["INSEE (Paris)", "INSEE (Paris)"]
 ]);

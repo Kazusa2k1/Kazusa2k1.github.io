@@ -52,7 +52,9 @@ const STEPS = {
     `await click('[data-open="vietnam"]'); await click("[data-local]")`,
     `await click('[data-open="wishlist"]'); await click(".stage [data-wish]")`,
     `await click('[data-open="flights"]'); await click("#airports [data-airport]"); await click(".ticket"); await click(".chip")`,
-    `await click('[data-open="hanoi"]'); await click("[data-hn]")`
+    `await click('[data-open="hanoi"]'); await click("[data-hn]")`,
+    // Japan: every button, a wrong stop, then the whole line to Akihabara
+    `await click('[data-open="japan"]'); await click('[data-jp]:not([data-jp="pick"])'); for (let i = 0; i < 400 && !document.querySelector('[data-jp="again"]'); i++) { const b = document.querySelectorAll('[data-jp="pick"]'); b[i % b.length].click(); await tick(); } await click('[data-jp="again"]')`
   ]
 };
 const HELPERS = `const tick = () => new Promise(f => setTimeout(f, 4));

@@ -1,0 +1,156 @@
+/* Destinations → Abroad → Japan. Colours and shared pieces come from destinations.css. */
+
+/* ---------- The train: a drawing with holes, a real photo behind it ---------- */
+
+.jp-lcd { background: #10131d; color: #fff; }
+.jp-lcd .wrap { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 48px; align-items: center; padding-block: 20px 14px; }
+.travel .jp-title h2 { margin: 0; color: #fff; font-size: clamp(40px, 5vw, 62px); line-height: 1.15; }
+.jp-title p { margin: 0; color: var(--cream); font-size: 17px; }
+.jp-next { display: flex; align-items: center; justify-content: flex-end; gap: 20px; min-height: 84px; }
+.jp-next b { font: 700 clamp(38px, 5vw, 60px)/1.2 "Yu Gothic UI", "Hiragino Sans", sans-serif; white-space: nowrap; }
+.jp-next p { margin: 0; line-height: 1.4; }
+.jp-next strong { display: block; color: var(--gold); font-size: 22px; }
+.jp-next span { font-size: 17px; }
+.jp-stops { position: relative; grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 8px; }
+.jp-stops::before { content: ""; position: absolute; top: 16px; left: 12.5%; right: 12.5%; height: 8px; border-radius: 4px; background: #8cc152; }
+.travel .jp-stops button { position: relative; display: grid; justify-items: center; gap: 6px; min-height: 64px; padding: 6px 2px; border: 0; background: none; color: #fff; font-size: 16px; }
+.jp-stops i { width: 28px; height: 28px; border: 6px solid #8cc152; border-radius: 50%; background: #fff; transition: background 0.3s; }
+.jp-stops button:hover i { background: #ffe2a3; }
+.travel .jp-stops button[aria-pressed="true"] { color: var(--gold); font-weight: 700; }
+.jp-stops [aria-pressed="true"] i { border-color: #fff; background: #e4572e; }
+
+.jp-train { position: relative; overflow: hidden; width: 100%; aspect-ratio: 1440 / 600; min-height: 400px; max-height: 760px; background: #10131d; }
+.jp-outside { position: absolute; inset: 0 -6%; }
+.jp-outside img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; }
+.jp-outside img.on { opacity: 1; }
+.jp-outside::after { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(90deg, transparent 0 90px, rgb(255 225 150 / 0.5) 130px, transparent 190px 260px), #141a2c; opacity: 0; transition: opacity 0.45s; }
+.moving .jp-outside::after { opacity: 0.94; animation: jp-rush 0.34s linear infinite; }
+@keyframes jp-rush { from { background-position-x: 0, 0; } to { background-position-x: -260px, 0; } }
+.jp-inside { position: absolute; inset: 0; width: 100%; height: 100%; }
+.jp-leaf { transition: transform 0.8s cubic-bezier(0.5, 0, 0.2, 1); }
+.jp-leaf.left { transform: translateX(-196px); }
+.jp-leaf.right { transform: translateX(196px); }
+.moving .jp-leaf { transform: none; }
+.moving .jp-strap { transform-box: fill-box; transform-origin: 50% 0; animation: jp-sway 0.7s var(--d) ease-in-out infinite alternate; }
+@keyframes jp-sway { from { transform: rotate(-7deg); } to { transform: rotate(7deg); } }
+.jp-names { fill: #fff; font-size: 20px; font-weight: 600; }
+
+/* ---------- Wooden plaques ---------- */
+
+.jp-ema { position: relative; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 18px; margin: 32px 0 0; padding: 0; list-style: none; }
+.jp-ema::before { content: ""; position: absolute; top: 0; left: -12px; right: -12px; height: 14px; border-radius: 7px; background: linear-gradient(#e0452f, #a82417); box-shadow: 0 4px 8px rgb(0 0 0 / 0.4); }
+.jp-ema li { position: relative; padding-top: 52px; transform-origin: 50% 7px; animation: jp-hang 5s var(--d) ease-in-out infinite alternate; }
+.jp-ema li::before { content: ""; position: absolute; top: 4px; left: calc(50% - 22px); width: 44px; height: 62px; background: linear-gradient(to top right, transparent 47%, #d3222a 47% 53%, transparent 53%) 0 0 / 50% 100% no-repeat, linear-gradient(to top left, transparent 47%, #d3222a 47% 53%, transparent 53%) 100% 0 / 50% 100% no-repeat; }
+@keyframes jp-hang { from { transform: rotate(-1.1deg); } to { transform: rotate(1.1deg); } }
+.jp-ema li > div { height: 100%; padding: 44px 14px 18px; background: repeating-linear-gradient(178deg, rgb(140 80 30 / 0.13) 0 2px, transparent 2px 13px), #ecc48c; clip-path: polygon(50% 0, 100% 34px, 100% 100%, 0 100%, 0 34px); color: #3a1a0a; }
+.jp-ema svg { display: block; width: 100%; border-radius: 4px; background: #27345c; }
+.jp-ema h3 { margin: 12px 0 2px; color: #9c1c16; font-size: 20px; line-height: 1.3; }
+.jp-ema p { margin: 0; font-size: 16px; line-height: 1.5; }
+
+/* ---------- Who went where ---------- */
+
+.jp-days { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 48px; align-items: center; }
+.jp-days p, .jp-akiba p, .jp-haul p { margin: 0 0 18px; font-size: 17px; line-height: 1.65; }
+.jp-tickets { display: flex; flex-wrap: wrap; gap: 14px; margin: 0 0 26px; }
+.jp-ticket { display: grid; width: 168px; padding: 12px 18px; background: radial-gradient(circle at 0 50%, transparent 9px, #fff3d6 10px) 0 0 / 51% 100% no-repeat, radial-gradient(circle at 100% 50%, transparent 9px, #fff3d6 10px) 100% 0 / 51% 100% no-repeat; color: #3a1a0a; line-height: 1.35; transform: rotate(-3deg); }
+.jp-ticket + .jp-ticket { transform: translateY(8px) rotate(2deg); }
+.jp-ticket small, .jp-ticket span { font-size: 15px; }
+.jp-ticket b { color: #1f6f86; font-size: 28px; }
+.jp-who { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.jp-days .jp-said { min-height: 84px; margin: 0; }
+.jp-map { display: block; width: 100%; border-radius: 14px; box-shadow: 0 14px 32px rgb(0 0 0 / 0.35); }
+.jp-sea { fill: #2f6f86; font-size: 20px; font-style: italic; }
+.jp-route { stroke-width: 10; stroke-linecap: round; stroke-linejoin: round; opacity: 0.13; transition: opacity 0.4s; }
+.jp-route.them { stroke-width: 7; }
+.jp-dots { fill: #fff; stroke: #4a0a0a; stroke-width: 3; }
+.jp-station circle { fill: #fff; stroke: #2a0a0a; stroke-width: 6; }
+.jp-station text { fill: #2a0a0a; font-size: 25px; font-weight: 700; paint-order: stroke; stroke: #f7efdd; stroke-width: 6px; }
+.jp-car { opacity: 0; }
+.jp-car.me { offset-path: path("M190 200h90l50-30h160"); }
+.jp-car.all { offset-path: path("M190 200v126l70 90v66"); }
+[data-who="me"] .me, [data-who="them"] .them, [data-who="all"] .all { opacity: 1; }
+[data-who="me"] .jp-car.me, [data-who="all"] .jp-car.all { animation: jp-go 3.4s ease-in-out infinite alternate; }
+@keyframes jp-go { 0%, 10% { offset-distance: 0%; } 90%, 100% { offset-distance: 100%; } }
+
+/* ---------- Akihabara ---------- */
+
+.jp-akiba { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 56px; align-items: center; }
+.jp-photos { display: flex; gap: 20px; margin: 40px 0; }
+.jp-photos figure { flex: 1.5; margin: 0; padding: 10px 10px 0; background: #fffdf6; color: var(--ink); box-shadow: 0 12px 28px rgb(0 0 0 / 0.4); transform: rotate(-1.2deg); }
+.jp-photos figure:nth-child(2) { flex: 1.333; transform: translateY(12px) rotate(1deg); }
+.jp-photos figure:nth-child(3) { flex: 1.44; transform: rotate(-0.5deg); }
+.jp-photos img { width: 100%; height: auto; }
+.jp-photos figcaption { padding: 8px 4px 10px; font-size: 16px; line-height: 1.4; text-align: center; }
+
+.jp-game { padding: 28px; border-radius: 10px; background: #10131d; color: #fff; }
+.jp-game h3 { margin: 0 0 6px; color: var(--gold); font-size: 24px; line-height: 1.3; }
+.jp-game p { margin: 0; font-size: 17px; line-height: 1.5; }
+.jp-line { position: relative; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); margin: 26px 0 18px; padding: 0; list-style: none; text-align: center; }
+.jp-line li { position: relative; font-size: 14px; line-height: 1.35; overflow-wrap: anywhere; }
+.jp-line li + li::before { content: ""; position: absolute; top: 11px; left: -50%; width: 100%; height: 8px; background: #4c5160; }
+.jp-line li.past + li::before { background: #9ac43c; }
+.jp-line i { position: relative; z-index: 1; display: block; width: 30px; height: 30px; margin: 0 auto 8px; border: 6px solid #4c5160; border-radius: 50%; background: #10131d; }
+.jp-line .past i { border-color: #9ac43c; background: #fff; }
+.jp-line .here i { border-color: #fff; background: #e4572e; }
+.jp-line b { display: block; font-size: 16px; }
+.jp-game .jp-tell { min-height: 26px; font-weight: 600; }
+.jp-choices { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+.travel .jp-choices .chip { min-height: 46px; background: #2b3144; color: #fff; }
+.travel .jp-choices .chip:hover { background: #3b435c; }
+
+/* ---------- Yokohama: a real evening, a drawn railing ---------- */
+
+.jp-yokohama { position: relative; overflow: hidden; aspect-ratio: 1440 / 800; min-height: 520px; max-height: 860px; width: 100%; background: #0c2a7a; cursor: crosshair; }
+.jp-yokohama > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 78%; }
+.jp-yokohama > svg { position: absolute; inset: auto 0 0; width: 100%; height: auto; min-height: 200px; }
+.jp-yokohama .wrap { position: relative; padding-top: 32px; }
+.travel .jp-yokohama h2 { margin: 0; color: #fff; font-size: clamp(38px, 5.4vw, 66px); text-shadow: 0 2px 14px rgb(0 0 0 / 0.6); }
+.jp-yokohama p { margin: 4px 0 16px; color: #fff; font-size: 19px; text-shadow: 0 1px 8px rgb(0 0 0 / 0.8); }
+.travel .jp-yokohama .chip { background: var(--gold); color: #2a0a0a; font-weight: 600; }
+.jp-sky { position: absolute; inset: 0; }
+.jp-sky svg { position: absolute; width: var(--size); height: var(--size); margin: calc(var(--size) / -2); stroke-width: 2.4; stroke-linecap: round; filter: drop-shadow(0 0 5px currentColor); }
+.jp-sky path { stroke-dasharray: 0.3 1; stroke-dashoffset: -0.6; animation: jp-burst 1.7s ease-out forwards; }
+@keyframes jp-burst { from { stroke-dashoffset: 0.25; opacity: 1; } 60% { opacity: 1; } to { stroke-dashoffset: -0.8; opacity: 0; } }
+
+/* ---------- Suitcase ---------- */
+
+.jp-haul { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 48px; align-items: center; }
+.jp-link { color: var(--gold); text-underline-offset: 4px; }
+.jp-case { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px 18px; margin: 30px 0 0; padding: 26px; border: 12px solid #2f6f86; border-radius: 26px; background: repeating-linear-gradient(45deg, #e9dcc3 0 14px, #e3d3b4 14px 28px); color: var(--ink); list-style: none; box-shadow: 0 16px 36px rgb(0 0 0 / 0.4); }
+.jp-case::before { content: ""; position: absolute; top: -40px; left: calc(50% - 60px); width: 120px; height: 30px; border: 10px solid #1d4a5b; border-bottom: 0; border-radius: 14px 14px 0 0; }
+.jp-case li { display: flex; flex-direction: column; text-align: center; line-height: 1.3; }
+.jp-case img { height: 150px; width: 100%; margin-bottom: 10px; object-fit: contain; transform: rotate(var(--r)); filter: drop-shadow(0 6px 7px rgb(60 30 0 / 0.5)); }
+.jp-case strong { font-size: 15px; }
+.jp-case small { font-size: 15px; }
+
+/* ---------- Smaller screens ---------- */
+
+@media (max-width: 1000px) {
+  .jp-ema { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 24px 18px; }
+  .jp-ema li { grid-column: span 2; }
+  .jp-ema li:nth-child(n + 4) { grid-column: span 3; }
+  .jp-days, .jp-akiba, .jp-haul { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .jp-days .jp-said { min-height: 0; }
+}
+
+@media (max-width: 700px) {
+  .jp-lcd .wrap { grid-template-columns: minmax(0, 1fr); }
+  .jp-next { justify-content: flex-start; min-height: 92px; }
+  .travel .jp-stops button { font-size: 14px; }
+  .jp-ema { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .travel .jp-ema li { grid-column: auto; padding-top: 44px; }
+  .jp-ema li > div { display: grid; grid-template-columns: 124px minmax(0, 1fr); gap: 0 14px; }
+  .jp-ema svg { grid-row: 1 / 3; align-self: center; }
+  .jp-ema h3 { margin-top: 0; }
+  .jp-photos { flex-direction: column; margin-inline: 8px; }
+  .jp-station text { font-size: 36px; }
+  .jp-sea { font-size: 32px; }
+  .jp-game { padding: 20px 16px; }
+  .jp-line { grid-template-columns: minmax(0, 1fr); text-align: left; }
+  .jp-line li { display: flex; align-items: center; gap: 12px; min-height: 40px; font-size: 16px; }
+  .jp-line i { flex: none; margin: 0; }
+  .jp-line b { display: inline; margin-right: 8px; }
+  .jp-line li + li::before { top: -20px; left: 11px; width: 8px; height: 40px; }
+  .jp-case { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 18px 12px; }
+  .jp-case img { height: 124px; }
+}

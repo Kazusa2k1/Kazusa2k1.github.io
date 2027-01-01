@@ -65,7 +65,6 @@ I18N.add([
   ["Manga yêu thích của mình", "My favorite manga"],
   ["Light novel yêu thích của mình", "My favorite light novels"],
   ["Visual novel yêu thích của mình", "My favorite visual novels"],
-  ["2 giờ sáng, ai đứng ở góc phòng?", "2 a.m. Who is standing in the corner?"],
   ["Game yêu thích của mình", "My favorite games"],
   ["Nhân vật yêu thích của mình", "My favorite characters"],
   ["Loạt Fate", "Fate series"],

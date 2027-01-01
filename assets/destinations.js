@@ -602,6 +602,7 @@
 
   function route() {
     var parts = location.hash.slice(1).split("/");
+    if (parts[0] === "akihabara") parts[0] = "japan";   // the old name of the view
     if (parts[0] === "wishlist" && wishes.some(function (w) { return w.id === parts[1]; })) state.wish = parts[1];
     open(parts[0] || "flights", false);
   }

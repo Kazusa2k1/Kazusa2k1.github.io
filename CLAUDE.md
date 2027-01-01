@@ -17,7 +17,7 @@ Three ways to add text:
 
 - **Short text**: write it in either language and add a pair `["Tiếng Việt", "English"]` to a file in `assets/lang/` (`common.js` for shared or small pages, `interests.js`, `destinations.js`). Names that stay the same go in `I18N.keep([...])`.
 - **Long text**: `<div lang="vi">…</div><div lang="en">…</div>` side by side.
-- **A script with its own data**: `I18N.pick("Tiếng Việt", "English")` inside an element with `translate="no"`, as in `assets/hanoi.js`, `assets/education.js` and `assets/work.js`.
+- **A script with its own data**: `I18N.pick("Tiếng Việt", "English")` inside an element with `translate="no"`, as in `assets/hanoi.js`, `assets/japan.js`, `assets/education.js` and `assets/work.js`.
 
 Dates and numbers: `I18N.date(iso)`, `I18N.month(n)`, `toLocaleString(I18N.locale)`. The pair syntax is described at the top of `assets/i18n.js`.
 
@@ -28,7 +28,7 @@ node tools/check-i18n.mjs                    # all pages, both languages
 node tools/check-i18n.mjs destinations.html  # one page
 ```
 
-Text that only appears after a click is found only if the page's entry in `STEPS` (same file) makes that click; add a step with each new view or drawer. On the Hanoi screen, buttons with `data-hn` are clicked already, and so are `data-edu` on Education and `data-wk` on Work.
+Text that only appears after a click is found only if the page's entry in `STEPS` (same file) makes that click; add a step with each new view or drawer. On the Hanoi screen, buttons with `data-hn` are clicked already, and so are `data-jp` on Japan, `data-edu` on Education and `data-wk` on Work.
 
 `intro.html` (a saved copy of another site) and `codex.html` (a redirect) are left out.
 
@@ -72,7 +72,11 @@ The Light novels view is a lantern festival at night: the top 20 as lanterns, sk
 
 ## Outlast
 
-The Outlast view is one of the Games tabs. The guide to the games comes first: one entry per game in `GAMES` (trailer, facts, score), a comparison, a “which one to play” chooser and the story behind the series. Then an original drawn bedroom at 2 a.m. where seven shadows turn out to be ordinary things under the light, and a small hold-your-breath game. Game footage is shown only by embedding videos of Red Barrels’ own YouTube channel (@RedBarrelsGames); do not save screenshots in the repo. `assets/outlast.js` holds it all (one entry per shadow in `THINGS`, texts as `I18N.pick`), styles in `outlast.css`; `games.js` calls it and shows its card on the Games view. Draw no characters, scenes or interface from the real game, and write no opinions or play time the owner has not given. The dark card on the home page is a smaller drawing in `index.html`; the number of games next to it is typed by hand.
+The Outlast view is one of the Games tabs. The guide to the games comes first: one entry per game in `GAMES` (trailer, facts, score), a comparison, a “which one to play” chooser and the story behind the series. Then an original drawn bedroom at 2 a.m. where seven shadows turn out to be ordinary things under the light, and a small hold-your-breath game. Game footage is shown only by embedding videos of Red Barrels’ own YouTube channel (@RedBarrelsGames); do not save screenshots in the repo. `assets/outlast.js` holds it all (one entry per shadow in `THINGS`, texts as `I18N.pick`), styles in `outlast.css`; `games.js` calls it and shows its card on the Games view. Draw no characters, scenes or interface from the real game, and write no opinions or play time the owner has not given. The home page has no card for it (the owner wants it only under Games); the number of games on the Games card is typed by hand.
+
+## Japan
+
+The Japan view of Destinations (it replaced Akihabara; `#akihabara` still opens it) tells the trip of 31 August to 4 September 2025 with Tào and Khôi: a drawn train whose windows and doors show real photos, wooden plaques for the preparations, a map of who went where, a guess-the-next-stop game, the Yokohama evening and the suitcase. `assets/japan.js` holds it all (texts as `I18N.pick`), styles in `japan.css`. Write only what the owner has told; the unnamed dots on the map stand for places that were not named. The photos in `assets/japan/` (`ID.webp` 1600 px, `ID-s.webp` 800 px) are from Wikimedia Commons, each with a line in `CREDITS`; when the owner gives photos of the trip, use those instead. `HAUL` repeats the things marked `buy: "jp"` in `room.js`: change both.
 
 ## Visual novels
 

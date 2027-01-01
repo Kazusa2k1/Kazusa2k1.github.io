@@ -148,7 +148,6 @@ button.bar[aria-pressed="true"] { background: var(--nav) !important; color: var(
 .airport > strong { text-align: right; font-size: 19px; font-variant-numeric: tabular-nums; }
 
 .records { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); }
-.akiba .records { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .travel .records > * { display: flex; flex-direction: column; padding: 18px 20px; border: 0; border-radius: 8px; background: var(--surface); text-align: left; line-height: 1.4; }
 .travel .records > button:hover { background: var(--surface-alt); }
 .records span, .records small { font-size: 15px; color: var(--cream); }
@@ -256,10 +255,7 @@ button.bar[aria-pressed="true"] { background: var(--nav) !important; color: var(
 .spots dt { font-size: 14px; color: var(--cream); }
 .spots dd { margin: 0; font-weight: 700; font-variant-numeric: tabular-nums; }
 
-/* ---------- Akihabara ---------- */
-
-.akiba-top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 56px; align-items: center; }
-.akiba-top p { margin: 0 0 14px; font-size: 17px; line-height: 1.65; }
+/* ---------- Station sign, used in the Japan view ---------- */
 
 .station { overflow: hidden; border: 6px solid #d5d5d2; border-radius: 6px; background: #fdfdfb; color: #1b1b1b; font-family: "Segoe UI", "Yu Gothic UI", "Hiragino Sans", sans-serif; text-align: center; box-shadow: 0 16px 36px rgb(0 0 0 / 0.4); }
 .station-name { position: relative; padding: 26px 16px 18px; }
@@ -272,34 +268,14 @@ button.bar[aria-pressed="true"] { background: var(--nav) !important; color: var(
 .station-next { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 8px; padding: 14px 20px 18px; font-size: 16px; }
 .station-next strong { font-size: 21px; }
 
-.akiba .numbers { padding: 28px; border-radius: 8px; background: var(--nav); }
-
-.counts { display: grid; gap: 18px; margin: 0; padding: 0; list-style: none; }
-.counts li { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 12px; line-height: 1.45; }
-.counts li > b { color: var(--gold); font-size: 30px; line-height: 1.1; }
-.counts span, .counts small { display: block; font-size: 16px; }
-.counts small { color: var(--cream); font-size: 14px; }
-
-.pillars { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; height: 280px; margin: 0 0 20px; padding: 0; list-style: none; text-align: center; }
-.pillars li { display: flex; flex-direction: column; justify-content: flex-end; min-height: 0; }
-.pillars i { flex: 0 1 calc(var(--v) * 0.78); border-radius: 5px 5px 0 0; background: var(--cream); }
-.pillars li:nth-child(5) i { background: var(--gold); }
-.pillars span { font-size: 15px; }
-
-.shops { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 48px; margin: 0 0 20px; padding: 0; list-style: none; }
-.shops li { padding: 14px 0; border-bottom: 1px solid var(--line); line-height: 1.45; }
-.shops strong { display: block; font-size: 18px; }
-.shops span { display: block; font-size: 16px; }
-.shops em { color: var(--gold); font-size: 15px; font-style: normal; }
-
 /* ---------- Smaller screens ---------- */
 
 @media (max-width: 1000px) {
   .stage-grid { grid-template-columns: minmax(0, 1fr); }
   .stage-globe { order: -1; }
   #globe { height: clamp(320px, 70vw, 520px); }
-  .tickets, .postcards, .records, .akiba .records { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .columns, .akiba-top { grid-template-columns: minmax(0, 1fr); }
+  .tickets, .postcards, .records { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .columns { grid-template-columns: minmax(0, 1fr); }
   .numbers.four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
@@ -308,18 +284,14 @@ button.bar[aria-pressed="true"] { background: var(--nav) !important; color: var(
   .travel-head { padding-top: 20px; }
   .stage { padding-top: 20px; scroll-margin-top: 0; }
   #globe { height: 92vw; }
-  .tickets, .postcards, .records, .akiba .records, .shops { grid-template-columns: minmax(0, 1fr); }
+  .tickets, .postcards, .records { grid-template-columns: minmax(0, 1fr); }
   .view { padding-top: 40px; padding-bottom: 96px; }
   .view > * + * { margin-top: 56px !important; }
   .passport { gap: 20px; padding: 28px 12px; }
   .travel .airport { grid-template-columns: 52px minmax(0, 1.2fr) minmax(0, 1fr) 24px; gap: 8px; padding-inline: 2px; }
   .numbers dt + dd { font-size: 25px; }
-  .akiba .numbers { padding: 20px 16px; }
   .station-name b { top: 12px; left: 12px; }
   .station-name span { padding-left: 56px; }
-  .counts li { grid-template-columns: 76px minmax(0, 1fr); }
-  .counts li > b { font-size: 25px; }
-  .pillars { gap: 6px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

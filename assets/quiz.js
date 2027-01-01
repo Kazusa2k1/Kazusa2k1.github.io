@@ -43,7 +43,7 @@
     { q: L("Hồi thực tập ở CIS, mình được tìm hiểu về lĩnh vực nào?", "Which field did I learn about as an intern at CIS?"), a: [L("Năng lượng tái tạo", "Renewable energy"), L("Hàng không", "Aviation"), L("Ngân hàng", "Banking"), L("Thời trang", "Fashion")],
       why: L("CIS là Copenhagen Infrastructure Services, mình thực tập ở đó từ tháng 11/2024 tới tháng 1/2025.", "CIS is Copenhagen Infrastructure Services. I was there from November 2024 to January 2025."), go: ["work.html", L("Công việc", "Work")], photo: "cis-2" },
     { q: L("Tháng 9/2025, mình đi du lịch ở đâu?", "Where did I travel in September 2025?"), a: ["Tokyo", "Seoul", "Bangkok", "Singapore"],
-      why: L("Năm ngày ở Tokyo, từ 1 tới 5/9/2025.", "Five days in Tokyo, from 1 to 5 September 2025."), go: ["destinations.html#stays", L("Điểm đến", "Destinations")] },
+      why: L("Năm ngày ở Tokyo và Yokohama, từ 31/8 tới 4/9/2025.", "Five days in Tokyo and Yokohama, from 31 August to 4 September 2025."), go: ["destinations.html#japan", L("Điểm đến", "Destinations")] },
     { q: L("Chuyến Trung Quốc tháng 7/2025, mình tới Thượng Hải, Hàng Châu và nơi nào nữa?", "In July 2025 I went to Shanghai, Hangzhou and which other place in China?"), a: [L("Ô Trấn", "Wuzhen"), L("Bắc Kinh", "Beijing"), L("Tô Châu", "Suzhou"), L("Nam Kinh", "Nanjing")],
       why: L("Ba nơi trong năm ngày, từ 15 tới 19/7/2025.", "Three places in five days, from 15 to 19 July 2025."), go: ["destinations.html#stays", L("Điểm đến", "Destinations")] },
     { q: L("Kỳ nghỉ xuân 2019, mình ở thành phố nào của Mỹ hai tuần?", "In which US city did I spend two weeks of spring break in 2019?"), a: ["Los Angeles", "San Francisco", "Seattle", "Boston"],
