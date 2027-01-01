@@ -1,5 +1,5 @@
 // Games tab of the Interests page. Data is in games-data.js, styles in games.css.
-// interests.html calls Games.show(view) when one of these views opens: games, genshin, hsr, fgo, game-favorites.
+// interests.html calls Games.show(view) when one of these views opens: games, genshin, hsr, fgo, outlast (drawn by outlast.js), game-favorites.
 window.Games = (() => {
   const $ = id => document.getElementById(id);
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -197,6 +197,7 @@ window.Games = (() => {
           <span class="gv-game-text"><strong>${g.name}</strong><span>${g.list.length} ${g.who}, ${five} năm sao</span>
           <span class="gv-mix" aria-hidden="true">${g.used.map(el => `<i style="flex:${g.list.filter(x => x.el === el).length};background:${g.colors[el]}"></i>`).join("")}</span></span></button>`;
       }).join("")}</div>
+      ${Outlast.banner()}
       <section class="panel gv-summon" id="gvSummon">
         <canvas data-sparks="fgo" aria-hidden="true"></canvas>
         <div class="gv-summon-text"><h2>Hôm nay chơi ai?</h2><p>Quay ngẫu nhiên một người trong roster.</p>
@@ -627,7 +628,7 @@ window.Games = (() => {
   if (GAMES[first[0]] && GAMES[first[0]].tabs.includes(first[1])) GAMES[first[0]].tab = first[1];
   let current = "";
 
-  const VIEWS = ["games", "genshin", "hsr", "fgo", "game-favorites"];
+  const VIEWS = ["games", "genshin", "hsr", "fgo", "outlast", "game-favorites"];
 
   function show(view) {
     current = view;
@@ -635,6 +636,7 @@ window.Games = (() => {
     journey++;
     if (view === "games") { drawHub(); liven($("gamesView")); }
     else if (view === "game-favorites") drawFavorites();
+    else if (view === "outlast") Outlast.show($("outlastView"));
     else if (GAMES[view]) { drawGame(view); remember(); }
   }
 

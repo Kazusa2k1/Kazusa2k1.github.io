@@ -70,6 +70,10 @@ The Manga view has the top 20 as a page of black-and-white manga (a panel gets i
 
 The Light novels view is a lantern festival at night: the top 20 as lanterns, sky lanterns with a random title, the books still being read as waxing moons, genres as a constellation, finished books as paper strips. It works like Manga: `assets/novels-data.js`, covers in `assets/novels/ID.webp` and `top/ID.webp`, the top 20 in `favorite-reading-data`, drawn by `assets/novels.js` and `novels.css`, the count on the home page typed by hand.
 
+## Outlast
+
+The Outlast view is one of the Games tabs: an original drawn bedroom at 2 a.m. where seven shadows turn out to be ordinary things under the light, a small hold-your-breath game, and four lines on the series. `assets/outlast.js` holds it all (one entry per shadow in `THINGS`, texts as `I18N.pick`), styles in `outlast.css`; `games.js` calls it and shows its card on the Games view. Use no characters, pictures or interface from the real game, and no opinions or play time the owner has not given. The dark card on the home page is a smaller drawing in `index.html`; the number of games next to it is typed by hand.
+
 ## Visual novels
 
 The Visual novels view looks like the screens of a visual novel: the top 10 on a stage with a text window, ten save slots, a choice that leads to an ending, a route map by year finished, studios, and a gallery with the top 100. `assets/vn-data.js` has one line per title, best first (the columns are described at its top), made from the Finished label of the owner's public VNDB list (u207827, through the VNDB API); the order of the lines is the ranking. Covers are in `assets/vn/ID.webp` (230 px); the first ten also need `top/ID.webp` (460 px), `scene/ID.webp` (1280 px) and `scene/ID-s.webp` (480 px). Use only pictures that VNDB marks as safe; some covers come from another release or are cropped for that reason. Drawn by `assets/vn.js` and `vn.css`. `favorite-library-data` in `interests.html` keeps the first 16 with their character links, for VN Analytics and the overview; their numbers come from `vn-data.js`. The count on the home page is typed by hand.

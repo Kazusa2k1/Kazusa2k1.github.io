@@ -31,6 +31,7 @@ const STEPS = {
       `await click("#${g}View .gv-tabs [data-tab=relations]"); await click("#${g}View [data-node]")`,
       `await click("#${g}View .gv-tabs [data-tab=roster]"); await click("#${g}View [data-char]"); document.getElementById("gvProfile").close()`]),
     `setView("genshin"); await click("#genshinView .gv-tabs [data-tab=map]"); await click("#genshinView [data-region]"); await click("[data-journey]")`,
+    `setView("outlast"); await click("#outlastView [data-ol]"); await click('#outlastView [data-ol="lamp"]')`,
     ...["muTable"].map(id => `await click("#${id}")`),
     `for (const c of characters) { openDetail(c.id, false); await tick(); }`, `closeDetail()`,
     `setView("anime"); await click("#animeView [data-an]"); await click('#animeView [data-an="clear"]')`,

@@ -1,0 +1,70 @@
+/* Outlast view and its card on the Games view (assets/outlast.js). */
+
+.ol { --night: #0b0d16; }
+.ol-dark, .ol-banner .ol-lit { filter: brightness(0.13) saturate(0.5); }
+.ol-eyes { fill: #ffe9a8; transition: opacity 0.3s; }
+.ol-eyes circle { animation: ol-blink 5s infinite; transform-box: fill-box; transform-origin: center; }
+.ol-eyes g:nth-child(even) circle { animation-delay: -2.3s; }
+.ol-eyes .gone, .on .ol-eyes { opacity: 0; }
+@keyframes ol-blink { 0%, 94%, 100% { transform: none; } 97% { transform: scaleY(0.1); } }
+
+.ol-room { position: relative; overflow: hidden; border: 1px solid var(--line-strong); border-radius: 20px; background: var(--night); cursor: crosshair; }
+.ol-room svg { display: block; width: 100%; height: auto; }
+.ol-room.on .ol-light { mask: none; }
+.ol-room button { position: absolute; padding: 0; border: 0; border-radius: 14px; background: none; cursor: inherit; }
+
+.ol-heart { display: flex; align-items: center; gap: 10px; color: var(--muted); }
+.ol-heart svg { width: 30px; fill: #ff5d6c; animation: ol-beat var(--beat, 0.5s) infinite; }
+.ol-heart b { color: var(--text); font-size: 32px; font-variant-numeric: tabular-nums; }
+@keyframes ol-beat { 0%, 60%, 100% { transform: none; } 20% { transform: scale(1.22); } }
+
+.ol-say { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 56px; margin: 16px 0; }
+.ol-say p { color: var(--text); font-size: 18px; }
+.ol-say button { flex: none; }
+
+.ol ol { margin: 0; padding: 0; list-style: none; }
+.ol-list { columns: 2; column-gap: 32px; }
+.ol-list li { break-inside: avoid; padding: 10px 0; border-bottom: 1px solid var(--line); line-height: 1.45; }
+.ol-list b { display: block; color: var(--gold); font-weight: 600; }
+.ol-list .seen span { color: var(--muted); text-decoration: line-through; }
+
+.ol-breath { display: grid; grid-template-columns: minmax(0, 1fr) 320px; overflow: hidden; margin: 32px 0; background: var(--night); }
+.ol-breath > div { display: grid; align-content: center; gap: 16px; padding: 28px; }
+.ol-breath svg { display: block; width: 100%; height: 100%; }
+.ol-breath h2, .ol-about h2 { font-size: 26px; }
+.ol-air { height: 10px; overflow: hidden; border-radius: 5px; background: #262a3d; }
+.ol-air i { display: block; height: 100%; border-radius: 5px; background: #8fd3ee; transform-origin: left; }
+.ol-keys { display: flex; flex-wrap: wrap; gap: 12px; }
+.ol-hold { min-height: 46px; padding: 8px 22px; border: 2px solid #8fd3ee; border-radius: 9px; background: none; font-weight: 700 !important; touch-action: none; user-select: none; -webkit-user-select: none; }
+.ol-hold.down { background: #8fd3ee; color: #0b0d16 !important; }
+.ol-hold:disabled { opacity: 0.45; cursor: default !important; }
+.ol-breath .ol-result { min-height: 3.1em; color: var(--text); }
+
+.ol-about { display: grid; gap: 16px; }
+.ol-about > p { max-width: 72ch; }
+.ol-about ol { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
+.ol-about li { display: grid; align-content: start; gap: 4px; padding-top: 12px; border-top: 2px solid var(--gold); line-height: 1.45; }
+.ol-about li b { color: var(--gold); font-size: 24px; }
+.ol-about li span { color: var(--muted); }
+.ol-small { font-size: 14px; }
+
+/* Card on the Games view: the lights come on under the pointer */
+.ol-banner { position: relative; display: block; width: 100%; height: 300px; margin-top: 18px; padding: 0; overflow: hidden; border: 1px solid var(--line-strong); border-radius: 20px; background: #0b0d16; text-align: left; transition: border-color 0.25s; }
+.ol-banner svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.ol-banner .ol-lit { transition: filter 0.35s; }
+.ol-banner:hover, .ol-banner:focus-visible { border-color: var(--gold); }
+.ol-banner:is(:hover, :focus-visible) .ol-lit { filter: none; }
+.ol-banner:is(:hover, :focus-visible) .ol-eyes { opacity: 0; }
+.ol-banner-text { position: absolute; inset: auto 0 0; display: grid; gap: 4px; padding: 60px 20px 18px; background: linear-gradient(transparent, #0b0d16 60%); }
+.ol-banner-text strong { font-size: 24px; line-height: 1.2; }
+.ol-banner-text span { color: var(--muted); }
+
+@media (max-width: 700px) {
+  .ol-list { columns: 1; }
+  .ol-say { align-items: flex-start; flex-direction: column; }
+  .ol-breath { grid-template-columns: minmax(0, 1fr); }
+  .ol-breath > div { padding: 20px; }
+  .ol-breath svg { max-height: 240px; }
+  .ol-about ol { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ol-banner { height: 240px; }
+}
