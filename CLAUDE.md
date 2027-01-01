@@ -58,6 +58,10 @@ The photos on the wall (`WALL`) are small copies of photos that other pages alre
 
 The interactive scene at the top of each Interests view (the room, the TV, the bookshelf, the turntable…) is one entry in `scenes` in `assets/interests-live.js`, styled in `interests-live.css`. It uses the data already on the page and moves only while on screen, never with reduced motion. Buttons with `data-lv` are clicked by the language check already.
 
+## Anime
+
+The Anime view has the top 20 on a stage, the TV, and every anime the owner finished and scored 7 or more. `assets/anime-data.js` has one line per anime (the columns are described at its top), made from the owner's MyAnimeList export, with a cover in `assets/anime/ID.webp` (230 px wide, MAL id). The top 20 and its order are in `favorite-anime-data` in `interests.html`; each of those also has `assets/anime/top/ID.webp` (460 px) and `assets/anime/banner/ID.webp`. `assets/anime.js` draws it all (styles in `anime.css`) and works out every number from the data: never type one by hand. The count on the home page (`index.html`) is the exception; change it when the list grows.
+
 ## Menu order
 
 Interests, Room, Destinations, Acquaintances, Education, Work, Quiz. A new page goes at the right end, just before the VI/EN switch, unless the owner says otherwise. Every page has its own copy of the menu, so change all of them.

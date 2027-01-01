@@ -127,17 +127,18 @@
   /* ---------- Anime: an old TV ---------- */
 
   scenes.anime = {
-    view: "animeView", at: 0, on: true, auto: !still,
+    view: "animeView", after: "#animeTop", at: 0, on: true, auto: !still,
+    list: [...window.favoriteAnime.library].sort(() => Math.random() - 0.5),
     draw(box) {
       box.innerHTML = `<div class="lv-tv"><div class="lv-screen"><div class="lv-show"></div><div class="lv-noise"></div><b class="lv-channel"></b></div><div class="lv-panel">${btn("power", "", '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M12 3v9M6.500 6.500a8 8 0 1 0 11 0"/></svg>', "lv-knob small", `aria-label="${L("Bật tắt TV", "TV on or off")}" aria-pressed="true"`)}${btn("zap", 1, "▲", "lv-knob", `aria-label="${L("Kênh tiếp theo", "Next channel")}"`)}${btn("zap", -1, "▼", "lv-knob", `aria-label="${L("Kênh trước", "Previous channel")}"`)}<i class="lv-grille" aria-hidden="true"></i></div></div>
-        <div class="lv-text"><h2>${L("Tối nay xem gì?", "What’s on tonight?")}</h2><p>${L("Hai mươi kênh, mỗi kênh là một anime trong top 20. TV tự chuyển kênh cho tới khi bạn bấm.", "Twenty channels, one for each anime in my top 20. The TV zaps by itself until you take over.")}</p><div class="lv-info" aria-live="off"></div></div>`;
+        <div class="lv-text"><h2>${L("Tối nay xem gì?", "What’s on tonight?")}</h2><p>${L(`${this.list.length} kênh, mỗi kênh là một bộ mình đã xem xong. Chưa biết xem gì thì cứ bấm chuyển kênh.`, `${this.list.length} channels, one for each anime I finished. Not sure what to watch? Keep zapping.`)}</p><div class="lv-info" aria-live="off"></div></div>`;
       this.show(box);
     },
     show(box) {
-      const w = db.anime[this.at], tv = box.querySelector(".lv-tv");
+      const w = this.list[this.at], tv = box.querySelector(".lv-tv");
       box.querySelector(".lv-show").innerHTML = `<img class="lv-blur" src="${w.cover}" alt=""><img src="${w.cover}" alt="">`;
-      box.querySelector(".lv-channel").textContent = "CH " + String(this.at + 1).padStart(2, "0");
-      box.querySelector(".lv-info").innerHTML = `<strong>${esc(w.shortTitle)}</strong><span>${names(w.studios)}, ${w.released}</span><span>${w.genres.slice(0, 4).map(g => T(g)).join(", ")}</span><b class="lv-big">${num(window.favoriteAnime.score(w))}<small>/10</small></b>${btn("open", w.id, L("Mở hồ sơ", "Open the profile"), "lv-main")}`;
+      box.querySelector(".lv-channel").textContent = "CH " + String(this.at + 1).padStart(3, "0");
+      box.querySelector(".lv-info").innerHTML = `<strong>${esc(w.title)}</strong><span>${[names(w.studios), w.released].filter(Boolean).join(", ")}</span><span>${w.genres.slice(0, 4).map(g => T(g)).join(", ")}</span><b class="lv-big">${w.malScore}<small>/10</small></b>${btn("open", w.id, L("Mở hồ sơ", "Open the profile"), "lv-main")}`;
       tv.classList.toggle("off", !this.on);
       tv.classList.remove("zap"); tv.getBoundingClientRect(); tv.classList.add("zap");
     },
@@ -145,10 +146,10 @@
       if (action === "open") return window.favoriteAnime.open(value);
       this.auto = false;
       if (action === "power") { this.on = !this.on; b.setAttribute("aria-pressed", String(this.on)); }
-      else { this.on = true; box.querySelector('[data-lv="power"]').setAttribute("aria-pressed", "true"); this.at = (this.at + +value + db.anime.length) % db.anime.length; }
+      else { this.on = true; box.querySelector('[data-lv="power"]').setAttribute("aria-pressed", "true"); this.at = (this.at + +value + this.list.length) % this.list.length; }
       this.show(box);
     },
-    every: 4500, tick(box) { if (this.auto && this.on && !box.contains(document.activeElement)) { this.at = (this.at + 1) % db.anime.length; this.show(box); } }
+    every: 4500, tick(box) { if (this.auto && this.on && !box.contains(document.activeElement)) { this.at = (this.at + 1) % this.list.length; this.show(box); } }
   };
 
   /* ---------- Manga: a bookshelf ---------- */
@@ -379,7 +380,7 @@
     box.dataset.scene = key;
     box.setAttribute("translate", "no");
     const place = () => {
-      const head = view.querySelector(".page-head, .analytics-head, .lab-head, header");
+      const head = view.querySelector(scene.after || ".page-head, .analytics-head, .lab-head, header");
       if (head && !view.contains(box)) head.after(box);
     };
     scene.draw(box);
