@@ -141,18 +141,15 @@
 
 /* ---------- Manga: shelves ---------- */
 
-.lv-manga-scene { grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); background: #57301a; }
-.lv-shelves > div { display: flex; align-items: flex-end; gap: 3px; height: 262px; padding: 14px 10px 0; border-bottom: 14px solid #8a5330; background: linear-gradient(#2c170b, #3d2110); }
-.lv-shelves > div:first-child { border-top: 10px solid #8a5330; }
-.lv .lv-spine { display: flex; flex: 1 1 0; flex-direction: column; align-items: center; justify-content: space-between; min-width: 0; height: var(--h); padding: 12px 0 8px; border: 0; border-radius: 4px 4px 0 0; background: linear-gradient(90deg, rgb(0 0 0 / 0.3), transparent 22% 78%, rgb(0 0 0 / 0.25)), var(--c); color: #fff; transition: transform 0.25s ease; }
+.lv-manga-scene { background: #57301a; }
+.lv-run { --v: 5px; --row: 134px; display: flex; flex-wrap: wrap; grid-column: 1 / -1; align-items: flex-end; column-gap: 3px; padding: 0 10px; border: 10px solid #8a5330; border-bottom: 0; background: repeating-linear-gradient(#2c170b 0, #3d2110 calc(var(--row) - 12px), #9a6038 calc(var(--row) - 12px), #6f4022 var(--row)); }
+.lv .lv-spine { position: relative; display: grid; flex: 0 0 auto; place-items: center; width: max(21px, calc(var(--n) * var(--v))); height: calc(var(--row) - 30px); margin: 18px 0 12px; padding: 4px 0; overflow: hidden; border: 0; border-radius: 2px 2px 0 0; background: repeating-linear-gradient(90deg, rgb(0 0 0 / 0.45) 0 1px, rgb(255 255 255 / 0.12) 1px 2px, transparent 2px var(--v)), var(--c); color: #fff; transition: transform 0.25s ease; }
 .lv .lv-spine.pale { color: #2a1208; }
-.lv-spine span { overflow: hidden; max-height: calc(100% - 28px); font-size: 15px; font-weight: 700; line-height: 1.2; text-overflow: ellipsis; white-space: nowrap; writing-mode: vertical-rl; }
-.lv-spine small { font-size: 14px; font-weight: 700; }
+.lv-spine span { overflow: hidden; max-height: 100%; padding: 3px 1px; background: var(--c); font-size: 13px; font-weight: 700; line-height: 1.2; text-overflow: ellipsis; white-space: nowrap; writing-mode: vertical-rl; }
 .lv-spine:hover { transform: translateY(-10px); }
-.lv-spine[aria-pressed="true"] { transform: translateY(-16px) rotate(-3deg); box-shadow: 0 0 0 3px var(--gold); }
+.lv-spine[aria-pressed="true"] { transform: translateY(-12px); box-shadow: 0 0 0 3px var(--gold); }
 .lv-manga-scene p, .lv-manga-scene .lv-info span, .lv-manga-scene .lv-big small { color: #f5e6d0; }
 .lv-pulled { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 14px 24px; align-items: center; }
-.lv-pulled h2 { grid-column: 1 / -1; }
 .lv-pulled .lv-info strong { font-size: 19px; }
 .lv-book3d { height: 256px; perspective: 900px; }
 .lv-book3d > div { position: relative; height: 100%; transform-style: preserve-3d; transform: rotateY(-24deg); animation: lv-pull 0.7s cubic-bezier(0.2, 0.8, 0.3, 1.1); transition: transform 0.4s ease; }
@@ -309,7 +306,7 @@
 /* ---------- Smaller screens ---------- */
 
 @media (max-width: 960px) {
-  .lv, .lv-anime-scene, .lv-manga-scene, .lv-light-novels-scene, .lv-sports-scene { grid-template-columns: minmax(0, 1fr); }
+  .lv, .lv-anime-scene, .lv-light-novels-scene, .lv-sports-scene { grid-template-columns: minmax(0, 1fr); }
   .lv-fit { grid-template-columns: repeat(8, minmax(0, 1fr)); }
   .lv-anime-scene .lv-info { min-height: 0; }
 }
@@ -333,8 +330,7 @@
   .lv-tv { grid-template-columns: minmax(0, 1fr); padding: 12px; }
   .lv-panel { flex-direction: row; justify-content: center; padding: 8px 12px; }
   .lv-grille { align-self: stretch; }
-  .lv-shelves > div { gap: 2px; height: 236px; padding-inline: 4px; }
-  .lv-spine span { font-size: 14px; }
+  .lv-run { --v: 3px; --row: 124px; padding-inline: 4px; border-width: 6px; }
   .lv-pulled { grid-template-columns: 124px minmax(0, 1fr); }
   .lv-book3d { height: 188px; }
   .lv-open { height: 300px; box-shadow: 0 0 0 6px #6b1f24; }

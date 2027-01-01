@@ -152,23 +152,23 @@
     every: 4500, tick(box) { if (this.auto && this.on && !box.contains(document.activeElement)) { this.at = (this.at + 1) % this.list.length; this.show(box); } }
   };
 
-  /* ---------- Manga: a bookshelf ---------- */
+  /* ---------- Manga: every volume I read, on one shelf ---------- */
 
-  const SPINES = ["#c8453a", "#e0a63c", "#37707f", "#efe3cd", "#57824a", "#2f2a36", "#a8557a", "#d9743a", "#5a5fa0", "#8a5330"];
   scenes.manga = {
-    view: "mangaView", at: 0,
+    view: "mangaView", after: "#mangaTop", list: [...window.favoriteReading.library].sort((a, b) => a.title.localeCompare(b.title)),
     draw(box) {
-      const spine = (w, i) => { const c = SPINES[i % SPINES.length]; return btn("pull", i, `<span>${esc(w.shortTitle)}</span><small>${w.rank}</small>`, "lv-spine" + (c === "#efe3cd" || c === "#e0a63c" ? " pale" : ""), `style="--c:${c};--h:${84 + i * 17 % 16}%" title="${esc(w.shortTitle)}" aria-pressed="false"`); };
-      box.innerHTML = `<div class="lv-shelves"><div>${db.manga.slice(0, 10).map(spine).join("")}</div><div>${db.manga.slice(10).map((w, i) => spine(w, i + 10)).join("")}</div></div><div class="lv-text lv-pulled"><h2>${L("Rút một cuốn khỏi kệ", "Pull one off the shelf")}</h2><div class="lv-book3d"></div><div class="lv-info" aria-live="polite"></div></div>`;
-      this.pull(box, 0);
+      const volumes = this.list.reduce((n, w) => n + w.volumes, 0), dark = c => { const [r, g, b] = [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16)); return r * 0.3 + g * 0.59 + b * 0.11 < 140; };
+      box.innerHTML = `<div class="lv-text"><h2>${L("Rút một bộ khỏi kệ", "Pull one off the shelf")}</h2><p>${L(`${num(volumes, 0)} tập mình đã đọc, mỗi vạch là một tập. Bộ càng dài thì chiếm càng nhiều chỗ.`, `The ${num(volumes, 0)} volumes I have read, one stripe for each. The longer the series, the more room it takes.`)}</p>${btn("random", "", L("Chọn đại một bộ", "Pick one for me"), "lv-soft")}</div><div class="lv-pulled"><div class="lv-book3d"></div><div class="lv-info" aria-live="polite"></div></div>
+        <div class="lv-run">${this.list.map((w, i) => btn("pull", i, `<span>${esc(w.shortTitle)}</span>`, "lv-spine" + (dark(w.color) ? "" : " pale"), `style="--c:${w.color};--n:${Math.max(1, w.volumes)};--h:${80 + i * 17 % 19}%" title="${esc(w.shortTitle)}" aria-pressed="false"`)).join("")}</div>`;
+      this.pull(box, this.list.findIndex(w => w.id === db.manga[0].id));
     },
     pull(box, i) {
-      const w = db.manga[i];
+      const w = this.list[i];
       box.querySelectorAll(".lv-spine").forEach((s, k) => s.setAttribute("aria-pressed", String(k === i)));
-      box.querySelector(".lv-book3d").innerHTML = `<div style="--c:${SPINES[i % SPINES.length]}"><img src="${w.cover}" alt=""><i></i></div>`;
-      box.querySelector(".lv-info").innerHTML = `<strong>${esc(w.shortTitle)}</strong><span>${names(w.authors)}</span><b class="lv-big">${num(window.favoriteReading.score(w))}<small>/10</small></b>${btn("open", w.id, L("Mở hồ sơ", "Open the profile"), "lv-main")}`;
+      box.querySelector(".lv-book3d").innerHTML = `<div style="--c:${w.color}"><img src="${w.cover}" alt=""><i></i></div>`;
+      box.querySelector(".lv-info").innerHTML = `<strong>${esc(w.shortTitle)}</strong><span>${names(w.authors)}</span><span>${w.volumes ? L(`${w.volumes} tập`, `${w.volumes} volume${w.volumes > 1 ? "s" : ""}`) : L("Chưa ghi số tập", "No volume count")}${w.status === "Reading" ? L(", đang đọc", ", still reading") : ""}</span><b class="lv-big">${w.malScore}<small>/10</small></b>${btn("open", w.id, L("Mở hồ sơ", "Open the profile"), "lv-main")}`;
     },
-    act(box, action, value) { if (action === "open") window.favoriteReading.open(value); else this.pull(box, +value); }
+    act(box, action, value) { if (action === "open") window.favoriteReading.open(value); else this.pull(box, action === "random" ? Math.floor(Math.random() * this.list.length) : +value); }
   };
 
   /* ---------- Light novels: an open book ---------- */

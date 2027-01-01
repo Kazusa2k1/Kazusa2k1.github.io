@@ -62,6 +62,10 @@ The interactive scene at the top of each Interests view (the room, the TV, the b
 
 The Anime view has the top 20 on a stage, the TV, and every anime the owner finished and scored 7 or more. `assets/anime-data.js` has one line per anime (the columns are described at its top), made from the owner's MyAnimeList export, with a cover in `assets/anime/ID.webp` (230 px wide, MAL id). The top 20 and its order are in `favorite-anime-data` in `interests.html`; each of those also has `assets/anime/top/ID.webp` (460 px) and `assets/anime/banner/ID.webp`. `assets/anime.js` draws it all (styles in `anime.css`) and works out every number from the data: never type one by hand. The count on the home page (`index.html`) is the exception; change it when the list grows.
 
+## Manga
+
+The Manga view has the top 20 as a page of black-and-white manga (a panel gets its colors under the pointer), a shelf with every volume read, and every manga and manhwa the owner finished or is still reading and scored 7 or more. It works like Anime: `assets/manga-data.js`, covers in `assets/manga/ID.webp` and `top/ID.webp`, the top 20 in `favorite-reading-data` in `interests.html`, drawn by `assets/manga.js` and `manga.css`, the count on the home page typed by hand. Light novels still have only their top 20.
+
 ## Menu order
 
 Interests, Room, Destinations, Acquaintances, Education, Work, Quiz. A new page goes at the right end, just before the VI/EN switch, unless the owner says otherwise. Every page has its own copy of the menu, so change all of them.
