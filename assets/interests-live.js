@@ -202,51 +202,6 @@
     }
   };
 
-  /* ---------- Visual novels: told as a visual novel ---------- */
-
-  scenes.novels = {
-    view: "vnView", at: 0, line: 0, timer: 0,
-    lines(w) {
-      const h = Math.round(w.lengthMinutes / 60), day = /^\d{4}-\d{2}-\d{2}$/.test(w.finished || "") ? I18N.date(w.finished) : "";
-      return [
-        L(`Màn hình tối dần. Một cái tên hiện lên: “${w.title}”.`, `The screen fades to black. A name appears: “${w.title}”.`),
-        L(`Tác phẩm của ${w.developers[0]}, ra mắt năm ${w.released.slice(0, 4)}. Đi hết câu chuyện mất khoảng ${h} giờ.`, `A story by ${w.developers[0]}, first released in ${w.released.slice(0, 4)}. It takes about ${h} hours to reach the end.`),
-        (day ? L(`Mình đọc xong ngày ${day}. `, `I finished it on ${day}. `) : "") + L(`Điểm của mình: ${num(w.userScore)}/10.`, `My score: ${num(w.userScore)}/10.`)
-      ];
-    },
-    draw(box) {
-      const w = db.visualNovels[this.at];
-      this.line = 0;
-      box.innerHTML = `<div class="lv-vn"><img class="lv-blur" src="${w.cover}" alt=""><img class="lv-sprite" src="${w.cover}" alt=""><div class="lv-choices"></div><button type="button" class="lv-say" data-lv="next" data-value=""><b>Minh</b><span aria-live="polite"></span><i aria-hidden="true">▼</i></button></div>`;
-      this.say(box);
-    },
-    say(box) {
-      const text = this.lines(db.visualNovels[this.at])[this.line], span = box.querySelector(".lv-say span");
-      clearInterval(this.timer);
-      this.typing = !still;
-      if (still) span.textContent = text;
-      else { let n = 0; span.textContent = ""; this.timer = setInterval(() => { span.textContent = text.slice(0, n += 2); if (n >= text.length) { clearInterval(this.timer); this.typing = false; this.ask(box); } }, 32); }
-      if (still) this.ask(box);
-    },
-    ask(box) {
-      if (this.line < 2 || box.querySelector(".lv-choices button")) return;
-      box.querySelector(".lv-say i").hidden = true;
-      box.querySelector(".lv-choices").innerHTML = btn("other", "", L("Đọc câu chuyện khác", "Read another story")) + btn("open", "", L("Mở hồ sơ tác phẩm này", "Open this one’s profile")) + btn("replay", "", L("Đọc lại từ đầu", "Start again"));
-    },
-    act(box, action) {
-      const all = db.visualNovels, w = all[this.at];
-      if (action === "open") return window.favoriteLibrary.open(w.id);
-      if (action === "next") {
-        if (this.typing) { clearInterval(this.timer); this.typing = false; box.querySelector(".lv-say span").textContent = this.lines(w)[this.line]; this.ask(box); }
-        else if (this.line < 2) { this.line++; this.say(box); }
-        return;
-      }
-      if (action === "other") this.at = (this.at + 1) % all.length;
-      this.draw(box);
-      box.querySelector(".lv-say").focus({ preventScroll: true });
-    }
-  };
-
   /* ---------- Visual novel analytics: what fits in my free time ---------- */
 
   scenes["vn-analytics"] = {

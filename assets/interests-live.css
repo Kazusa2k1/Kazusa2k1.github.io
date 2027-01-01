@@ -177,21 +177,6 @@
 .lv-leaf.forward { animation: lv-turn 0.78s ease-in-out both; }
 .lv-leaf.backward { animation: lv-turn 0.78s ease-in-out reverse both; }
 
-/* ---------- Visual novels ---------- */
-
-.lv-novels-scene { display: block; padding: 0; }
-.lv-vn { position: relative; height: 480px; overflow: hidden; }
-.lv-vn > .lv-blur { animation: lv-drift 16s ease-in-out infinite alternate; }
-.lv-sprite { position: absolute; top: 22px; left: 50%; height: 316px; border: 5px solid #fff; border-radius: 4px; box-shadow: 0 16px 40px rgb(0 0 0 / 0.6); transform: translateX(-50%); animation: lv-in 0.7s ease; }
-.lv .lv-say { position: absolute; inset: auto 24px 20px; min-height: 116px; padding: 26px 50px 18px 28px; border: 2px solid rgb(240 195 109 / 0.75); border-radius: 12px; background: rgb(22 6 10 / 0.9); font-size: 19px; line-height: 1.55; text-align: left; }
-.lv-say b { position: absolute; top: -18px; left: 22px; padding: 2px 20px; border-radius: 7px; background: var(--gold); color: #2a0a0a; font-size: 17px; }
-.lv-say i { position: absolute; right: 20px; bottom: 12px; color: var(--gold); animation: lv-bounce 0.6s ease-in-out infinite alternate; }
-.lv-choices { position: absolute; z-index: 1; inset: 60px 0 auto; display: grid; gap: 12px; justify-content: center; }
-.lv-choices button { width: min(440px, 84vw); min-height: 52px; padding: 8px 20px; border: 2px solid var(--gold); border-radius: 9px; background: rgb(22 6 10 / 0.92); animation: lv-in 0.35s ease backwards; }
-.lv-choices button:nth-child(2) { animation-delay: 0.1s; }
-.lv-choices button:nth-child(3) { animation-delay: 0.2s; }
-.lv-choices button:hover { background: var(--gold); color: #2a0a0a; }
-
 /* ---------- Visual novel analytics: free time ---------- */
 
 .lv-hours { display: grid; gap: 6px; }
@@ -283,7 +268,6 @@
 @keyframes lv-static { from, 80% { opacity: 1; } 25% { background-position: 40px 90px; } 50% { background-position: -70px 20px; } to { opacity: 0; } }
 @keyframes lv-pull { from { opacity: 0; transform: translateX(-120px) rotateY(-88deg); } }
 @keyframes lv-turn { from { transform: rotateY(0); } to { transform: rotateY(-180deg); } }
-@keyframes lv-drift { from { transform: scale(1); } to { transform: scale(1.12) translateX(-2%); } }
 @keyframes lv-in { from { opacity: 0; translate: 0 14px; } }
 @keyframes lv-eq { to { transform: scaleY(0.95); } }
 @keyframes lv-jiggle { to { transform: translateY(-9px); } }
@@ -312,7 +296,7 @@
 }
 @media (max-width: 620px) {
   .lv { gap: 20px; padding: 22px 16px; border-radius: 18px; }
-  .lv-overview-scene, .lv-novels-scene, .lv-sports-scene { padding: 0; }
+  .lv-overview-scene, .lv-sports-scene { padding: 0; }
   .lv-sports-scene { gap: 0; }
   .lv-duel, .lv-cards { gap: 8px; }
   .lv-vs { font-size: 18px; }
@@ -339,9 +323,6 @@
   .lv-page h3 { margin-bottom: 8px; font-size: 18px; }
   .lv-page p { margin-bottom: 6px; font-size: 14px; }
   .lv-page .lv-ink { font-size: 32px; }
-  .lv-vn { height: 500px; }
-  .lv .lv-say { inset-inline: 12px; min-height: 172px; padding: 24px 24px 24px 18px; font-size: 17px; }
-  .lv-sprite { height: 270px; }
   .lv-fit { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .lv-deck { height: 290px; }
   .lv-platter { top: 18px; left: 14px; width: 210px; height: 210px; }

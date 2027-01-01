@@ -56,7 +56,7 @@ The photos on the wall (`WALL`) are small copies of photos that other pages alre
 
 ## Interests scenes
 
-The interactive scene at the top of each Interests view (the room, the TV, the bookshelf, the turntable…) is one entry in `scenes` in `assets/interests-live.js`, styled in `interests-live.css`. It uses the data already on the page and moves only while on screen, never with reduced motion. Buttons with `data-lv` are clicked by the language check already.
+The interactive scene at the top of each Interests view except Visual novels (the room, the TV, the bookshelf, the turntable…) is one entry in `scenes` in `assets/interests-live.js`, styled in `interests-live.css`. It uses the data already on the page and moves only while on screen, never with reduced motion. Buttons with `data-lv` are clicked by the language check already.
 
 ## Anime
 
@@ -69,6 +69,10 @@ The Manga view has the top 20 as a page of black-and-white manga (a panel gets i
 ## Light novels
 
 The Light novels view is a lantern festival at night: the top 20 as lanterns, sky lanterns with a random title, the books still being read as waxing moons, genres as a constellation, finished books as paper strips. It works like Manga: `assets/novels-data.js`, covers in `assets/novels/ID.webp` and `top/ID.webp`, the top 20 in `favorite-reading-data`, drawn by `assets/novels.js` and `novels.css`, the count on the home page typed by hand.
+
+## Visual novels
+
+The Visual novels view looks like the screens of a visual novel: the top 10 on a stage with a text window, ten save slots, a choice that leads to an ending, a route map by year finished, studios, and a gallery with the top 100. `assets/vn-data.js` has one line per title, best first (the columns are described at its top), made from the Finished label of the owner's public VNDB list (u207827, through the VNDB API); the order of the lines is the ranking. Covers are in `assets/vn/ID.webp` (230 px); the first ten also need `top/ID.webp` (460 px), `scene/ID.webp` (1280 px) and `scene/ID-s.webp` (480 px). Use only pictures that VNDB marks as safe; some covers come from another release or are cropped for that reason. Drawn by `assets/vn.js` and `vn.css`. `favorite-library-data` in `interests.html` keeps the first 16 with their character links, for VN Analytics and the overview; their numbers come from `vn-data.js`. The count on the home page is typed by hand.
 
 Each list has a look of its own; keep them different.
 

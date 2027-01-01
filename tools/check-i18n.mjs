@@ -31,13 +31,14 @@ const STEPS = {
       `await click("#${g}View .gv-tabs [data-tab=relations]"); await click("#${g}View [data-node]")`,
       `await click("#${g}View .gv-tabs [data-tab=roster]"); await click("#${g}View [data-char]"); document.getElementById("gvProfile").close()`]),
     `setView("genshin"); await click("#genshinView .gv-tabs [data-tab=map]"); await click("#genshinView [data-region]"); await click("[data-journey]")`,
-    ...["vnTableButton", "muTable"].map(id => `await click("#${id}")`),
+    ...["muTable"].map(id => `await click("#${id}")`),
     `for (const c of characters) { openDetail(c.id, false); await tick(); }`, `closeDetail()`,
     `setView("anime"); await click("#animeView [data-an]"); await click('#animeView [data-an="clear"]')`,
     `for (const sort of ["finished", "released", "title", "score"]) { const box = document.getElementById("anSort"); box.value = sort; box.dispatchEvent(new Event("change")); await tick(); }`,
     `for (const a of favoriteAnime.library) { favoriteAnime.open(a.id); await tick(); } favoriteAnime.close()`,
     `setView("manga"); await click("#mangaView [data-mg]"); await click('#mangaView [data-mg="clear"]'); for (const w of favoriteReading.library) { favoriteReading.open(w.id); await tick(); } favoriteReading.close()`,
     `setView("light-novels"); await click("#lightNovelsView [data-ln]"); await click('#lightNovelsView [data-ln="clear"]'); for (const w of favoriteReading.novels) { favoriteReading.open(w.id); await tick(); } favoriteReading.close()`,
+    `setView("novels"); await click('#vnView [data-vx]:not([data-vx="open"]):not([data-vx="profile"])'); for (let m = 0; m < 4; m++) for (let t = 0; t < 3; t++) { document.querySelector('[data-vx="again"]')?.click(); document.querySelectorAll('[data-vx="mood"]')[m]?.click(); document.querySelectorAll('[data-vx="time"]')[t]?.click(); await tick(); } await click('#vnView [data-vx="clear"]'); for (const w of favoriteLibrary.library) { favoriteLibrary.open(w.id); await tick(); } favoriteLibrary.close()`,
     // Every record in the five libraries
     ...[["library", "Library"], ["anime", "Anime"], ["reading", "Reading"], ["music", "Music"], ["sports", "Sports"]].map(([id, api]) =>
       `for (const x of Object.values(JSON.parse(document.getElementById("favorite-${id}-data").textContent)).filter(Array.isArray).flat()) if (x.id) { favorite${api}.open(x.id); await tick(); } favorite${api}.close()`),
