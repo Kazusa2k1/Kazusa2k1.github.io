@@ -36,6 +36,7 @@ const STEPS = {
     `for (let i = 0; i < 10; i++) { document.querySelectorAll('#lolView [data-ll="shoot"]')[i % 4].click(); await tick(); document.querySelector('#lolView [data-ll="next"]').click(); await tick(); }`,
     `for (const b of document.querySelectorAll('#lolView [data-grid] [data-ll="open"]')) { b.click(); await tick(); } await click('#lolView [data-ll="skill"]'); await click('#lolView [data-ll="step"]'); document.querySelector("#lolView dialog").close()`,
     `{ const box = document.querySelector('#lolView [data-lls="q"]'); box.value = "zzz"; box.dispatchEvent(new Event("input", { bubbles: true })); await tick(); await click('#lolView [data-ll="clear"]'); }`,
+    `setView("kana"); await click('#kanaView [data-kn="video"]'); await click('#kanaView [data-kn="time"]'); await click('#kanaView [data-kn="time"]'); await click('#kanaView [data-kn="profile"]'); closeDetail()`,
     `setView("outlast"); await click("#outlastView [data-ol]"); await click('#outlastView [data-ol="lamp"]')`,
     ...["muTable"].map(id => `await click("#${id}")`),
     `for (const c of characters) { openDetail(c.id, false); await tick(); }`, `closeDetail()`,

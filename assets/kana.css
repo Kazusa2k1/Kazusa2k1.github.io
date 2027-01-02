@@ -1,0 +1,79 @@
+/* Arima Kana view (assets/kana.js). Colors are taken from her picture: navy jacket, crimson hair, pink bow, gold trim. */
+
+#kanaView { padding-top: 28px; }
+#kanaView[hidden] { display: none; }
+.kn { --navy: #262b5c; --crimson: #a3122f; --bow: #d81e5b; --trim: #e0c671; --paper: #f1f1f3; overflow: hidden; border-radius: 20px; background: var(--paper); color: var(--navy); font-size: 17px; line-height: 1.6; }
+.kn :is(h1, h2, p, dl, dd, figure, ul) { margin: 0; }
+.kn :is(h1, h2) { color: inherit; line-height: 1.12; letter-spacing: -0.02em; text-wrap: balance; }
+.kn h2 { font-size: clamp(25px, 3vw, 36px); }
+.kn button { font: inherit; cursor: pointer; }
+.kn :focus-visible { outline: 3px solid var(--bow); outline-offset: 3px; }
+
+/* The picture has a plain pale background, so the page takes that color and she stands in it. */
+.kn-hero { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 500px) auto; align-items: end; gap: 0 clamp(12px, 2.5vw, 36px); padding: 0 clamp(18px, 3vw, 40px) 0 clamp(20px, 5vw, 64px); border-bottom: 8px solid var(--crimson); }
+.kn-hero img { display: block; width: 100%; height: auto; }
+.kn-who { align-self: center; padding: 40px 0; }
+.kn-from { color: var(--bow); font-weight: 700; }
+.kn-hero h1 { margin: 4px 0 16px; color: var(--crimson); font-size: clamp(42px, 6vw, 76px); line-height: 1; }
+.kn-lead { max-width: 24ch; font-size: 20px; line-height: 1.45; }
+.kn-score { margin: 18px 0 22px !important; }
+.kn-score b { font-size: 60px; line-height: 1; font-variant-numeric: tabular-nums; }
+.kn-score span { font-size: 20px; }
+.kn dl { display: grid; gap: 10px; max-width: 380px; }
+.kn dl div { display: grid; grid-template-columns: 88px minmax(0, 1fr); padding-top: 10px; border-top: 1px solid rgb(38 43 92 / 0.22); line-height: 1.45; }
+.kn dt { font-weight: 700; }
+.kn-native { align-self: center; color: var(--crimson); font: 700 clamp(56px, 8.4vw, 112px)/1 "Yu Mincho", "Hiragino Mincho ProN", "Noto Serif JP", serif; writing-mode: vertical-rl; white-space: nowrap; }
+
+.kn-ten { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 32px 56px; padding: clamp(32px, 6vw, 72px) clamp(20px, 5vw, 64px); background: var(--crimson); color: #fff; }
+.kn-ten h2 { margin-bottom: 14px; font-size: clamp(34px, 5vw, 60px); }
+.kn-ten p { max-width: 46ch; }
+.kn-clock { display: grid; justify-items: center; gap: 14px; text-align: center; }
+.kn-clock output { font-size: clamp(76px, 12vw, 150px); font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; letter-spacing: -0.04em; }
+.kn-clock output.dark { color: rgb(255 255 255 / 0.35); }
+.kn-clock button { min-width: 190px; min-height: 52px; padding: 10px 28px; border: 0; border-radius: 26px; background: var(--trim); color: #2c1a08; font-weight: 700; touch-action: manipulation; }
+.kn-clock button:hover { background: #f0db94; }
+.kn-clock p { min-height: 3.2em; }
+.kn-ten :focus-visible { outline-color: #fff; }
+
+/* One cover is white, the other black: each half takes the color of its cover. */
+.kn-covers { display: grid; grid-template-columns: 1fr 1fr; }
+.kn-covers figure { display: grid; align-content: start; justify-items: center; gap: 26px; padding: clamp(28px, 5vw, 64px) clamp(14px, 4vw, 56px); text-align: center; }
+.kn-covers img { width: min(100%, 400px); height: auto; box-shadow: 0 16px 40px rgb(38 43 92 / 0.22); }
+.kn-covers h2 { margin-bottom: 8px; font-size: clamp(20px, 2.4vw, 28px); }
+.kn-covers p { max-width: 36ch; }
+.kn-covers .day { background: #fff; }
+.kn-covers .night { background: #000; color: #f3e9f5; }
+.kn-covers .night img { box-shadow: 0 0 60px rgb(150 70 190 / 0.45); }
+.kn-under { padding: 18px 20px; text-align: center; }
+.kn a, .kn-foot button { color: var(--crimson); text-underline-offset: 3px; }
+
+.kn-stage { padding: clamp(32px, 5vw, 64px) clamp(16px, 4vw, 48px); background: var(--navy); color: #fff; }
+.kn-stage h2 { margin-bottom: 22px; }
+.kn-screen { display: grid; grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr); gap: 24px; align-items: start; }
+.kn-screen iframe { display: block; width: 100%; aspect-ratio: 16 / 9; margin-bottom: 10px; border: 0; border-radius: 10px; background: #000; }
+.kn-stage a { color: var(--trim); font-size: 15px; }
+.kn-screen ul { display: grid; padding: 0; list-style: none; }
+.kn-screen li button { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 12px; width: 100%; padding: 11px 14px; border: 0; border-top: 1px solid rgb(255 255 255 / 0.18); background: none; color: #fff; line-height: 1.4; text-align: left; }
+.kn-screen li button:hover { background: rgb(255 255 255 / 0.08); }
+.kn-screen li button[aria-pressed="true"] { border-radius: 8px; background: #fff; color: var(--navy); }
+.kn-screen li span { grid-row: 2; grid-column: 1 / -1; font-size: 15px; }
+.kn-screen time { font-size: 14px; line-height: 1.7; font-variant-numeric: tabular-nums; }
+
+.kn-foot { display: grid; gap: 12px; padding: 30px clamp(20px, 5vw, 64px) 36px; }
+.kn-foot p:first-child > * { margin-left: 12px; font-size: 17px; }
+.kn-foot p:last-child { max-width: 90ch; font-size: 14px; }
+.kn-foot button { padding: 0; border: 0; background: none; text-decoration: underline; }
+
+@media (max-width: 900px) {
+  .kn-hero { grid-template-columns: minmax(0, 1fr) auto; padding-inline: 20px; }
+  .kn-who { grid-column: 1 / -1; padding: 32px 0 12px; }
+  .kn dl, .kn-lead { max-width: 46ch; }
+  .kn-hero img { max-width: 440px; justify-self: center; }
+  .kn-ten, .kn-screen { grid-template-columns: minmax(0, 1fr); }
+  .kn-clock { justify-self: center; }
+}
+@media (max-width: 560px) {
+  .kn { border-radius: 14px; font-size: 16px; }
+  .kn-covers { grid-template-columns: minmax(0, 1fr); }
+  .kn-foot p:first-child > * { display: inline-block; margin: 0 12px 0 0; }
+}
