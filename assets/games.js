@@ -363,6 +363,7 @@ window.Games = (() => {
   /* ---------- Profile ---------- */
 
   function openProfile(game, x) {
+    const codex = characters.find(c => c.name === x.name && c.origin === game.name);   // also among the favorite characters
     const box = $("gvProfile"), top = game.copies[game.copies.length - 1], ties = game.tiesOf(x);
     box.style.setProperty("--c", x.color);
     box.innerHTML = `<div class="gv-profile"><div class="gv-profile-art">${picture(x, false)}</div><div class="gv-profile-text">
@@ -372,8 +373,9 @@ window.Games = (() => {
       <div class="gv-meter"><span>${game.label.copy}</span><i class="gv-pips">${game.copies.slice(1).map(c => `<i class="${c <= x.copy ? "on" : ""}"></i>`).join("")}</i><b>${x.copy}/${top}</b></div>
       <dl>${facts(x).filter(f => f[0] !== "Level" && f[0] !== game.label.copy).map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>
       ${ties.length ? `<h3>Quan hệ</h3><div class="gv-ties">${ties.map(t => `<button type="button" data-char="${game.id}:${t.to.slug}">${face(t.to)}<span>${esc(t.to.short)}<small>${esc(t.how)}</small></span></button>`).join("")}</div>` : ""}
-      <div class="gv-actions"><button type="button" class="vn-btn" data-compare="${game.id}:${x.slug}">So sánh với người khác</button>${ties.length ? `<button type="button" class="vn-btn" data-graph="${game.id}:${x.slug}">Xem trên sơ đồ quan hệ</button>` : ""}</div>
+      <div class="gv-actions">${codex ? `<button type="button" class="vn-btn" data-codex>Hồ sơ nhân vật</button>` : ""}<button type="button" class="vn-btn" data-compare="${game.id}:${x.slug}">So sánh với người khác</button>${ties.length ? `<button type="button" class="vn-btn" data-graph="${game.id}:${x.slug}">Xem trên sơ đồ quan hệ</button>` : ""}</div>
     </div></div>`;
+    box.querySelector("[data-codex]")?.addEventListener("click", () => { box.close(); setView("characters"); openDetail(codex.id); });
     if (!box.open) box.showModal();
     box.scrollTop = 0;
   }

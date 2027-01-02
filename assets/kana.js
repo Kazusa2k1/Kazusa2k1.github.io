@@ -60,11 +60,11 @@ window.Kana = (function () {
 
       <section class="kn-covers" aria-label="${L("Hai bìa truyện có Kana", "The two covers with Kana")}">
         ${COVERS.map(c => `<figure class="${c.side}">
-          <img src="assets/room/covers/${c.id}.webp" loading="lazy" alt="${L(`Bìa Oshi no Ko tập ${c.n}, vẽ Arima Kana`, `Cover of Oshi no Ko volume ${c.n}, showing Arima Kana`)}">
+          <a href="room.html#${c.id}"><img src="assets/room/covers/${c.id}.webp" loading="lazy" alt="${L(`Bìa Oshi no Ko tập ${c.n}, vẽ Arima Kana. Xem trên kệ.`, `Cover of Oshi no Ko volume ${c.n}, showing Arima Kana. See it on the shelf.`)}"></a>
           <figcaption><h2>${c.name}</h2><p>${c.note}</p></figcaption>
         </figure>`).join("")}
       </section>
-      <p class="kn-under">${L("Cả hai là bản tiếng Nhật mình đang giữ, trên kệ trong", "Both are Japanese copies I own, on the shelf in")} <a href="room.html">${L("căn phòng", "my room")}</a>.</p>
+      <p class="kn-under">${L("Cả hai là bản tiếng Nhật mình đang giữ, trên kệ trong", "Both are Japanese copies I own, on the shelf in")} <a href="room.html#oshi-4">${L("căn phòng", "my room")}</a>${L(", cùng năm figure của Kana, trong đó có", ", together with five figures of Kana, including")} <a href="room.html#kana-idol">${L("bản idol Tuấn Minh tặng", "the idol one, a gift from Tuấn Minh")}</a>.</p>
 
       <section class="kn-stage" aria-labelledby="knStage">
         <h2 id="knStage">${L("Kana trên màn ảnh", "Kana on screen")}</h2>
@@ -89,7 +89,7 @@ window.Kana = (function () {
     const what = b.dataset.kn;
     if (what === "time") start ? stop() : go();
     else if (what === "video") play(+b.dataset.i);
-    else if (what === "profile") openDetail("kana-arima");
+    else if (what === "profile") openDetail("kana-arima", true, true);
     else {
       e.preventDefault();
       setView(what);

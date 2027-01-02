@@ -154,3 +154,5 @@
 }
 
 @media (max-width: 480px) { .wk-skills { grid-template-columns: minmax(0, 1fr); } }
+
+.wk-row a { color: var(--gold); text-underline-offset: 3px; }

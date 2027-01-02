@@ -67,7 +67,7 @@
     { q: L("Hồi nhỏ, tối thứ Sáu hai bố con mình hay ngóng bảng xếp hạng âm nhạc nào?", "Which music chart did my dad and I look forward to on Friday nights?"), a: ["WE10", "Billboard Hot 100", "Oricon", "Làn Sóng Xanh"],
       why: L("Mình còn vào tận trang web để bình chọn cho bài mình thích.", "I even went to its website to vote for my favorite songs."), go: ["interests/music.html", L("bài viết về âm nhạc", "my music story")] },
     { q: L("Mình chấm điểm cao nhất cho nhân vật nào?", "Which character did I give my highest rating?"), a: ["Arima Kana", "Makima", "Columbina", "Alice Kuonji"],
-      why: L("Arima Kana được 96/100, hơn Columbina và Alice Kuonji đúng một điểm.", "Arima Kana has 96 out of 100, just one point above Columbina and Alice Kuonji."), go: ["interests.html#character=kana-arima", L("Sở thích", "Interests")] },
+      why: L("Arima Kana được 96/100, hơn Columbina và Alice Kuonji đúng một điểm.", "Arima Kana has 96 out of 100, just one point above Columbina and Alice Kuonji."), go: ["interests.html#kana", L("màn hình Arima Kana", "the Arima Kana page")] },
     { q: L("Manga nào đứng số 1 trong danh sách của mình?", "Which manga is number 1 on my list?"), a: ["Three Days of Happiness", "ReLIFE", "Kaguya-sama", "Frieren"],
       why: L("Chuyện một chàng trai bán tuổi thọ của mình, mỗi năm lấy một vạn yên.", "The story of a young man who sells his remaining years for 10,000 yen each."), go: ["interests.html#manga/mal-manga-100448", L("Sở thích", "Interests")] },
     { q: L("Tay đua mô tô nào có mặt ở mục Thể thao của mình?", "Which motorcycle racer is in my Sports collection?"), a: ["Valentino Rossi", "Marc Márquez", "Jorge Lorenzo", "Casey Stoner"],

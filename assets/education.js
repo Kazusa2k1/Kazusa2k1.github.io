@@ -8,36 +8,36 @@
 
   /* ---------- Data ---------- */
 
-  // The stops, in order. x: where the school stands in the long picture. ride: how to get there (over the sea it is always the plane).
+  // The stops, in order. id: education.html#ID opens it. links: what other pages tell about that time. x: where the school stands in the long picture. ride: how to get there (over the sea it is always the plane).
   var STOPS = [
-    { x: 0, sky: "dawn", ride: "bike", cover: "#2f7fc1", name: L("Tiểu học Đoàn Thị Điểm", "Đoàn Thị Điểm Primary School"), short: "Đoàn Thị Điểm", level: L("Cấp 1", "Primary school"),
+    { id: "doan-thi-diem", x: 0, sky: "dawn", ride: "bike", cover: "#2f7fc1", name: L("Tiểu học Đoàn Thị Điểm", "Đoàn Thị Điểm Primary School"), short: "Đoàn Thị Điểm", level: L("Cấp 1", "Primary school"),
       years: "~2007–2012", grade: "1–5", place: L("Mỹ Đình, Hà Nội", "Mỹ Đình, Hanoi"),
       text: L("Nơi bắt đầu của mọi thứ. Trường mang tên nữ sĩ Đoàn Thị Điểm và là trường đầu tiên của Hà Nội xây dựng theo mô hình song ngữ.", "Where it all began. The school is named after the poet Đoàn Thị Điểm and was Hanoi’s first to be built on a bilingual model."),
-      facts: [[L("Thành lập", "Founded"), 1997]], tap: L("Đánh trống vào lớp", "Beat the school drum") },
-    { x: 1200, sky: "day", ride: "bike", cover: "#c2452d", name: L("THCS Giảng Võ", "Giảng Võ Secondary School"), short: "Giảng Võ", level: L("Cấp 2", "Lower secondary"),
+      facts: [[L("Thành lập", "Founded"), 1997]], tap: L("Đánh trống vào lớp", "Beat the school drum"), links: [["destinations.html#hanoi", L("Hà Nội, quê mình", "Hanoi, my hometown")]] },
+    { id: "giang-vo", x: 1200, sky: "day", ride: "bike", cover: "#c2452d", name: L("THCS Giảng Võ", "Giảng Võ Secondary School"), short: "Giảng Võ", level: L("Cấp 2", "Lower secondary"),
       years: "~2012–2016", grade: "6–9", place: L("Ba Đình, Hà Nội", "Ba Đình, Hanoi"),
       text: L("Bốn năm cấp 2 ở phố Trần Huy Liệu. Trường nổi tiếng về thành tích học sinh giỏi, từ cấp quận tới quốc tế.", "Four years on Trần Huy Liệu Street, at a school known for its results in academic competitions, from district level to international."),
       facts: [[L("Thành lập", "Founded"), 1989]], tap: L("Rung cây phượng", "Shake the flame tree") },
-    { x: 2400, sky: "day", ride: "bike", cover: "#2b7a5b", name: L("THPT Chu Văn An", "Chu Văn An High School"), short: "Chu Văn An", level: L("Cấp 3, kỳ đầu tiên", "High school, first term"),
+    { id: "chu-van-an", x: 2400, sky: "day", ride: "bike", cover: "#2b7a5b", name: L("THPT Chu Văn An", "Chu Văn An High School"), short: "Chu Văn An", level: L("Cấp 3, kỳ đầu tiên", "High school, first term"),
       years: "2016", grade: "10", place: L("Hồ Tây, Hà Nội", "West Lake, Hanoi"),
       text: L("Trường Bưởi năm xưa, ngay bên Hồ Tây, với nhà Bát Giác nay là thư viện. Mình chỉ học ở đây đúng một kỳ rồi lên đường sang Mỹ.", "The old “Bưởi school”, right by West Lake, with an Octagon House that is now the library. I stayed for just one term before leaving for the US."),
       facts: [[L("Thành lập", "Founded"), 1908]], tap: L("Phi máy bay giấy", "Throw a paper plane"), photo: "chu-van-an" },
-    { x: 4800, sky: "desert", ride: "horse", cover: "#8c3b1f", name: "The Orme School", short: "The Orme School", level: L("Cấp 3", "High school"),
+    { id: "orme", x: 4800, sky: "desert", ride: "horse", cover: "#8c3b1f", name: "The Orme School", short: "The Orme School", level: L("Cấp 3", "High school"),
       years: "2017–2019", grade: "10–12", place: L("Mayer, Arizona, Mỹ", "Mayer, Arizona, USA"),
       text: L("Trường nội trú nằm giữa một trang trại ở Arizona, khởi đầu là lớp học một phòng cho con chủ trại và con người làm. Ở đây cưỡi ngựa cũng là một môn học. Trường đã đóng cửa năm 2025.", "A boarding school on an Arizona ranch that began as a one-room school for the children of the owners and the ranch hands. Horsemanship was a subject here. The school closed in 2025."),
-      facts: [[L("Thành lập", "Founded"), 1929], [L("Đóng cửa", "Closed"), 2025]], tap: L("Cho ngựa nhảy", "Make the horse jump"), photo: "orme-1 orme-2 | orme-3 orme-4 orme-5" },
-    { x: 6600, sky: "autumn", ride: "bus", cover: "#7a1f2b", name: "Miami University", short: "Miami University", level: L("Đại học, kỳ mùa thu", "University, fall term"),
+      facts: [[L("Thành lập", "Founded"), 1929], [L("Đóng cửa", "Closed"), 2025]], tap: L("Cho ngựa nhảy", "Make the horse jump"), links: [["acqua.html#brian", L("Brian, bạn cùng phòng ở Orme", "Brian, my roommate at Orme")], ["destinations.html#stays", L("Những nơi mình từng ở", "Places I have stayed")]], photo: "orme-1 orme-2 | orme-3 orme-4 orme-5" },
+    { id: "miami", x: 6600, sky: "autumn", ride: "bus", cover: "#7a1f2b", name: "Miami University", short: "Miami University", level: L("Đại học, kỳ mùa thu", "University, fall term"),
       years: "2019", grade: "", place: L("Oxford, Ohio, Mỹ", "Oxford, Ohio, USA"),
       text: L("Từ Arizona mình chuyển sang Ohio học kỳ mùa thu, rồi về Việt Nam cuối năm 2019. Trường tên Miami nhưng không ở Florida: tên lấy từ bộ tộc bản địa Miami từng sống ở vùng này.", "From Arizona I moved to Ohio for the fall term, then flew home to Vietnam at the end of 2019. It is called Miami but it is not in Florida: the name comes from the Miami Tribe, who once lived in the area."),
-      facts: [[L("Thành lập", "Founded"), 1809]], tap: L("Tung lá vàng", "Throw the autumn leaves") },
-    { x: 9000, sky: "night", ride: "motorbike", cover: "#1d2f7a", name: L("RMIT Việt Nam", "RMIT Vietnam"), short: "RMIT", level: L("Đại học, chặng một", "University, part one"),
+      facts: [[L("Thành lập", "Founded"), 1809]], tap: L("Tung lá vàng", "Throw the autumn leaves"), links: [["destinations.html#stays", L("Những nơi mình từng ở", "Places I have stayed")]] },
+    { id: "rmit", x: 9000, sky: "night", ride: "motorbike", cover: "#1d2f7a", name: L("RMIT Việt Nam", "RMIT Vietnam"), short: "RMIT", level: L("Đại học, chặng một", "University, part one"),
       years: "2020–2021", grade: "", place: L("Việt Nam", "Vietnam"),
       text: L("Về nước và học tiếp đại học. RMIT là trường đại học nước ngoài đầu tiên ở Việt Nam, mở lớp ở Hà Nội từ năm 2004.", "Back in Vietnam, and on with university. RMIT was the country’s first foreign-owned university and has taught in Hanoi since 2004."),
-      facts: [[L("Có mặt ở Việt Nam", "In Vietnam since"), 2000]], tap: L("Bật tắt đèn", "Flip the lights") },
-    { x: 10200, sky: "dusk", ride: "motorbike", cover: "#b3122b", name: L("RMIT Việt Nam", "RMIT Vietnam"), short: "RMIT", level: L("Đại học, chặng hai", "University, part two"),
+      facts: [[L("Có mặt ở Việt Nam", "In Vietnam since"), 2000]], tap: L("Bật tắt đèn", "Flip the lights"), links: [["work.html#tvsi", L("Công việc đầu tiên, ở Tân Việt", "My first job, at Tan Viet")]] },
+    { id: "rmit-2", x: 10200, sky: "dusk", ride: "motorbike", cover: "#b3122b", name: L("RMIT Việt Nam", "RMIT Vietnam"), short: "RMIT", level: L("Đại học, chặng hai", "University, part two"),
       years: "2023–2025", grade: "", place: L("Việt Nam", "Vietnam"),
       text: L("Sau một thời gian đi làm, mình quay lại học tiếp và tốt nghiệp năm 2025.", "After some time working I went back, finished what I had started and graduated in 2025."),
-      facts: [[L("Tốt nghiệp", "Graduated"), 2025]], tap: L("Tung mũ tốt nghiệp", "Toss the caps") }
+      facts: [[L("Tốt nghiệp", "Graduated"), 2025]], tap: L("Tung mũ tốt nghiệp", "Toss the caps"), links: [["acqua.html#bsicewolf", L("BSIcewolf, quen ở hành lang RMIT", "BSIcewolf, met in a corridor at RMIT")], ["work.html#vgbc", L("Công việc trong lúc học", "Working while studying")]] }
   ];
 
   // Question, number of the right school in SCHOOLS, what to say afterwards
@@ -169,7 +169,7 @@
     '<section><dl class="numbers four ed-numbers">' + [
       [L("Trường", "Schools"), SCHOOLS.length, L("từ lớp 1 tới đại học", "from first grade to university")],
       [L("Hà Nội tới Orme", "Hanoi to Orme"), far.toLocaleString(I18N.locale) + " km", L("theo đường thẳng", "in a straight line")],
-      [L("Bay Hà Nội – Phoenix", "Hanoi – Phoenix flights"), crossings, L("lượt trong thời gian học ở Orme, theo nhật ký bay", "one-way journeys while at Orme, by the flight log")],
+      [L("Bay Hà Nội – Phoenix", "Hanoi – Phoenix flights"), crossings, L('lượt trong thời gian học ở Orme, theo <a href="destinations.html">nhật ký bay</a>', 'one-way journeys while at Orme, by the <a href="destinations.html">flight log</a>')],
       [L("Tốt nghiệp", "Graduated"), 2025, "RMIT"]
     ].map(function (n) { return "<div><dt>" + n[0] + "</dt><dd>" + n[1] + "</dd><dd>" + n[2] + "</dd></div>"; }).join("") + "</dl></section>" +
 
@@ -232,7 +232,7 @@
     $(".ed-now").innerHTML = "<strong>" + s.name + "</strong><span>" + s.level + ", " + s.years.replace("~", L("khoảng ", "about ")) + "</span>";
     $(".ed-card").innerHTML = '<div class="ed-book" style="--cover: ' + s.cover + '"><dl><dt class="ed-label">' + L("Nhãn vở", "Notebook") + "</dt>" +
       field(L("Họ tên", "Name"), "Minh Nguyen") + field(L("Trường", "School"), s.short) + field(L("Lớp", "Grade"), s.grade) + field(L("Năm", "Years"), s.years) + "</dl></div>" +
-      "<div><h2>" + s.name + '</h2><p class="ed-place">' + s.place + "</p><p>" + s.text + '</p><dl class="numbers">' + s.facts.map(function (f) { return "<div><dt>" + f[0] + "</dt><dd>" + f[1] + "</dd></div>"; }).join("") + '</dl><div class="ed-actions">' +
+      "<div><h2>" + s.name + '</h2><p class="ed-place">' + s.place + "</p><p>" + s.text + '</p><dl class="numbers">' + s.facts.map(function (f) { return "<div><dt>" + f[0] + "</dt><dd>" + f[1] + "</dd></div>"; }).join("") + "</dl>" + (s.links ? '<p class="see-also">' + L("Xem thêm: ", "See also: ") + s.links.map(function (l) { return '<a href="' + l[0] + '">' + l[1] + "</a>"; }).join(", ") + "</p>" : "") + '<div class="ed-actions">' +
       (still && i !== 0 && i !== 5 ? "" : button("tap", i, s.tap, "play")) + (i ? button("stop", i - 1, L("Trường trước", "Previous"), "chip") : "") + (i < STOPS.length - 1 ? button("stop", i + 1, L("Trường tiếp theo", "Next school"), "chip") : "") + button("tour", "", touring ? L("Dừng", "Stop") : L("Đi cả chặng đường", "Take the whole trip"), "chip") + "</div></div>" + (s.photo ? '<div class="ed-photo prints">' + Photos.rows(s.photo, 870) + "</div>" : "");
     travel(s.x, done);
   }
@@ -361,7 +361,9 @@
   $(".ed-slide input").addEventListener("input", function () { clocks(+this.value); });
 
   if (still) box.classList.add("still");
-  open(0);
+  function route() { var i = STOPS.findIndex(function (s) { return s.id === location.hash.slice(1); }); stopTour(); open(Math.max(0, i)); if (i >= 0) $(".ed-card").scrollIntoView({ block: "start" }); }
+  route();
+  window.addEventListener("hashchange", route);
   clockNow();
   ask();
 })();

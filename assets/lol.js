@@ -73,7 +73,7 @@ window.Lol = (() => {
     wanted = { q: "", region: "", cls: "", lane: "" };
     const option = (value, text) => `<option value="${value}">${text}</option>`;
     box.innerHTML = `<div class="ll" translate="no">
-      <header class="ll-head"><h1>League of Legends</h1><p>${L("Mình chơi hỗ trợ. Ba tướng mình dùng nhiều nhất là Ashe, Neeko và Caitlyn: hai xạ thủ và một cô tắc kè hoa.", "I play support. My three most played champions are Ashe, Neeko and Caitlyn: two marksmen and a chameleon.")}</p></header>
+      <header class="ll-head"><h1>League of Legends</h1><p>${L("Mình chơi hỗ trợ. Ba tướng mình dùng nhiều nhất là Ashe, Neeko và Caitlyn: hai xạ thủ và một cô tắc kè hoa.", "I play support. My three most played champions are Ashe, Neeko and Caitlyn: two marksmen and a chameleon.")}</p><p>${L("Còn khi xem thi đấu, mình theo", "When I watch the pros, I follow")} <button type="button" class="ll-link" data-hub-sports="faker">Faker</button> ${L("và", "and")} <button type="button" class="ll-link" data-hub-sports="t1">T1</button>.</p></header>
 
       <div class="ll-picks" role="group" aria-label="${L("Ba tướng dùng nhiều nhất", "Three most played champions")}">${PICKS.map((p, i) => `<button type="button" data-ll="pick" data-i="${i}" style="--c:${p.c};background-image:url(${art(p.id)})"><span><strong>${p.id}</strong><em>${get(p.id).title}</em></span></button>`).join("")}</div>
       <section class="ll-kit" data-kit aria-live="polite"></section>

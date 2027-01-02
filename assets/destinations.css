@@ -297,3 +297,5 @@ button.bar[aria-pressed="true"] { background: var(--nav) !important; color: var(
 @media (prefers-reduced-motion: reduce) {
   .travel * { animation: none !important; }
 }
+
+.wish-text a, .trip-photo a { color: var(--gold); text-underline-offset: 3px; }

@@ -149,3 +149,7 @@
 
 /* School names keep their Vietnamese letters in English too, and Kaushan Script has none */
 .edu .ed-card h2, .ed-book dd { font-family: "Charm", cursive; font-weight: 700; }
+
+.ed-card { scroll-margin-top: 80px; }
+.see-also { margin: 16px 0 0; }
+.see-also a, .ed-numbers a { color: var(--gold); text-underline-offset: 3px; }

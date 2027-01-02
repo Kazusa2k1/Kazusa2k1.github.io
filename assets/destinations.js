@@ -406,7 +406,7 @@
     }).join("");
 
     $("trip-photos").innerHTML = STAYS.map(function (s, i) {
-      return s.photo ? '<section class="trip-photo"><div class="prints">' + Photos.rows(s.photo, 590) + "</div><div><h2>" + s.title + '</h2><p class="trip-when">' + s.place + ", " + s.when + "</p><p>" + s.text + '</p><button type="button" class="chip" data-stay="' + i + '" aria-pressed="false">Show on the globe</button></div></section>' : "";
+      return s.photo ? '<section class="trip-photo"><div class="prints">' + Photos.rows(s.photo, 590) + "</div><div><h2>" + s.title + '</h2><p class="trip-when">' + s.place + ", " + s.when + "</p><p>" + s.text + "</p>" + (s.photo === "malaysia" ? '<p><a href="room.html#suitcase">See what came home in the suitcase</a></p>' : "") + '<button type="button" class="chip" data-stay="' + i + '" aria-pressed="false">Show on the globe</button></div></section>' : "";
     }).join("");
 
     var rows = countries.map(function (c) {
@@ -481,9 +481,12 @@
     history.replaceState(null, "", "#wishlist/" + id);
   }
 
+  // Wishes that have a profile under Interests, Sports
+  var SPORTS = { mcr: ["manchester-united", "Manchester United"], fnc: ["cristiano-ronaldo", "Cristiano Ronaldo"], mad: ["cristiano-ronaldo", "Cristiano Ronaldo"] };
+
   function drawWish() {
     var w = wishes.find(function (x) { return x.id === state.wish; });
-    $("wish").innerHTML = '<div class="wish-head"><h2>' + w.name + "</h2><p>" + w.city + ", " + w.co + ". " + num(w.km) + " km from Hanoi, " + w.tz.replace(" · ", ", ") + '.</p><p class="wish-text">' + w.blurb + "</p></div>" +
+    $("wish").innerHTML = '<div class="wish-head"><h2>' + w.name + "</h2><p>" + w.city + ", " + w.co + ". " + num(w.km) + " km from Hanoi, " + w.tz.replace(" · ", ", ") + '.</p><p class="wish-text">' + w.blurb + "</p>" + (SPORTS[w.id] ? '<p class="wish-text"><a href="interests.html#sports/' + SPORTS[w.id][0] + '">' + SPORTS[w.id][1] + "</a></p>" : "") + "</div>" +
       numbers(w.stats).replace("numbers", "numbers four") +
       '<ul class="spots">' + w.spots.map(function (s) {
         return '<li class="' + (/^Stadium/.test(s.kind) ? "stadium" : "") + '"><h3>' + s.name + "</h3><small>" + s.kind.replace(/ · /g, ", ") + "</small><p>" + s.note + "</p>" +

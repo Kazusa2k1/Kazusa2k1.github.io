@@ -2,9 +2,9 @@
 (function () {
   var L = I18N.pick;
 
-  // Name, the year we met, and the friend's own view in acqua.html if there is one
+  // Name, the year we met, the friend's own view in acqua.html if there is one, or else a page that tells about them: [address, words]
   var FRIENDS = [
-    ["Ngân Phạm", 2011], ["Mai Phạm", 2011], ["Tào", 2011], ["Tuấn Minh", 2014], ["Dzung", 2014], ["Brian Vu", 2017, "brian"], ["Rosie", 2017],
+    ["Ngân Phạm", 2011], ["Mai Phạm", 2011], ["Tào", 2011, "", ["destinations.html#japan", L("cùng đi Nhật", "our Japan trip")]], ["Tuấn Minh", 2014, "", ["room.html#kana-idol", L("món quà trong phòng", "a gift in my room")]], ["Dzung", 2014], ["Brian Vu", 2017, "brian"], ["Rosie", 2017],
     ["BSIcewolf", 2023, "bsicewolf"], ["Mip", 2024], ["Hải", 2024], ["Phương Thảo", 2025], ["Đức Lý", 2025]
   ];
 
@@ -32,7 +32,7 @@
     document.getElementById("friends-chart").innerHTML = "<h2>" + L("Quen nhau từ bao giờ", "How long we go back") + '</h2><p class="quiet">' +
       L(friends.length + " người bạn, lâu nhất đã " + years(year - first) + ". Mỗi thanh bắt đầu từ năm mình quen người đó và kéo tới hôm nay.", friends.length + " friends, the longest for " + years(year - first) + ". Each bar starts in the year we met and runs until today.") +
       '</p><div class="since"><div class="since-row since-years" aria-hidden="true"><span></span><div>' + ticks + "</div><span></span></div><ul>" + friends.map(function (f, i) {
-        var inside = "<span><strong>" + f[0] + "</strong><small>" + L("từ ", "since ") + f[1] + (f[2] ? ", <u>" + L("xem chuyện", "our story") + "</u>" : "") + '</small></span><div><i style="left: ' + left(f[1]) + "; right: " + (100 - (now - first) / span * 100).toFixed(2) + "%; --i: " + i + '"><b>' + f[0].charAt(0) + "</b></i></div><span>" + years(year - f[1]) + "</span>";
+        var inside = "<span><strong>" + f[0] + "</strong><small>" + L("từ ", "since ") + f[1] + (f[2] ? ", <u>" + L("xem chuyện", "our story") + "</u>" : "") + (f[3] ? ', <a href="' + f[3][0] + '">' + f[3][1] + "</a>" : "") + '</small></span><div><i style="left: ' + left(f[1]) + "; right: " + (100 - (now - first) / span * 100).toFixed(2) + "%; --i: " + i + '"><b>' + f[0].charAt(0) + "</b></i></div><span>" + years(year - f[1]) + "</span>";
         return "<li>" + (f[2] ? '<button type="button" class="since-row" data-open="' + f[2] + '">' + inside + "</button>" : '<div class="since-row">' + inside + "</div>") + "</li>";
       }).join("") + "</ul></div>";
   }

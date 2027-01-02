@@ -19,8 +19,8 @@
 
   // Date, text, drawing
   var EMA = [
-    [L("Tháng 4", "April"), L("Một lần mình sang nhà Tào chơi, nó rủ tháng 9 đi Nhật.", "I was over at Tào’s place when the idea came up: Japan, in September."), "house"],
-    [L("Ngay tối hôm đó", "That same evening"), L("Bố đồng ý cho đi, và chi trả hết 15 triệu tiền ở và vé máy bay.", "Dad said yes, and paid for it all: 15 million dong for the stay and the flights."), "yes"],
+    [L("Tháng 4", "April"), L('Một lần mình sang nhà <a href="acqua.html">Tào</a> chơi, nó rủ tháng 9 đi Nhật.', 'I was over at <a href="acqua.html">Tào</a>’s place when the idea came up: Japan, in September.'), "house"],
+    [L("Ngay tối hôm đó", "That same evening"), L('<a href="acqua.html#family">Bố</a> đồng ý cho đi, và chi trả hết 15 triệu tiền ở và vé máy bay.', '<a href="acqua.html#family">Dad</a> said yes, and paid for it all: 15 million dong for the stay and the flights.'), "yes"],
     [L("Thêm một người", "One more"), L("Khôi cũng đi cùng. Thế là đủ ba đứa.", "Khôi came along too. That made three of us."), "three"],
     [L("Cuối tháng 7", "End of July"), L("Làm xong visa.", "Our visas were ready."), "visa"],
     [L("Ngày 31/8", "31 August"), L("Lên đường.", "Off we went."), "plane"]
@@ -141,8 +141,8 @@
       '<svg viewBox="0 0 1440 260" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M-600 232h2640v60H-600z" fill="#2b2230"/><path d="M-600 150h2640M-600 182h2640M-600 210h2640" stroke="#4b4152" stroke-width="5"/><path d="M-600 140h2640" stroke="#6a5d70" stroke-width="12"/>' + Array.from({ length: 24 }, function (x, i) { return '<path d="M' + (i * 110 - 560) + ' 140v96" stroke="#6a5d70" stroke-width="9"/>'; }).join("") + friends([620, 720, 820], 244, 0.78) + "</svg>" +
       '<div class="wrap"><h2>' + L("Ngày 4, Yokohama", "Day 4, Yokohama") + "</h2><p>" + L("Ngày cả ba đứa đi cùng nhau.", "The day all three of us went out together.") + '</p><button type="button" class="chip" data-jp="fireworks">' + L("Bắn pháo hoa", "Set off fireworks") + "</button></div></section>" +
 
-    '<div class="wrap view"><section class="jp-haul"><div><h2>' + L("Trong vali lúc về", "In the suitcase home") + "</h2><p>" + L("Mấy hộp visual novel và một artbook, tổng cộng " + yen(total) + ".", "Boxed visual novels and an art book, " + yen(total) + " in all.") + " " + L("Thêm một tấm standee Tohno Akiha.", "And a small standee of Akiha Tohno.") + '</p><a class="jp-link" href="room.html">' + L("Xem chúng trên kệ trong phòng mình", "See them on the shelves in my room") + '</a></div><ul class="jp-case">' +
-      HAUL.map(function (h, i) { return '<li style="--r: ' + [-3, 2, -1, 3, -2, 1, -3, 2][i] + 'deg"><img src="assets/room/covers/' + h[0] + '.webp" alt="" loading="lazy"><strong>' + h[1] + "</strong><small>" + yen(h[2]) + "</small></li>"; }).join("") + "</ul></section>" +
+    '<div class="wrap view"><section class="jp-haul"><div><h2>' + L("Trong vali lúc về", "In the suitcase home") + "</h2><p>" + L("Mấy hộp visual novel và một artbook, tổng cộng " + yen(total) + ".", "Boxed visual novels and an art book, " + yen(total) + " in all.") + " " + L('Thêm một tấm <a class="jp-link" href="room.html#akiha">standee Tohno Akiha</a>.', 'And a small <a class="jp-link" href="room.html#akiha">standee of Akiha Tohno</a>.') + '</p><a class="jp-link" href="room.html">' + L("Xem chúng trên kệ trong phòng mình", "See them on the shelves in my room") + '</a></div><ul class="jp-case">' +
+      HAUL.map(function (h, i) { return '<li style="--r: ' + [-3, 2, -1, 3, -2, 1, -3, 2][i] + 'deg"><img src="assets/room/covers/' + h[0] + '.webp" alt="" loading="lazy"><strong><a href="room.html#' + h[0] + '">' + h[1] + "</a></strong><small>" + yen(h[2]) + "</small></li>"; }).join("") + "</ul></section>" +
     '<section><details class="notes"><summary>' + L("Nguồn ảnh", "Photo credits") + "</summary><p>" + L("Ảnh phong cảnh là ảnh tư liệu từ Wikimedia Commons, đã thu nhỏ, không phải ảnh chụp trong chuyến đi.", "The photos of places come from Wikimedia Commons, scaled down. They were not taken on this trip.") + '</p><p class="sources">' +
       CREDITS.map(function (c) { return '<a href="https://commons.wikimedia.org/wiki/File:' + encodeURIComponent(c[0].replace(/ /g, "_")) + '">' + c[1] + ", " + c[2] + "</a>"; }).join(" ") + "</p></details></section></div>";
 

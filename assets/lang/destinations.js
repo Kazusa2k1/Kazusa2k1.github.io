@@ -9,6 +9,7 @@ I18N.keep(["Wishlist",   "GMCA Census briefing", "New Trafford Stadium", "City P
   "Pico Ruivo", "Museu CR7", "Laurisilva", "Copacabana", "Prado & Retiro", "Louvre", "Greater Manchester", "Unité urbaine"]);
 
 I18N.add([
+  ["Xem những món đã về trong vali", "See what came home in the suitcase"],
   // Photos of the trips
   ["Dưới chân tháp đôi Petronas", "Under the Petronas Towers"],
   ["Hai tòa tháp cao 452 m, mỗi tòa 88 tầng, nối với nhau bằng cây cầu trên không ở tầng 41 và 42. Đây từng là tòa nhà cao nhất thế giới từ năm 1998 đến 2004.", "The twin towers are 452 m tall with 88 floors each, and a skybridge joins them at floors 41 and 42. They were the tallest buildings in the world from 1998 to 2004."],

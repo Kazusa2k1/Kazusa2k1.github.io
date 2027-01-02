@@ -74,6 +74,7 @@ section { margin-top: 64px; }
 
 .prose { max-width: 760px; margin-inline: auto; }
 .prose p { margin: 0 0 1.2em; overflow-wrap: break-word; }
+.prose a { color: inherit; text-underline-offset: 3px; }
 
 /* ---------- Card grid ---------- */
 

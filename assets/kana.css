@@ -38,7 +38,8 @@
 /* One cover is white, the other black: each half takes the color of its cover. */
 .kn-covers { display: grid; grid-template-columns: 1fr 1fr; }
 .kn-covers figure { display: grid; align-content: start; justify-items: center; gap: 26px; padding: clamp(28px, 5vw, 64px) clamp(14px, 4vw, 56px); text-align: center; }
-.kn-covers img { width: min(100%, 400px); height: auto; box-shadow: 0 16px 40px rgb(38 43 92 / 0.22); }
+.kn-covers a { width: min(100%, 400px); }
+.kn-covers img { display: block; width: 100%; height: auto; box-shadow: 0 16px 40px rgb(38 43 92 / 0.22); }
 .kn-covers h2 { margin-bottom: 8px; font-size: clamp(20px, 2.4vw, 28px); }
 .kn-covers p { max-width: 36ch; }
 .kn-covers .day { background: #fff; }

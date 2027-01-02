@@ -1,7 +1,7 @@
 // interests.html: its text, the games tab (assets/games.js) and the record drawers. How this works: assets/i18n.js
 
 // Terms fans use as they are
-I18N.keep(["MAL", "VNDB", "AniList", "TV", "TV Special", "Series", "Roster", "Level", "Class", "Servant", "Constellation", "Eidolon", "Light cone", "Ascension", "Holy Grail", "VS", "VN", "Rating", "Manga / Manhwa",
+I18N.keep(["Old Trafford", "Madeira", "Santiago Bernabéu", "MAL", "VNDB", "AniList", "TV", "TV Special", "Series", "Roster", "Level", "Class", "Servant", "Constellation", "Eidolon", "Light cone", "Ascension", "Holy Grail", "VS", "VN", "Rating", "Manga / Manhwa",
   "Football 2", "MotoGP", "League of Legends", "Formula 1", "LoL", "Esports", "Real Madrid", "Juventus", "McLaren", "Mercedes", "MU", "MID", "125cc", "250cc", "500cc", "FA Cup", "League Cup", "European Cup / UCL", "European Cup", "Champions League", "Ballon d’Or", "Worlds", "SK Telecom T1", "Grand Prix", "1k", "10k",
   "Apple Music", "Apple Music / iTunes", "Anison", "J-pop", "K-pop", "Pop", "Rap / Hip-hop", "Rock", "Country", "Soundtrack", "J-Pop", "K-Pop", "Hip-Hop/Rap", "Hard Rock", "Live", "OP", "ED", "Flat", "Insert song", "Theme / ED", "VNDB API", "anime-offline-database", "Bakemonogatari", "Mahoyo OST", "Fluorite Eye’s Song", "M3U",
   "Ojou-sama", "Deredere", "Genki", "Onee-san", "Isekai", "Harem", "Ecchi", "Mecha", "OVA", "ONA", "PV", "Girls Love", "Cyberpunk", "Crossover", "Webtoon", "Live-action", "FINISHED",
@@ -13,6 +13,9 @@ I18N.keep(["MAL", "VNDB", "AniList", "TV", "TV Special", "Series", "Roster", "Le
   "WHITE ALBUM2, TYPE-MOON…", "Monogatari, Fate, Kyoto Animation…", "MU, CR7, Faker, T1…", "Kazusa…", "Furina…", "Firefly…", "Morgan…"]);
 
 I18N.add([
+  ["Cũng ở trên trang", "Also on this site"],
+  ["Trong căn phòng của mình", "In my room"],
+  ["Hồ sơ nhân vật", "Character profile"],
   /* ---------- Tabs and page heads ---------- */
   ["Tổng quan", "Overview"],
   ["Tác phẩm", "Stories"],

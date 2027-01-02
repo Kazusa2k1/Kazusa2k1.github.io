@@ -104,7 +104,7 @@
   left: 50%;
   width: 47%;
   aspect-ratio: 2 / 3;
-  object-fit: cover;
+  overflow: hidden;
   border-radius: 6px;
   box-shadow: 0 8px 20px rgb(0 0 0 / 0.35);
   transform: translate(calc(-50% + var(--x)), calc(-50% + var(--y))) rotate(var(--r));
@@ -113,7 +113,9 @@
 }
 
 /* The T1 logo is wide: show all of it, in the part the portrait leaves free */
-.snapshot .cover.logo { padding-right: 15%; object-fit: contain; background: #151826; }
+.snapshot .cover img { width: 100%; height: 100%; object-fit: cover; }
+.snapshot .cover.logo { background: #151826; }
+.snapshot .cover.logo img { padding-right: 15%; object-fit: contain; }
 
 .snapshot:hover .snapshot-photo { transform: none; }
 .snapshot:hover .cover {
@@ -167,8 +169,10 @@
 
 .shelf-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap); }
 
+/* The whole card opens the view (shelf-main covers it); the names below open their own pages */
 .shelf {
   --spread: 56%;
+  position: relative;
   display: flex;
   flex-direction: column;
   padding: 28px 16px 18px;
@@ -182,8 +186,8 @@
 
 .shelf.wide { grid-column: span 2; --spread: 78%; }
 .shelf.full { grid-column: 1 / -1; }
-.shelf:hover, .shelf:focus-visible { --spread: 68%; background: var(--surface-alt); }
-.shelf.wide:hover, .shelf.wide:focus-visible { --spread: 92%; }
+.shelf:hover, .shelf:focus-within { --spread: 68%; background: var(--surface-alt); }
+.shelf.wide:hover, .shelf.wide:focus-within { --spread: 92%; }
 
 .fan { flex: 1; display: grid; place-items: center; padding-bottom: 26px; }
 
@@ -207,7 +211,13 @@
 
 .shelf-name { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; font-size: 20px; font-weight: 600; line-height: 1.3; }
 .shelf-name b { font-size: 26px; font-variant-numeric: tabular-nums; }
+.shelf-main { flex: 1; display: flex; flex-direction: column; color: inherit; text-decoration: none; }
+.shelf-main::after { content: ""; position: absolute; inset: 0; z-index: 5; border-radius: inherit; }
+.shelf-main:focus-visible { outline: none; }
+.shelf-main:focus-visible::after { outline: 3px solid var(--accent); outline-offset: -3px; }
 .shelf small { margin-top: 4px; font-size: 15px; line-height: 1.4; }
+.shelf small a { position: relative; z-index: 6; color: inherit; text-decoration-color: rgb(255 255 255 / 0.4); text-underline-offset: 3px; }
+.shelf small a:hover { text-decoration-color: currentColor; }
 
 /* Games: transparent character art needs a dark card behind it */
 .fan.games { --spread: 74%; }

@@ -94,7 +94,7 @@
   function bar(from, to, cls, title) { return '<i class="' + cls + '" style="left: ' + ((from - first) / span * 100).toFixed(2) + "%; width: " + ((to - from) / span * 100).toFixed(2) + '%" title="' + title + '"></i>'; }
   var study = L("Đi học", "Studying"), working = L("Đi làm", "Working");
   var chart = '<ul class="wk-legend"><li class="work-bar">' + working + '</li><li class="study-bar">' + study + '</li></ul><div class="wk-gantt"><div class="wk-row wk-years" aria-hidden="true"><span></span><div>' + each(span, function (i) { return '<b style="left: ' + i / span * 100 + '%">' + (first + i) + "</b>"; }) + "</div></div>" +
-    '<div class="wk-row"><span><strong>RMIT</strong><small>2020–2021, 2023–2025</small></span><div>' + bar(2020, 2022, "study", "RMIT, 2020–2021") + bar(2023, 2026, "study", "RMIT, 2023–2025") + "</div></div>" +
+    '<div class="wk-row"><span><strong><a href="education.html#rmit">RMIT</a></strong><small>2020–2021, 2023–2025</small></span><div>' + bar(2020, 2022, "study", "RMIT, 2020–2021") + bar(2023, 2026, "study", "RMIT, 2023–2025") + "</div></div>" +
     JOBS.slice().reverse().map(function (j) {
       var e = end(j), from = j.from[0] + (j.from[1] - 1) / 12, to = e[0] + e[1] / 12;
       return button("job", j.id, "<span><strong>" + (j.short || j.name) + "</strong><small>" + dates(j) + "</small></span><div>" + bar(from, to, "work", j.name + ", " + dates(j) + ", " + long(months(j))) + "</div>", "wk-row");
@@ -241,7 +241,10 @@
   if (still) box.classList.add("still");
   onSight(".wk-stages", function () { if (!$(".wk-lines").textContent) start(0); });
   onSight(".wk-vibe", function () { if (!typing && !$(".wk-vibe pre").textContent) vibe(0); });
-  openJob("sun");
+  // work.html#ID opens that job
+  function route() { var id = location.hash.slice(1), known = JOBS.some(function (j) { return j.id === id; }); openJob(known ? id : "sun", known); }
+  route();
+  window.addEventListener("hashchange", route);
   clock();
   setInterval(clock, 5000);
 })();

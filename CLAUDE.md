@@ -92,6 +92,10 @@ The Visual novels view looks like the screens of a visual novel: the top 10 on a
 
 Each list has a look of its own; keep them different.
 
+## Links between pages
+
+When a page mentions something that has its own place on the site, link the mention to it. Addresses that open one thing: `interests.html#VIEW`, `#anime/mal-ID`, `#manga/mal-manga-ID`, `#light-novels/mal-manga-ID`, `#visual-novels/vID`, `#sports/ID`, `#character=ID`; `room.html#ID` (an id in `room.js`, or `suitcase`); `education.html#ID` (`STOPS`); `work.html#ID` (`JOBS`); `acqua.html#VIEW`; `destinations.html#VIEW` and `#wishlist/ID`. Arima Kana always opens `#kana`; `openDetail` sends every click there, and only the button on that page shows her plain profile. Inside `interests.html` a link to the same page does nothing: use a button that calls `setView` or `open`. A character’s games and things in the room are in `GAME_OF` and `IN_ROOM` in `interests.html`; a friend without a view can get a link as the fourth item in `FRIENDS`.
+
 ## When the work is done
 
 Commit and push to `main` right after the checks pass, without asking.
